@@ -169,6 +169,19 @@ Reported in logbook (`job.cancel`, `job.cancelled`) and job JSON: `cancel_reason
 
 **Still not guaranteed:** aborting a hung vendor call mid-adapter (same class as time-budget phase-boundary limit).
 
+### Job timeline (ALPHA-009)
+
+Every Job records an ordered `timeline` array (also in session `jobs/<id>.json` and `ork … --json`):
+
+| Field | Meaning |
+|-------|---------|
+| `ts` | UTC timestamp |
+| `stage` | Phase bucket (`job`, `foreman`, `planner`, …) |
+| `event` | What happened (`job.created`, `foreman.start`, `boss_check`, …) |
+| `outcome` | Present when useful (`pass` / `revise` / `fail`, cancel reason, …) |
+
+CLI also prints `timeline_events: N`. Read events top→bottom; do not sort by `ts` (list order is authoritative). Logbook mirrors entries as `job.timeline` shouts — same story, not a second system.
+
 
 Invariant: **Providers propose → Runtime validates → Runtime executes.**
 
@@ -182,7 +195,7 @@ Invariant: **Providers propose → Runtime validates → Runtime executes.**
 | Demo fails | `python -m pytest -q`; `docs/DEVELOPMENT_SETUP.md` |
 | Live Job fails assign | `ork crews --registry real`; OpenCode on PATH; env keys |
 | Live Job hangs | First Ctrl+C = cooperative cancel (phase boundary); if still stuck mid-adapter, second Ctrl+C / kill process; see limitations |
-| Validation false | Session `review.md` / job JSON; structured verdict guidance |
+| Validation false | Session `review.md` / job JSON / `timeline` boss_check outcome |
 | Path / size rejects | SEC-02 sandbox — intentional |
 | “Is this supported?” | `ALPHA_PRODUCT_ENTRY_POLICY.md` |
 | “How do we promote a crew?” | `docs/provider/PROVIDER_CERTIFICATION_WORKFLOW.md` |

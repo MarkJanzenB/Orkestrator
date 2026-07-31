@@ -1,14 +1,14 @@
 # PROJECT_STATE.md
 
 **Canonical engineering save file — AgentOS / Orkestrator**  
-**As of:** 2026-07-31 (ALPHA-008 — Cooperative cancel implemented)  
+**As of:** 2026-07-31 (ALPHA-009 — Job timeline observability)  
 **Audience:** Engineers with zero prior conversation context  
 
-> **Milestone:** **MVP COMPLETE** · **ALPHA-000…008 COMPLETE** · **AWAITING CTO → ALPHA-009**  
-> **ALPHA-008:** Cooperative phase-boundary cancel — freeze assessment ALL NO  
+> **Milestone:** **MVP COMPLETE** · **ALPHA-000…009 COMPLETE** · **AWAITING CTO → ALPHA-010**  
+> **ALPHA-009:** Job timeline (`ts`/`stage`/`event`/`outcome`) — freeze assessment ALL NO  
 > **Git:** `main` · tag `v0.1.0-MVP`  
-> **Next:** CTO review of ALPHA-008. **STOP** before ALPHA-009.  
-> **pytest:** 56 passed
+> **Next:** CTO review of ALPHA-009. **STOP** before ALPHA-010.  
+> **pytest:** 60 passed
 
 ---
 
@@ -97,6 +97,7 @@ MVP answer with mocks: **yes** on happy path. Adversarial gaps found then harden
 | **Config / DX docs (ALPHA-006)** | **COMPLETE** — `docs/configuration/` reference + examples |
 | **REVISE replan (ALPHA-007)** | **COMPLETE** — bounded loop; assessment ALL NO |
 | **Cooperative cancel (ALPHA-008)** | **COMPLETE** — phase-boundary; assessment ALL NO |
+| **Job timeline (ALPHA-009)** | **COMPLETE** — Job.timeline + logbook mirror; assessment ALL NO |
 | **Hard cancel (ALPHA-008)** | **NOT STARTED** — **STOP** until CTO approves |
 
 Alpha readiness decision on file: **READY FOR ALPHA WITH LIMITATIONS** (`docs/validation/ALPHA_READINESS_REPORT.md`).  
@@ -109,11 +110,11 @@ Supported live pair (policy): **opencode + opencode-alt**. `opencode-ollama`: **
 | Dimension | Status |
 |-----------|--------|
 | Milestone | **MVP COMPLETE** · **ALPHA-000…007 COMPLETE** |
-| Build / tests | **Stable** — 56 pytest passed (verified ALPHA-008) |
-| Architecture | **Frozen** — ALPHA-008 implemented XC Cancel target without amending contracts |
+| Build / tests | **Stable** — 60 pytest passed (verified ALPHA-009) |
+| Architecture | **Frozen** — ALPHA-009 timeline is observation-only (no contract thaw) |
 | Certification | READY FOR ALPHA WITH LIMITATIONS |
 | Git | **YES** — `main` · tag `v0.1.0-MVP` |
-| Ownership | CTO gate on ALPHA-008 closeout before ALPHA-009 |
+| Ownership | CTO gate on ALPHA-009 closeout before ALPHA-010 |
 
 **Classification legend used below:** Verified | Deferred | Proposed | Rejected
 
@@ -508,7 +509,7 @@ No formal `TODO` tracker file in repo. Outstanding items = Deferred Work + Recom
 
 ## 25. Recommended Next Phase
 
-**ALPHA-008 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA008_FINAL_REPORT.md`, then **ALPHA-009**.
+**ALPHA-009 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA009_FINAL_REPORT.md`, then **ALPHA-010**.
 
 ---
 
@@ -561,7 +562,7 @@ MVP complete; Alpha governance + operator policy + cert framework + first eviden
 
 ### Recommended first task
 
-**(Recommendation)** CTO review `docs/alpha/ALPHA008_FINAL_REPORT.md` + assessment. Mid-adapter hard preempt only with ADR.
+**(Recommendation)** CTO review `docs/alpha/ALPHA009_FINAL_REPORT.md` + assessment. Packaging (ALPHA-010) is low arch risk next.
 
 ### Recommended priorities
 
@@ -595,7 +596,7 @@ See §24.
 
 ### Success criteria for next session
 
-**(Recommendation)** CTO-approved ALPHA-008; ALPHA-009 under freeze discipline.
+**(Recommendation)** CTO-approved ALPHA-009; ALPHA-010 under freeze discipline.
 
 ---
 
@@ -604,7 +605,7 @@ See §24.
 | Question | Answer |
 |----------|--------|
 | MVP milestone complete? | **YES** — tag `v0.1.0-MVP` |
-| Alpha through ALPHA-008? | **YES** — cooperative cancel shipped |
+| Alpha through ALPHA-009? | **YES** — Job timeline shipped |
 | Ready for ALPHA-008? | **AWAITING CTO** |
 | Ready for production? | **NO** |
 
@@ -616,4 +617,4 @@ Alpha includes **bounded REVISE→Foreman replan** without thawing PC/XC/validat
 
 **Milestone classification:** **MVP COMPLETE** · **ALPHA-000…007 COMPLETE** · **AWAITING CTO FOR ALPHA-008**.
 
-**Handoff:** ALPHA-008 closed. **STOP** before ALPHA-009 until CTO approval.
+**Handoff:** ALPHA-009 closed. **STOP** before ALPHA-010 until CTO approval.

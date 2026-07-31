@@ -24,7 +24,7 @@ from orkestrator.adapters.registry import default_registry
 from orkestrator.artifacts import ArtifactPathError, safe_artifact_path
 from orkestrator.contracts import CONTRACTS_BY_NAME, FOREMAN, MVP_MOB_ROLES
 from orkestrator.limits import MAX_ARTIFACT_BYTES, MAX_FOREMAN_PROPOSALS, REQUIRED_MOB_ROLES
-from orkestrator.logging_exec import ExecutionLogger
+from orkestrator.logging_exec import ExecutionLogger, utcnow
 from orkestrator.skin import skin
 from orkestrator.state import Job, JobStatus, Mek, MekStatus, Mob
 from orkestrator.validation import validate_job_outputs
@@ -98,6 +98,25 @@ class OrkestratorRuntime:
             for a in self.adapters.values()
         ]
 
+    def _timeline(
+        self,
+        job: Job,
+        *,
+        stage: str,
+        event: str,
+        outcome: str | None = None,
+    ) -> None:
+        """Append a Job timeline entry and mirror it into the existing logbook."""
+        entry: dict[str, Any] = {
+            "ts": utcnow(),
+            "stage": stage,
+            "event": event,
+        }
+        if outcome is not None:
+            entry["outcome"] = outcome
+        job.timeline.append(entry)
+        self.logger.shout("job.timeline", event, job_id=job.id, data=entry)
+
     def request_cancel(self, job_id: str | None = None, reason: str = "user") -> bool:
         """Ask the Job to stop at the next phase boundary. Cooperative only (no kill)."""
         jid = job_id or self._active_job_id
@@ -122,6 +141,7 @@ class OrkestratorRuntime:
                 "retries_used": job.budget.retries_used,
             },
         )
+        self._timeline(job, stage="cancel", event="cancel.requested", outcome=reason)
         return True
 
     def _adapter_extras(self, job: Job) -> dict[str, Any]:
@@ -142,6 +162,7 @@ class OrkestratorRuntime:
         self._active_job_id = job.id
         pending = self._pending_cancel_reason
         self._pending_cancel_reason = None
+        self._timeline(job, stage="job", event="job.created")
         if pending is not None:
             self.request_cancel(job.id, pending)
         self.logger.shout("job.create", "WarBoss request accepted", job_id=job.id, data=job.to_dict())
@@ -175,6 +196,18 @@ class OrkestratorRuntime:
                 self.on_skin(skin("validate"))
                 result = validate_job_outputs(job)
                 job.validation_passed = result.ok
+                if result.ok:
+                    boss_outcome = "pass"
+                elif self._should_replan(job, result):
+                    boss_outcome = "revise"
+                else:
+                    boss_outcome = "fail"
+                self._timeline(
+                    job,
+                    stage="boss_check",
+                    event="boss_check",
+                    outcome=boss_outcome,
+                )
                 self.logger.shout(
                     "validate.result",
                     "validation finished",
@@ -205,6 +238,7 @@ class OrkestratorRuntime:
                 if result.ok:
                     job.status = JobStatus.COMPLETED
                     job.final_result = self._compose_result(job)
+                    self._timeline(job, stage="job", event="job.completed", outcome="ok")
                     self.on_skin(skin("ok"))
                     break
 
@@ -216,6 +250,7 @@ class OrkestratorRuntime:
 
                 job.status = JobStatus.FAILED
                 job.error = "; ".join(result.reasons)
+                self._timeline(job, stage="job", event="job.failed", outcome="boss_check")
                 self.on_skin(skin("bad", reason=job.error))
                 break
 
@@ -229,6 +264,12 @@ class OrkestratorRuntime:
             job.validation_passed = False
             job.final_result = None
             self._mark_incomplete_meks_failed(job)
+            self._timeline(
+                job,
+                stage=exc.stage,
+                event="job.cancelled",
+                outcome=exc.reason,
+            )
             self.logger.shout(
                 "job.cancelled",
                 "job cancelled",
@@ -247,6 +288,7 @@ class OrkestratorRuntime:
             job.status = JobStatus.FAILED
             job.error = str(exc)
             self._mark_incomplete_meks_failed(job)
+            self._timeline(job, stage="job", event="job.failed", outcome="error")
             self.logger.shout(
                 "job.fail",
                 "job failed",
@@ -288,6 +330,7 @@ class OrkestratorRuntime:
 
     def _run_foreman(self, job: Job) -> list[AcpMessage]:
         adapter = self.adapters[job.foreman_crew or self.foreman_crew]
+        self._timeline(job, stage="foreman", event="foreman.start")
         ctx = AdapterContext(
             job_id=job.id,
             role=FOREMAN,
@@ -296,6 +339,12 @@ class OrkestratorRuntime:
             extras=self._adapter_extras(job),
         )
         result = adapter.run_role(ctx)
+        self._timeline(
+            job,
+            stage="foreman",
+            event="foreman.end",
+            outcome="ok",
+        )
         self.logger.shout(
             "foreman.result",
             result.notes or "foreman returned",
@@ -318,6 +367,12 @@ class OrkestratorRuntime:
 
     def _prepare_replan(self, job: Job, result: ValidationResult) -> None:
         """Clear Mob work product and ask Foreman again (no second mob.create)."""
+        self._timeline(
+            job,
+            stage="replan",
+            event="revise",
+            outcome="replan",
+        )
         self.logger.shout(
             "job.replan",
             "REVISE → bounded Foreman replan",
@@ -381,6 +436,7 @@ class OrkestratorRuntime:
             self.on_skin(skin("mek_work", role=role, crew=adapter.name))
 
             mek.status = MekStatus.EXECUTING
+            self._timeline(job, stage=role, event=f"{role}.start")
             ctx = AdapterContext(
                 job_id=job.id,
                 role=CONTRACTS_BY_NAME[role],
@@ -390,6 +446,7 @@ class OrkestratorRuntime:
                 extras=self._adapter_extras(job),
             )
             result = adapter.run_role(ctx)
+            self._timeline(job, stage=role, event=f"{role}.end", outcome="ok")
             self._check_time_budget(job)
             # Fail closed: discard in-flight proposals if cancel arrived during the call
             self._raise_if_cancelled(job, f"post_mek_{role}")

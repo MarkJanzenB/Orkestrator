@@ -10,8 +10,12 @@ from typing import Any
 from uuid import uuid4
 
 
-def _utcnow() -> str:
+def utcnow() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def _utcnow() -> str:
+    return utcnow()
 
 
 @dataclass

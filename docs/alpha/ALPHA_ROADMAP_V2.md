@@ -126,13 +126,18 @@ Each milestone needs its **own APPROVED mission order** before code.
 
 ---
 
-## ALPHA-009 — Session Operations
+## ALPHA-009 — Runtime Observability & Job Timeline
 
 | | |
 |--|--|
-| **Maps to** | DX-04, RE-06 |
-| **Dependencies** | Persist layout |
-| **Arch impact** | CLI + ops |
+| **Maps to** | EN-02 (MVP slice), DX operator visibility |
+| **Dependencies** | ALPHA-007 / ALPHA-008 lifecycle events exist to observe |
+| **Arch impact** | Assessed **ALL NO** — Job state + existing logbook mirror |
+| **Complexity** | S |
+| **Status** | **COMPLETE** — see `ALPHA009_FINAL_REPORT.md` |
+| **Acceptance** | Success / REVISE / cancel timelines + deterministic order; 60 pytest green |
+
+**Note:** Former V2 “Session Operations” theme deferred; richer audit export remains later.
 
 ---
 
@@ -145,11 +150,12 @@ Each milestone needs its **own APPROVED mission order** before code.
 
 ---
 
-## ALPHA-011 — Observability & Audit Export
+## ALPHA-011 — Observability & Audit Export (stretch)
 
 | | |
 |--|--|
-| **Maps to** | EN-02, BL-P10 |
+| **Maps to** | EN-02 remainder, BL-P10 |
+| **Note** | MVP timeline shipped in ALPHA-009; this ID reserved for export/redaction packs |
 
 ---
 
@@ -170,4 +176,4 @@ Queue/parallel, enterprise, DR-* research — explicit CTO missions only.
 
 ## Order (summary)
 
-`000 → 008` COMPLETE → **009 session ops** (await CTO) → … · mid-adapter hard preempt only via ADR · live cert re-canary when Experimental health available
+`000 → 009` COMPLETE → **010 packaging** (await CTO) → … · session retention deferred · live cert re-canary when Experimental health available

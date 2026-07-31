@@ -82,11 +82,13 @@ Affect every `ork` subcommand unless noted.
 | `--developer CREW` | Crew for developer Mek | `mock-beta` | Same | Same | **Runtime** |
 | `--reviewer CREW` | Crew for reviewer Mek | `mock-alpha` | Same | Same | **Runtime** |
 | `--traffic PATH` | Write ACP/provider traffic JSONL | unset (off) | Writable path | Debug / cert evidence | **Tooling** (+ records during run) |
-| `--json` | Print Job snapshot JSON after result | off | flag | Scripting / CI | **Tooling** (stdout) |
+| `--json` | Print Job snapshot JSON after result (includes `timeline`) | off | flag | Scripting / CI | **Tooling** (stdout) |
 
 **Exit code:** `0` if Job `status == completed`, else `1` (including validation failure / errors / `cancelled`).
 
 **SIGINT (ALPHA-008):** First Ctrl+C during `ork run` / `ork demo` requests cooperative cancel (phase boundary). Second Ctrl+C raises KeyboardInterrupt. See `docs/alpha/ALPHA_OPERATOR_GUIDE.md`.
+
+**Timeline (ALPHA-009):** Result line includes `timeline_events: N`. Full ordered timeline is in job JSON (`timeline` field) and session `jobs/<id>.json`.
 
 ---
 

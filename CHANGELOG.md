@@ -8,6 +8,12 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 ## [Unreleased]
 
+### ALPHA-009 — Job timeline observability
+
+- Runtime: `Job.timeline` + `_timeline()` mirrored to logbook `job.timeline`
+- Tests: `tests/test_alpha009_timeline.py`
+- Assessment: `docs/alpha/ALPHA009_ARCHITECTURE_ASSESSMENT.md` (freeze ALL NO)
+
 ### ALPHA-008 — Cooperative cancel (phase-boundary)
 
 - Runtime: `request_cancel`; Job statuses `cancelling`/`cancelled`; barriers; SIGINT on CLI

@@ -117,6 +117,7 @@ class Job:
     cancel_requested: bool = False
     cancel_reason: str | None = None
     cancel_stage: str | None = None
+    timeline: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -135,4 +136,5 @@ class Job:
             "cancel_reason": self.cancel_reason,
             "cancel_stage": self.cancel_stage,
             "retries_used": self.budget.retries_used,
+            "timeline": list(self.timeline),
         }

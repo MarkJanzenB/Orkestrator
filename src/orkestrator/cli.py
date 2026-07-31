@@ -135,6 +135,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"cancel_reason: {job.cancel_reason}")
         print(f"cancel_stage: {job.cancel_stage}")
         print(f"retries_used: {job.budget.retries_used}")
+    print(f"timeline_events: {len(job.timeline)}")
     if job.final_result:
         print()
         print(job.final_result)
