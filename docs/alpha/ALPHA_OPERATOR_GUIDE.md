@@ -183,6 +183,16 @@ Every Job records an ordered `timeline` array (also in session `jobs/<id>.json` 
 
 CLI also prints `timeline_events: N`. Read events top→bottom; do not sort by `ts` (list order is authoritative). Logbook mirrors entries as `job.timeline` shouts — same story, not a second system.
 
+### Audit export (ALPHA-011)
+
+```bash
+ork export <job-id>                  # redacted pack → stdout
+ork export <job-id> -o audit.json    # write file
+ork --workspace PATH export <job-id>
+```
+
+Pack schema `orkestrator.audit.v1`: job metadata, timeline, outcome, validation, retries, cancellation. Secrets (API keys, Bearer tokens, `*_API_KEY=` values, etc.) become `***REDACTED***`. Still review before sharing — redaction is heuristic MVP, not perfect DLP.
+
 
 Invariant: **Providers propose → Runtime validates → Runtime executes.**
 

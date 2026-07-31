@@ -33,3 +33,4 @@ Cert-era detail: `docs/validation/KNOWN_LIMITATIONS_UPDATED.md`
 - **Bounded REVISE → Foreman replan** (ALPHA-007): on reviewer REVISE, runtime retries under `Budget.retry` (default 2) — Foreman replan pass (no second `mob.create`) then Mob re-run. Non-REVISE Boss Check failures still fail closed. Exhausted retries → Job FAILED.
 - **Cooperative cancel** (ALPHA-008): `request_cancel` / Ctrl+C marks Job cancelling; stops at phase boundaries; terminal `cancelled` with reason/stage/retries in logbook + job JSON. **Still no** mid-adapter hard kill.
 - **Job timeline** (ALPHA-009): ordered `timeline` on each Job (`ts`/`stage`/`event`/`outcome`); exposed via job JSON / `--json`; mirrored as `job.timeline` logbook shouts.
+- **Audit export** (ALPHA-011): `ork export <job-id>` → redacted local JSON pack (`orkestrator.audit.v1`); heuristic secret redaction; no new persistence.

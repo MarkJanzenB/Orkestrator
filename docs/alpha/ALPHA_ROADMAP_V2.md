@@ -153,12 +153,16 @@ Each milestone needs its **own APPROVED mission order** before code.
 
 ---
 
-## ALPHA-011 — Observability & Audit Export (stretch)
+## ALPHA-011 — Audit Export & Redaction
 
 | | |
 |--|--|
 | **Maps to** | EN-02 remainder, BL-P10 |
-| **Note** | MVP timeline shipped in ALPHA-009; this ID reserved for export/redaction packs |
+| **Dependencies** | ALPHA-009 timeline + persisted job JSON |
+| **Arch impact** | Assessed **ALL NO** — read-only export over existing Job state |
+| **Complexity** | S |
+| **Status** | **COMPLETE** — see `ALPHA011_FINAL_REPORT.md` |
+| **Acceptance** | Export + redaction + CLI; cancelled/REVISE covered; 68 pytest green |
 
 ---
 
@@ -179,4 +183,4 @@ Queue/parallel, enterprise, DR-* research — explicit CTO missions only.
 
 ## Order (summary)
 
-`000 → 010` COMPLETE → **011 audit export / session ops** (await CTO) → … · PyPI publish deferred · live cert re-canary when Experimental health available
+`000 → 011` COMPLETE → **012 TUI / session ops** (await CTO) → … · PyPI publish deferred · live cert re-canary when Experimental health available

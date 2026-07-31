@@ -27,6 +27,12 @@ from orkestrator.limits import MAX_ARTIFACT_BYTES, MAX_FOREMAN_PROPOSALS, REQUIR
 from orkestrator.logging_exec import ExecutionLogger, utcnow
 from orkestrator.skin import skin
 from orkestrator.state import Job, JobStatus, Mek, MekStatus, Mob
+from orkestrator.audit import (
+    build_audit_export,
+    export_job_audit,
+    find_job_snapshot,
+    load_job_snapshot,
+)
 from orkestrator.validation import validate_job_outputs
 from orkestrator.validation.admit import validate_admission
 from orkestrator.validation.framework import ValidationResult
@@ -97,6 +103,17 @@ class OrkestratorRuntime:
             }
             for a in self.adapters.values()
         ]
+
+    def export_audit(self, job: Job | str) -> dict[str, Any]:
+        """Build a redacted audit pack from an in-memory Job or persisted job id/path."""
+        if isinstance(job, Job):
+            return export_job_audit(job)
+        sid = str(job)
+        local = self.session_dir / "jobs" / f"{sid}.json"
+        if not sid.endswith(".json") and local.is_file():
+            return build_audit_export(load_job_snapshot(local))
+        path = find_job_snapshot(self.workspace, sid)
+        return build_audit_export(load_job_snapshot(path))
 
     def _timeline(
         self,

@@ -2,7 +2,7 @@
 
 Deterministic runtime that orchestrates interchangeable AI providers through **role contracts** and **ACP** (propose → validate → execute).
 
-> **Status:** MVP complete (`v0.1.0-MVP`) · ALPHA-000…010 complete · Next: ALPHA-011 (await CTO)  
+> **Status:** MVP complete (`v0.1.0-MVP`) · ALPHA-000…011 complete · Next: ALPHA-012 (await CTO)  
 > **Install:** [`docs/releases/PACKAGING_GUIDE.md`](docs/releases/PACKAGING_GUIDE.md)
 
 > MVP question: Can a deterministic runtime successfully orchestrate multiple interchangeable AI providers through role contracts while remaining provider-agnostic?
@@ -47,7 +47,7 @@ CLI status lines use Orky wording. Protocol and logs stay professional/ACP.
 | [`docs/provider/PROVIDER_CERTIFICATION_STANDARD.md`](docs/provider/PROVIDER_CERTIFICATION_STANDARD.md) | How crews get promoted/demoted |
 | [`docs/configuration/CONFIGURATION_REFERENCE.md`](docs/configuration/CONFIGURATION_REFERENCE.md) | CLI flags & env (existing only) |
 | [`docs/configuration/CONFIGURATION_EXAMPLES.md`](docs/configuration/CONFIGURATION_EXAMPLES.md) | Mock / Supported / Experimental examples |
-| [`docs/alpha/ALPHA_OPERATOR_GUIDE.md`](docs/alpha/ALPHA_OPERATOR_GUIDE.md) | How to run Alpha |
+| [`docs/alpha/ALPHA_OPERATOR_GUIDE.md`](docs/alpha/ALPHA_OPERATOR_GUIDE.md) | How to run Alpha (`ork export` for audit packs) |
 | [`docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md`](docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md) | Supported / experimental / unsupported crews |
 | [`docs/alpha/ALPHA_ENTRY_GUIDE.md`](docs/alpha/ALPHA_ENTRY_GUIDE.md) | Alpha phase governance |
 | [`docs/governance/CONTRIBUTION_WORKFLOW.md`](docs/governance/CONTRIBUTION_WORKFLOW.md) | Mission workflow / DoD / STOP |

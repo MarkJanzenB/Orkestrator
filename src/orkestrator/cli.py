@@ -12,6 +12,7 @@ from orkestrator import __version__
 from orkestrator.adapters.mocks import default_registry as mock_registry
 from orkestrator.adapters.registry import full_registry, real_crews
 from orkestrator.adapters.traffic import set_traffic_path
+from orkestrator.audit import audit_json, build_audit_export, find_job_snapshot, load_job_snapshot
 from orkestrator.runtime import OrkestratorRuntime
 
 DEFAULT_WORKSPACE = Path.cwd() / ".orkestrator"
@@ -69,11 +70,36 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("crews", help="List crews")
 
+    exp_p = sub.add_parser("export", help="Export a redacted Job audit pack (local JSON)")
+    exp_p.add_argument("job", help="Job id or path to jobs/<id>.json")
+    exp_p.add_argument(
+        "-o",
+        "--output",
+        type=Path,
+        default=None,
+        help="Write audit JSON to this path (default: stdout)",
+    )
+
     args = parser.parse_args(argv)
 
     def emit(s: str) -> None:
         print(s)
         print()
+
+    if args.cmd == "export":
+        try:
+            path = find_job_snapshot(args.workspace, args.job)
+            pack = build_audit_export(load_job_snapshot(path))
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            print(f"export failed: {exc}", file=sys.stderr)
+            return 1
+        text = audit_json(pack)
+        if args.output:
+            args.output.write_text(text, encoding="utf-8")
+            print(f"wrote {args.output}")
+        else:
+            sys.stdout.write(text)
+        return 0
 
     adapters = _registry(args.registry)
 

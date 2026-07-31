@@ -81,6 +81,16 @@ Affect every `ork` subcommand unless noted.
 | **Affects** | **Tooling** — read-only probe (still constructs runtime briefly) |
 | **Tip** | `ork crews --registry mock` vs `--registry real` |
 
+### `ork export JOB`
+
+| | |
+|--|--|
+| **Purpose** | Export redacted audit pack for a persisted Job |
+| **Args** | `JOB` = job id or path to `jobs/<id>.json` |
+| **`-o` / `--output PATH`** | Write JSON file (default: stdout) |
+| **`--workspace`** | Search `sessions/*/jobs/` under workspace |
+| **Affects** | **Tooling** — read-only; does not run a Job |
+
 ### `ork run REQUEST…`
 
 | Flag / arg | Purpose | Default | Valid values | When to change | Affects |

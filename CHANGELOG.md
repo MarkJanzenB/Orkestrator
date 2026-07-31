@@ -8,6 +8,12 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 ## [Unreleased]
 
+### ALPHA-011 — Audit export & redaction
+
+- `orkestrator.audit` + `ork export` / `Runtime.export_audit` (redacted `orkestrator.audit.v1`)
+- Tests: `tests/test_alpha011_audit.py`
+- Assessment: `docs/alpha/ALPHA011_ARCHITECTURE_ASSESSMENT.md` (freeze ALL NO)
+
 ### ALPHA-010 — Packaging, installation & MVP distribution
 
 - `docs/releases/PACKAGING_GUIDE.md` — install commands, version map, pitfalls

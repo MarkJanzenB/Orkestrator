@@ -100,7 +100,7 @@ Expect:
 
 - `ork --version` → `ork 0.1.0` (package version)  
 - `ork demo` → Job `completed`  
-- pytest → **62 passed** (count may grow; do not regress trust tests)
+- pytest → **68 passed** (count may grow; do not regress trust tests)
 
 Import check:
 
