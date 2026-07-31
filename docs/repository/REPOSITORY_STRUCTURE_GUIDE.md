@@ -28,6 +28,7 @@ Orkestrator/
 |------|------|---------|
 | `docs/ARCHITECTURE.md`, `CONSTITUTION.md`, `PHILOSOPHY.md` | Core canon | Amend via ADR/mission |
 | `docs/alpha/` | Alpha plan SoT + entry guide | Living for Alpha |
+| `docs/provider/` | Provider certification framework (ALPHA-004) | Living |
 | `docs/governance/` | Contribution workflow | Living |
 | `docs/ADR/` | Alpha/governance ADRs | Append-only |
 | `docs/ADR/`, `docs/ARCHITECTURE_DECISION_RECORDS/` | MVP/hardening ADRs (dual folders — historical) | Append-only preferred |
