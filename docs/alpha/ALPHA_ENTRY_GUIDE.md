@@ -128,7 +128,7 @@ Missions may be **docs-only** (e.g. ALPHA-000…002) or **product** (later). Bot
 3. Decisions
    docs/ARCHITECTURE_DECISION_RECORDS/
    docs/ADR/
-   docs/adr/             (Alpha/governance ADRs; see ADR-ALPHA-01)
+   docs/ADR/             (Alpha/governance ADRs; see ADR-ALPHA-01)
 
 4. Evidence (immutable snapshots)
    docs/validation/, docs/hardening/, docs/qa/, docs/waaagh/
@@ -165,5 +165,5 @@ If a historical doc conflicts with living SoT, **believe living SoT** and leave 
 
 ## 12. Milestone ID note
 
-ALPHA-001 was executed as **Repository Foundation** (not the originally planned product “Alpha Entry”). See [`docs/adr/ADR-ALPHA-01-milestone-renumbering.md`](../adr/ADR-ALPHA-01-milestone-renumbering.md).  
+ALPHA-001 was executed as **Repository Foundation** (not the originally planned product “Alpha Entry”). See [`docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`](../ADR/ADR-ALPHA-01-milestone-renumbering.md).  
 ALPHA-002 (this mission) establishes **Alpha Entry governance**. Product P0 (operator guide, supported-crew policy, structured verdict) is **ALPHA-003**.

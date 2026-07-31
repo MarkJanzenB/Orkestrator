@@ -68,7 +68,7 @@ ALPHA-002 COMPLETE — Alpha Entry governance docs
   → ALPHA-008+ session / packaging / observability / stretch
 ```
 
-Detail: `ALPHA_ROADMAP_V2.md` · Graph: `ALPHA_DEPENDENCY_GRAPH.md` · Renumber ADR: `docs/adr/ADR-ALPHA-01-milestone-renumbering.md`
+Detail: `ALPHA_ROADMAP_V2.md` · Graph: `ALPHA_DEPENDENCY_GRAPH.md` · Renumber ADR: `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`
 
 ---
 

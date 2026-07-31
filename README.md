@@ -44,7 +44,7 @@ CLI status lines use Orky wording. Protocol and logs stay professional/ACP.
 | [`docs/governance/CONTRIBUTION_WORKFLOW.md`](docs/governance/CONTRIBUTION_WORKFLOW.md) | Mission workflow / DoD / STOP |
 | [`docs/alpha/`](docs/alpha/) | Alpha roadmap SoT |
 | [`docs/repository/`](docs/repository/) | Repo audit & structure |
-| [`docs/adr/ADR-ALPHA-01-milestone-renumbering.md`](docs/adr/ADR-ALPHA-01-milestone-renumbering.md) | Milestone ID history |
+| [`docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`](docs/ADR/ADR-ALPHA-01-milestone-renumbering.md) | Milestone ID history |
 | [`docs/releases/`](docs/releases/) | MVP freeze pack |
 | [`CHANGELOG.md`](CHANGELOG.md) | History |
 | [`PROJECT_STATE.md`](PROJECT_STATE.md) | Living engineering status |

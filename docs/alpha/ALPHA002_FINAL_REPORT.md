@@ -20,7 +20,7 @@ Alpha governance is documented: entry guide, contribution workflow, and ADR reco
 |------|
 | `docs/alpha/ALPHA_ENTRY_GUIDE.md` |
 | `docs/governance/CONTRIBUTION_WORKFLOW.md` |
-| `docs/adr/ADR-ALPHA-01-milestone-renumbering.md` |
+| `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md` |
 | `docs/alpha/ALPHA002_FINAL_REPORT.md` |
 
 ---
@@ -38,7 +38,7 @@ Alpha governance is documented: entry guide, contribution workflow, and ADR reco
 | `CONTRIBUTING.md` | Pointer to contribution workflow |
 | `CHANGELOG.md` | Unreleased ALPHA-002 |
 | `ALPHA_ROADMAP.md` | Next mission note |
-| `docs/repository/REPOSITORY_STRUCTURE_GUIDE.md` | Doc map includes governance + `docs/adr/` |
+| `docs/repository/REPOSITORY_STRUCTURE_GUIDE.md` | Doc map includes governance + `docs/ADR/` |
 
 ---
 
@@ -66,7 +66,7 @@ Alpha governance is documented: entry guide, contribution workflow, and ADR reco
 |------|------------|
 | Contributors still follow ALPHA-000 ID table | ADR + V2 + entry guide §12 |
 | ALPHA-002 name overload (“Entry” vs product controls) | Explicit split 002/003 in V2 and ADR |
-| `docs/adr/` vs older ADR folders | Documented in hierarchy; unify later (P2) |
+| `docs/ADR/` vs older ADR folders | Documented in hierarchy; unify later (P2) |
 
 ---
 

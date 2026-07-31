@@ -4,7 +4,7 @@
 **Amendments:**  
 - ALPHA-001 order — foundation first; IDs shifted  
 - ALPHA-002 order — governance entry docs; product entry → ALPHA-003; later IDs shifted again  
-**Record:** `docs/adr/ADR-ALPHA-01-milestone-renumbering.md`  
+**Record:** `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`  
 **Item catalog:** root `ALPHA_ROADMAP.md`  
 **Complexity:** S · M · L · XL  
 

@@ -47,7 +47,7 @@ Create or amend an ADR when the change:
 - Changes Alpha sequencing / milestone meaning in a way future readers must understand, or
 - Introduces a lasting engineering policy
 
-**Alpha/governance ADRs:** prefer `docs/adr/ADR-ALPHA-NN-*.md`.  
+**Alpha/governance ADRs:** prefer `docs/ADR/ADR-ALPHA-NN-*.md`.  
 **Hardening/runtime ADRs:** existing trees under `docs/ARCHITECTURE_DECISION_RECORDS/` and `docs/ADR/`.
 
 No ADR → no frozen-surface edit.

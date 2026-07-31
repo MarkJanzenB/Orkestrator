@@ -2,7 +2,7 @@
 
 **Status:** Item catalog (sequencing → `docs/alpha/ALPHA_ROADMAP_V2.md`).  
 **Do not start ALPHA-003 until CTO approves ALPHA-002 closeout.**  
-**Renumber history:** `docs/adr/ADR-ALPHA-01-milestone-renumbering.md`
+**Renumber history:** `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`
 
 Complexity: **S** small · **M** medium · **L** large · **XL** research/unknown  
 Priority: **P0** Alpha entry · **P1** Alpha core · **P2** stretch · **P3** later

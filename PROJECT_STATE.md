@@ -8,7 +8,7 @@
 > **Fact vs recommendation:** Unmarked statements are verified against the repository at handoff. Items labeled **(Recommendation)** are not verified deliverables.  
 > **Release pack:** `docs/releases/` · `ALPHA_ROADMAP.md` · `BACKLOG.md` · `CHANGELOG.md` · `MVP_TAG.md`  
 > **Alpha plan SoT:** `docs/alpha/` · **Entry guide:** `docs/alpha/ALPHA_ENTRY_GUIDE.md`  
-> **Governance:** `docs/governance/CONTRIBUTION_WORKFLOW.md` · **Renumber ADR:** `docs/adr/ADR-ALPHA-01-milestone-renumbering.md`  
+> **Governance:** `docs/governance/CONTRIBUTION_WORKFLOW.md` · **Renumber ADR:** `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`  
 > **Repo foundation:** `docs/repository/` · `CONTRIBUTING.md` · `docs/DEVELOPMENT_SETUP.md`  
 > **Certification:** EC-VALIDATION-01 — READY FOR ALPHA WITH LIMITATIONS (`docs/validation/`)  
 > **Git:** initialized · tag `v0.1.0-MVP` · branch `main`  
@@ -397,7 +397,7 @@ High deferred with ADR: MS-04 only.
 | `docs/waaagh/*` | Present (successor/ops) |
 | `docs/alpha/ALPHA_ENTRY_GUIDE.md` | **Alpha Entry governance** (ALPHA-002) |
 | `docs/governance/*` | Contribution workflow |
-| `docs/adr/*` | Alpha/governance ADRs (ADR-ALPHA-01) |
+| `docs/ADR/*` | Alpha/governance ADRs (ADR-ALPHA-01) |
 | `docs/repository/*` | **Repo foundation** (ALPHA-001) |
 | `CONTRIBUTING.md` / `docs/DEVELOPMENT_SETUP.md` | Contributor + setup |
 | `docs/alpha/*` | **Alpha planning SoT** |
@@ -508,7 +508,7 @@ No formal `TODO` tracker file in repo. Outstanding items = Deferred Work + Recom
 
 ## 26. Roadmap
 
-**Canonical:** `docs/alpha/ALPHA_ROADMAP_V2.md` · **Entry:** `ALPHA_ENTRY_GUIDE.md` · **Renumber:** `docs/adr/ADR-ALPHA-01-milestone-renumbering.md`  
+**Canonical:** `docs/alpha/ALPHA_ROADMAP_V2.md` · **Entry:** `ALPHA_ENTRY_GUIDE.md` · **Renumber:** `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`  
 **Catalogs:** `ALPHA_ROADMAP.md` · `BACKLOG.md` · `CHANGELOG.md`
 
 Sequence: `000–002 COMPLETE` → **003 product entry** → 004 providers → 005+ per V2.

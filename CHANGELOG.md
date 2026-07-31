@@ -12,7 +12,7 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 - `docs/alpha/ALPHA_ENTRY_GUIDE.md`
 - `docs/governance/CONTRIBUTION_WORKFLOW.md`
-- `docs/adr/ADR-ALPHA-01-milestone-renumbering.md`
+- `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`
 - V2 sequencing: product Alpha Entry → ALPHA-003
 
 ### ALPHA-001 — Repository Foundation & Developer Experience
