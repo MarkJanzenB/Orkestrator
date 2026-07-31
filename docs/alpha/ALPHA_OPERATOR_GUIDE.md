@@ -200,8 +200,8 @@ Pack schema `orkestrator.audit.v1`: job metadata, timeline, outcome, validation,
 | Command | Purpose |
 |---------|---------|
 | `ork jobs` | List Jobs (newest first); `--json` / `--limit N` |
-| `ork doctor` | Workspace readiness: session/job counts, retention, OpenCode on PATH |
-| `ork export latest` | Export newest Job audit pack |
+| `ork doctor` | Readiness + integrity: severity `ok`/`warn`/`fail` (exit 0/1/2); job status counts; corrupt JSON; not certification |
+| `ork export latest` | Export newest Job audit pack (fail-closed if snapshot incomplete) |
 
 Does not run Jobs. Read-only over existing snapshots — Runtime Authority preserved.
 

@@ -198,8 +198,10 @@ Each milestone needs its **own APPROVED mission order** before code.
 
 Queue/parallel, enterprise, process-supervision ADR, TUI, DR-* — explicit CTO missions only.
 
+**Active program:** Beta Hardening (see `docs/beta/`). ALPHA-014 feature/cert work is deferred while trust batches run.
+
 ---
 
 ## Order (summary)
 
-`000 → 013` COMPLETE (+ ARCH-001/002) → **014** (await CTO: cert re-canary **or** process-supervision ADR) · PyPI deferred · no daemon GC
+`000 → 013` COMPLETE (+ ARCH-001/002) → **BETA-HARDENING-01** COMPLETE → **BETA-HARDENING-02** (await CTO) · ALPHA-014 deferred · PyPI deferred · no daemon GC

@@ -12,7 +12,12 @@ from orkestrator import __version__
 from orkestrator.adapters.mocks import default_registry as mock_registry
 from orkestrator.adapters.registry import full_registry, real_crews
 from orkestrator.adapters.traffic import set_traffic_path
-from orkestrator.audit import audit_json, build_audit_export, load_job_snapshot
+from orkestrator.audit import (
+    audit_json,
+    build_audit_export,
+    load_job_snapshot,
+    validate_audit_pack,
+)
 from orkestrator.runtime import OrkestratorRuntime
 from orkestrator.workspace_ops import doctor_report, list_jobs, resolve_job_ref
 
@@ -127,14 +132,19 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(report, indent=2, sort_keys=True))
         else:
             print(f"orkestrator: {report['orkestrator_version']}")
+            print(f"severity: {report['severity']} (exit={report['exit_code']})")
             print(f"workspace: {report['workspace']} (exists={report['workspace_exists']})")
-            print(f"sessions: {report['sessions']}  jobs: {report['jobs']}")
+            print(f"sessions: {report['sessions']}  jobs: {report['jobs']}  corrupt: {report['corrupt_jobs']}")
+            print(f"job_status_counts: {report['job_status_counts']}")
             print(f"latest: {report['latest_job_id']} ({report['latest_job_status']})")
             print(f"retention: {report['retention']}")
             print(f"exports_dir: {report['exports_dir']} (exists={report['exports_dir_exists']})")
             print(f"opencode_on_path: {report['opencode_on_path']}")
             print(f"runtime_authority: {report['runtime_authority']}")
-        return 0 if report["workspace_exists"] else 1
+            print("certification: false (doctor is readiness, not provider cert)")
+            for c in report["checks"]:
+                print(f"  [{c['level']}] {c['code']}: {c['detail']}")
+        return int(report["exit_code"])
 
     if args.cmd == "jobs":
         rows = list_jobs(args.workspace)[: max(0, args.limit)]
@@ -201,7 +211,8 @@ def main(argv: list[str] | None = None) -> int:
         try:
             path = resolve_job_ref(args.workspace, args.job)
             pack = build_audit_export(load_job_snapshot(path))
-        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            validate_audit_pack(pack)
+        except (OSError, ValueError, json.JSONDecodeError, FileNotFoundError) as exc:
             print(f"export failed: {exc}", file=sys.stderr)
             return 1
         text = audit_json(pack)

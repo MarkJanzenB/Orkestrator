@@ -8,6 +8,12 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 ## [Unreleased]
 
+### BETA-HARDENING-01 — Doctor integrity & export validation
+
+- `ork doctor` severity ok/warn/fail (exit 0/1/2), corrupt job scan, status counts
+- Fail-closed audit export snapshot/pack validators
+- `docs/beta/BETA_HARDENING_01_CONVERGENCE_REPORT.md`
+
 ### ALPHA-013 + ARCH-002 — Workspace inspect & architecture convergence
 
 - `ork jobs`, `ork doctor`, `ork export latest|last`

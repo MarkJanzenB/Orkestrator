@@ -1,4 +1,4 @@
-"""Workspace inspection — jobs index & doctor (ALPHA-013).
+"""Workspace inspection — jobs index & doctor (ALPHA-013 + Beta hardening).
 
 Read-only ops over existing session/job JSON. Does not change Job execution.
 """
@@ -7,12 +7,18 @@ from __future__ import annotations
 
 import json
 import shutil
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from orkestrator import __version__
 from orkestrator.retention import EXPORTS_DIR, list_sessions, load_policy
+
+# Exit codes for `ork doctor` (tooling trust signals — not certification).
+DOCTOR_OK = 0
+DOCTOR_WARN = 1
+DOCTOR_FAIL = 2
 
 
 @dataclass(frozen=True)
@@ -37,8 +43,46 @@ class JobRecord:
         }
 
 
+def _job_json_paths(workspace: Path) -> list[Path]:
+    out: list[Path] = []
+    for sess in list_sessions(workspace):
+        jobs_dir = sess.path / "jobs"
+        if not jobs_dir.is_dir():
+            continue
+        for jp in sorted(jobs_dir.glob("*.json")):
+            if jp.name == "index.json":
+                continue
+            out.append(jp)
+    return out
+
+
+def list_corrupt_jobs(workspace: Path) -> list[str]:
+    """Paths of job JSON that are unreadable or not objects (integrity signal)."""
+    bad: list[str] = []
+    ws = Path(workspace)
+    if not ws.is_dir():
+        return bad
+    for jp in _job_json_paths(ws):
+        try:
+            data = json.loads(jp.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+            bad.append(str(jp))
+            continue
+        if not isinstance(data, dict):
+            bad.append(str(jp))
+            continue
+        jid = data.get("id")
+        status = data.get("status")
+        if not isinstance(jid, str) or not jid.strip():
+            bad.append(str(jp))
+            continue
+        if not isinstance(status, str) or not status.strip():
+            bad.append(str(jp))
+    return bad
+
+
 def list_jobs(workspace: Path) -> list[JobRecord]:
-    """All Job snapshots under workspace/sessions (newest first)."""
+    """All valid Job snapshots under workspace/sessions (newest first)."""
     out: list[JobRecord] = []
     for sess in list_sessions(workspace):
         jobs_dir = sess.path / "jobs"
@@ -49,9 +93,15 @@ def list_jobs(workspace: Path) -> list[JobRecord]:
                 continue
             try:
                 data = json.loads(jp.read_text(encoding="utf-8"))
-            except (OSError, json.JSONDecodeError):
+            except (OSError, json.JSONDecodeError, UnicodeDecodeError):
                 continue
             if not isinstance(data, dict):
+                continue
+            jid = data.get("id")
+            status = data.get("status")
+            if not isinstance(jid, str) or not jid.strip():
+                continue
+            if not isinstance(status, str) or not status.strip():
                 continue
             try:
                 mtime = jp.stat().st_mtime
@@ -62,8 +112,8 @@ def list_jobs(workspace: Path) -> list[JobRecord]:
                 req = str(req)
             out.append(
                 JobRecord(
-                    job_id=str(data.get("id") or jp.stem),
-                    status=str(data.get("status") or "unknown"),
+                    job_id=jid,
+                    status=status,
                     session_id=sess.session_id,
                     path=jp,
                     mtime=mtime,
@@ -91,26 +141,79 @@ def resolve_job_ref(workspace: Path, ref: str) -> Path:
 
 
 def doctor_report(workspace: Path) -> dict[str, Any]:
-    """Operator readiness snapshot (tooling only — no Job execution)."""
+    """Operator readiness + integrity snapshot (tooling only — no Job execution)."""
     ws = Path(workspace)
-    jobs = list_jobs(ws) if ws.exists() else []
-    sessions = list_sessions(ws) if ws.exists() else []
+    checks: list[dict[str, str]] = []
+    severity = "ok"
+
+    def note(level: str, code: str, detail: str) -> None:
+        nonlocal severity
+        checks.append({"level": level, "code": code, "detail": detail})
+        if level == "fail":
+            severity = "fail"
+        elif level == "warn" and severity == "ok":
+            severity = "warn"
+
+    if not ws.exists():
+        note("fail", "workspace_missing", f"path does not exist: {ws}")
+    elif not ws.is_dir():
+        note("fail", "workspace_not_dir", f"path is not a directory: {ws}")
+
+    jobs: list[JobRecord] = []
+    sessions_n = 0
+    corrupt: list[str] = []
+    retention: Any = None
+
+    if ws.is_dir():
+        try:
+            sessions_n = len(list_sessions(ws))
+        except OSError as exc:
+            note("fail", "sessions_unreadable", str(exc))
+        try:
+            retention = load_policy(ws).to_dict()
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            retention = {"error": str(exc)}
+            note("fail", "retention_invalid", str(exc))
+        jobs = list_jobs(ws)
+        corrupt = list_corrupt_jobs(ws)
+        if corrupt:
+            note(
+                "warn",
+                "corrupt_jobs",
+                f"{len(corrupt)} unreadable or incomplete job JSON file(s)",
+            )
+
+    status_counts = dict(Counter(r.status for r in jobs))
     exports = ws / EXPORTS_DIR
-    try:
-        policy = load_policy(ws).to_dict() if ws.exists() else None
-    except (OSError, ValueError, json.JSONDecodeError) as exc:
-        policy = {"error": str(exc)}
+    opencode = shutil.which("opencode") is not None
+    if ws.is_dir() and not opencode:
+        checks.append(
+            {
+                "level": "info",
+                "code": "opencode_missing",
+                "detail": "opencode not on PATH (mock registry still works)",
+            }
+        )
+
+    exit_code = {"ok": DOCTOR_OK, "warn": DOCTOR_WARN, "fail": DOCTOR_FAIL}[severity]
     return {
         "orkestrator_version": __version__,
         "workspace": str(ws.resolve()) if ws.exists() else str(ws),
         "workspace_exists": ws.is_dir(),
-        "sessions": len(sessions),
+        "sessions": sessions_n,
         "jobs": len(jobs),
+        "job_status_counts": status_counts,
+        "corrupt_jobs": len(corrupt),
+        "corrupt_job_paths": corrupt[:20],  # ponytail: cap list; full scan via count
         "latest_job_id": jobs[0].job_id if jobs else None,
         "latest_job_status": jobs[0].status if jobs else None,
-        "retention": policy,
+        "retention": retention,
         "exports_dir": str(exports),
         "exports_dir_exists": exports.is_dir(),
-        "opencode_on_path": shutil.which("opencode") is not None,
+        "opencode_on_path": opencode,
         "runtime_authority": "Runtime owns reality; workers only propose",
+        "severity": severity,
+        "checks": checks,
+        "exit_code": exit_code,
+        "certification": False,  # doctor ≠ provider certification
     }

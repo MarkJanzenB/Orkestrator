@@ -50,8 +50,43 @@ def _redact_string(text: str) -> str:
     return text
 
 
+def require_exportable_snapshot(snapshot: dict[str, Any]) -> None:
+    """Fail closed if a Job snapshot cannot form a trustworthy audit pack."""
+    if not isinstance(snapshot, dict):
+        raise ValueError("job snapshot must be a JSON object")
+    jid = snapshot.get("id")
+    status = snapshot.get("status")
+    if not isinstance(jid, str) or not jid.strip():
+        raise ValueError("job snapshot missing id")
+    if not isinstance(status, str) or not status.strip():
+        raise ValueError("job snapshot missing status")
+
+
+def validate_audit_pack(pack: dict[str, Any]) -> None:
+    """Fail closed if an audit pack is incomplete or wrong schema."""
+    if not isinstance(pack, dict):
+        raise ValueError("audit pack must be a JSON object")
+    if pack.get("schema") != AUDIT_SCHEMA:
+        raise ValueError(f"audit pack schema must be {AUDIT_SCHEMA}")
+    job = pack.get("job")
+    if not isinstance(job, dict):
+        raise ValueError("audit pack missing job object")
+    if not isinstance(job.get("id"), str) or not str(job["id"]).strip():
+        raise ValueError("audit pack missing job.id")
+    if not isinstance(job.get("status"), str) or not str(job["status"]).strip():
+        raise ValueError("audit pack missing job.status")
+    for key in ("outcome", "validation", "retries"):
+        if not isinstance(pack.get(key), dict):
+            raise ValueError(f"audit pack missing {key} object")
+    if not isinstance(pack.get("timeline"), list):
+        raise ValueError("audit pack timeline must be a list")
+    if "cancellation" not in pack:
+        raise ValueError("audit pack missing cancellation field")
+
+
 def build_audit_export(snapshot: dict[str, Any]) -> dict[str, Any]:
     """Build a deterministic audit pack from a Job.to_dict()-shaped snapshot."""
+    require_exportable_snapshot(snapshot)
     budget = snapshot.get("budget") or {}
     cancel: dict[str, Any] | None = None
     if snapshot.get("cancel_requested") or snapshot.get("status") == "cancelled":
@@ -87,7 +122,9 @@ def build_audit_export(snapshot: dict[str, Any]) -> dict[str, Any]:
         "cancellation": cancel,
         "timeline": list(snapshot.get("timeline") or []),
     }
-    return redact(pack)
+    out = redact(pack)
+    validate_audit_pack(out)
+    return out
 
 
 def export_job_audit(job: Job) -> dict[str, Any]:

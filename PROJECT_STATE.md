@@ -1,15 +1,16 @@
 # PROJECT_STATE.md
 
 **Canonical engineering save file — AgentOS / Orkestrator**  
-**As of:** 2026-07-31 (ALPHA-013 + ARCH-002 convergence)  
+**As of:** 2026-07-31 (BETA-HARDENING-01)  
 **Audience:** Engineers with zero prior conversation context  
 
-> **Milestone:** **MVP COMPLETE** · **ALPHA-000…013** · **ARCH-001/002** · **AWAITING CTO → ALPHA-014**  
-> **ALPHA-013:** `ork jobs` / `ork doctor` / `export latest` — freeze ALL NO  
-> **ARCH-002:** Architecture review converged — see `docs/alpha/ALPHA013_ARCH002_CONVERGENCE_REPORT.md`  
+> **Milestone:** **MVP COMPLETE** · **ALPHA-000…013** · **ARCH-001/002** · **BETA-HARDENING-01**  
+> **Phase:** Beta Hardening — trust without architectural complexity  
+> **BETA-HARDENING-01:** doctor severity/integrity + export fail-closed validation — freeze ALL NO  
+> **Report:** `docs/beta/BETA_HARDENING_01_CONVERGENCE_REPORT.md`  
 > **Git:** `main` · tag `v0.1.0-MVP`  
-> **Next:** CTO review of convergence report. **STOP** before ALPHA-014.  
-> **pytest:** 79 passed
+> **Next:** CTO review → BETA-HARDENING-02. **STOP** before next batch.  
+> **pytest:** 86 passed
 
 ---
 
@@ -117,11 +118,11 @@ Supported live pair (policy): **opencode + opencode-alt**. `opencode-ollama`: **
 | Dimension | Status |
 |-----------|--------|
 | Milestone | **MVP COMPLETE** · **ALPHA-000…007 COMPLETE** |
-| Build / tests | **Stable** — 79 pytest passed (verified ALPHA-013) |
-| Architecture | **Frozen** — ALPHA-013 ops CLI + ARCH-002 convergence; Runtime Authority intact |
+| Build / tests | **Stable** — 86 pytest passed (verified BETA-HARDENING-01) |
+| Architecture | **Frozen** — Beta hardening ops-only; Runtime Authority intact |
 | Certification | READY FOR ALPHA WITH LIMITATIONS |
 | Git | **YES** — `main` · tag `v0.1.0-MVP` |
-| Ownership | CTO gate on ALPHA013/ARCH002 convergence before ALPHA-014 |
+| Ownership | CTO gate on BETA-HARDENING-01 before BETA-HARDENING-02 |
 
 **Classification legend used below:** Verified | Deferred | Proposed | Rejected
 
@@ -516,7 +517,7 @@ No formal `TODO` tracker file in repo. Outstanding items = Deferred Work + Recom
 
 ## 25. Recommended Next Phase
 
-**ALPHA-013 + ARCH-002 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA013_ARCH002_CONVERGENCE_REPORT.md`, then **ALPHA-014**.
+**BETA-HARDENING-01 COMPLETE.** Next: **CTO review** of `docs/beta/BETA_HARDENING_01_CONVERGENCE_REPORT.md`, then **BETA-HARDENING-02**.
 
 ---
 
@@ -612,7 +613,7 @@ See §24.
 | Question | Answer |
 |----------|--------|
 | MVP milestone complete? | **YES** — tag `v0.1.0-MVP` |
-| Alpha through ALPHA-013? | **YES** — workspace inspect + ARCH-002 convergence |
+| Alpha through ALPHA-013 + Beta-01? | **YES** — doctor/export trust hardening |
 | Ready for ALPHA-008? | **AWAITING CTO** |
 | Ready for production? | **NO** |
 
@@ -624,4 +625,4 @@ Alpha includes **bounded REVISE→Foreman replan** without thawing PC/XC/validat
 
 **Milestone classification:** **MVP COMPLETE** · **ALPHA-000…007 COMPLETE** · **AWAITING CTO FOR ALPHA-008**.
 
-**Handoff:** ALPHA-013 + ARCH-002 closed. **STOP** before ALPHA-014 until CTO approval.
+**Handoff:** BETA-HARDENING-01 closed. **STOP** before BETA-HARDENING-02 until CTO approval.
