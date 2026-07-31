@@ -2,7 +2,7 @@
 
 **Mission:** ALPHA-000 · Alpha Planning & Product Architecture  
 **Product:** AgentOS / Orkestrator · **Intent version:** v0.1.0-MVP → Alpha  
-**Status:** PLANNING COMPLETE · ALPHA-001…011 COMPLETE · next ALPHA-012 (CTO)  
+**Status:** PLANNING COMPLETE · ALPHA-001…012 COMPLETE · next ALPHA-013 (CTO)  
 **Architecture:** FROZEN (PC-1.0 · XC-1.0 · propose→validate→execute)  
 **Configuration:** `docs/configuration/CONFIGURATION_REFERENCE.md`  
 **REVISE:** Bounded replan shipped (ALPHA-007) — see `ALPHA007_ARCHITECTURE_ASSESSMENT.md`  
@@ -10,6 +10,7 @@
 **Timeline:** Job timeline observability shipped (ALPHA-009) — see `ALPHA009_ARCHITECTURE_ASSESSMENT.md`  
 **Packaging:** Install/distribution guide shipped (ALPHA-010) — see `docs/releases/PACKAGING_GUIDE.md`  
 **Audit export:** Redacted Job packs shipped (ALPHA-011) — see `ALPHA011_ARCHITECTURE_ASSESSMENT.md`  
+**Retention/GC:** Session retention shipped (ALPHA-012) — see `ALPHA012_ARCHITECTURE_ASSESSMENT.md`  
 **Entry decision:** READY FOR ALPHA WITH LIMITATIONS (`docs/validation/ALPHA_READINESS_REPORT.md`)  
 **Entry guide:** `docs/alpha/ALPHA_ENTRY_GUIDE.md`  
 **Operator guide:** `docs/alpha/ALPHA_OPERATOR_GUIDE.md`  
@@ -68,11 +69,11 @@ Ship a **productizable** WarBoss CLI on the certified OpenCode-shaped path, with
 ## 5. Implementation order (summary)
 
 ```
-ALPHA-000…011 COMPLETE (011 = audit export / redaction)
-  → ALPHA-012 TUI / session ops (CTO)
+ALPHA-000…012 COMPLETE (012 = session retention / GC)
+  → ALPHA-013+ (CTO)
 ```
 
-**Next:** CTO review of ALPHA-011 → then ALPHA-012.
+**Next:** CTO review of ALPHA-012 → then ALPHA-013.
 
 ---
 

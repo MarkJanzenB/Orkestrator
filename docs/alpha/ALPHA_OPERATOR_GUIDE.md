@@ -193,6 +193,21 @@ ork --workspace PATH export <job-id>
 
 Pack schema `orkestrator.audit.v1`: job metadata, timeline, outcome, validation, retries, cancellation. Secrets (API keys, Bearer tokens, `*_API_KEY=` values, etc.) become `***REDACTED***`. Still review before sharing — redaction is heuristic MVP, not perfect DLP.
 
+**Tip:** Prefer `ork export <id> -o .orkestrator/exports/<id>.json` so ALPHA-012 GC (which only deletes under `sessions/`) cannot remove the pack.
+
+### Session retention & GC (ALPHA-012)
+
+| Command | Purpose |
+|---------|---------|
+| `ork retention show` | Print `{workspace}/retention.json` (default: retain all) |
+| `ork retention set --all` | Retain everything |
+| `ork retention set --last-n N` | Keep newest N sessions |
+| `ork retention set --days D` | Keep sessions newer than D days |
+| `ork gc` | **Dry-run** cleanup plan (default) |
+| `ork gc --no-dry-run` | Apply deletions |
+
+Never deletes non-terminal Jobs, the live runtime session (on shutdown GC), or `workspace/exports/`. No background GC. Applied deletes are permanent — export first if you need a record.
+
 
 Invariant: **Providers propose → Runtime validates → Runtime executes.**
 

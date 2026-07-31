@@ -34,7 +34,7 @@ ork demo
 python -m pytest -q
 ```
 
-Expect **`ork 0.1.0`**, demo Job completed, and **68 passed** at the ALPHA-011 baseline (count may grow; do not regress trust tests).
+Expect **`ork 0.1.0`**, demo Job completed, and **76 passed** at the ALPHA-012 baseline (count may grow; do not regress trust tests).
 
 ## Workspace
 

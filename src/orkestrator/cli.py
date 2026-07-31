@@ -80,11 +80,84 @@ def main(argv: list[str] | None = None) -> int:
         help="Write audit JSON to this path (default: stdout)",
     )
 
+    ret_p = sub.add_parser("retention", help="Show or set local session retention policy")
+    ret_sub = ret_p.add_subparsers(dest="retention_cmd", required=True)
+    ret_sub.add_parser("show", help="Print retention policy JSON")
+    set_p = ret_sub.add_parser("set", help="Write retention.json under workspace")
+    set_mode = set_p.add_mutually_exclusive_group(required=True)
+    set_mode.add_argument("--all", action="store_true", help="Retain everything")
+    set_mode.add_argument("--last-n", type=int, metavar="N", help="Retain last N sessions")
+    set_mode.add_argument("--days", type=int, metavar="D", help="Retain sessions newer than D days")
+    set_p.add_argument(
+        "--gc-on-shutdown",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help="Run GC on runtime shutdown (default: off)",
+    )
+
+    gc_p = sub.add_parser("gc", help="Garbage-collect old sessions per retention policy")
+    gc_p.add_argument(
+        "--dry-run",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Report deletions without removing (default: dry-run on)",
+    )
+    gc_p.add_argument("--json", action="store_true", help="Print plan/report as JSON")
+
     args = parser.parse_args(argv)
 
     def emit(s: str) -> None:
         print(s)
         print()
+
+    if args.cmd == "retention":
+        from orkestrator.retention import RetentionPolicy, load_policy, save_policy
+
+        if args.retention_cmd == "show":
+            print(json.dumps(load_policy(args.workspace).to_dict(), indent=2, sort_keys=True))
+            return 0
+        if args.retention_cmd == "set":
+            if args.all:
+                pol = RetentionPolicy(mode="all", gc_on_shutdown=args.gc_on_shutdown)
+            elif args.last_n is not None:
+                pol = RetentionPolicy(
+                    mode="last_n",
+                    last_n=args.last_n,
+                    gc_on_shutdown=args.gc_on_shutdown,
+                )
+            else:
+                pol = RetentionPolicy(
+                    mode="max_age_days",
+                    max_age_days=args.days,
+                    gc_on_shutdown=args.gc_on_shutdown,
+                )
+            path = save_policy(args.workspace, pol)
+            print(json.dumps(pol.to_dict(), indent=2, sort_keys=True))
+            print(f"wrote {path}")
+            return 0
+        parser.error("unknown retention command")
+        return 2
+
+    if args.cmd == "gc":
+        from orkestrator.retention import run_gc
+
+        try:
+            report = run_gc(args.workspace, dry_run=args.dry_run)
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            print(f"gc failed: {exc}", file=sys.stderr)
+            return 1
+        if args.json:
+            print(json.dumps(report, indent=2, sort_keys=True))
+        else:
+            mode = "dry-run" if report["dry_run"] else "apply"
+            print(f"gc ({mode})")
+            print(f"policy: {report['policy']}")
+            print(f"would_delete: {len(report['delete'])}" if report["dry_run"] else f"deleted: {len(report['deleted'])}")
+            for p in report["delete"]:
+                print(f"  - {p}")
+            if report["skipped_active"]:
+                print(f"skipped_active: {len(report['skipped_active'])}")
+        return 0
 
     if args.cmd == "export":
         try:

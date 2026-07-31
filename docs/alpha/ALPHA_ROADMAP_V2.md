@@ -166,12 +166,18 @@ Each milestone needs its **own APPROVED mission order** before code.
 
 ---
 
-## ALPHA-012 — Interactive WarBoss / TUI (stretch)
+## ALPHA-012 — Session Retention & Garbage Collection
 
 | | |
 |--|--|
-| **Maps to** | WF-02, TUI |
-| **Dependencies** | ALPHA-009 |
+| **Maps to** | DX-04, RE-06 |
+| **Dependencies** | Persist layout + ALPHA-011 export convention (`exports/`) |
+| **Arch impact** | Assessed **ALL NO** — ops filesystem GC only |
+| **Complexity** | S |
+| **Status** | **COMPLETE** — see `ALPHA012_FINAL_REPORT.md` |
+| **Acceptance** | last_n / age / active / exports / dry-run / order; 76 pytest green |
+
+**Note:** Former V2 “Interactive WarBoss / TUI” stretch deferred to a later ID if CTO prioritizes UX.
 
 ---
 
@@ -183,4 +189,4 @@ Queue/parallel, enterprise, DR-* research — explicit CTO missions only.
 
 ## Order (summary)
 
-`000 → 011` COMPLETE → **012 TUI / session ops** (await CTO) → … · PyPI publish deferred · live cert re-canary when Experimental health available
+`000 → 012` COMPLETE → **013+** (await CTO; TUI / cert re-canary / research) · PyPI publish deferred · no daemon GC

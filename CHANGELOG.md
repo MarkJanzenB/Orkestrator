@@ -8,6 +8,13 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 ## [Unreleased]
 
+### ALPHA-012 — Session retention & garbage collection
+
+- `orkestrator.retention` + `ork retention` / `ork gc` (dry-run default)
+- Optional `gc_on_shutdown` (default off); protects active sessions + `exports/`
+- Tests: `tests/test_alpha012_retention.py`
+- Assessment: `docs/alpha/ALPHA012_ARCHITECTURE_ASSESSMENT.md` (freeze ALL NO)
+
 ### ALPHA-011 — Audit export & redaction
 
 - `orkestrator.audit` + `ork export` / `Runtime.export_audit` (redacted `orkestrator.audit.v1`)

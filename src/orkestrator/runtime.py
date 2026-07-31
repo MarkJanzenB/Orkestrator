@@ -322,6 +322,19 @@ class OrkestratorRuntime:
     def shutdown(self) -> None:
         self.logger.shout("session.shutdown", "clean shutdown", data={"session_id": self.session_id})
         self.on_skin(skin("shutdown"))
+        # Optional deterministic GC at lifecycle end (off by default; never touches this session)
+        try:
+            from orkestrator.retention import load_policy, run_gc
+
+            pol = load_policy(self.workspace)
+            if pol.gc_on_shutdown:
+                run_gc(
+                    self.workspace,
+                    dry_run=False,
+                    protect_session_ids={self.session_id},
+                )
+        except (OSError, ValueError, json.JSONDecodeError):
+            pass
 
     # --- Foreman ---
 

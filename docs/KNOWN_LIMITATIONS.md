@@ -21,7 +21,7 @@ Cert-era detail: `docs/validation/KNOWN_LIMITATIONS_UPDATED.md`
 - Time budget: no hard cancel mid-adapter call
 - Residual: text Boss Check spoof if structured verdict omitted
 - No Job queue / parallel Meks (ADR-DEFER-01)
-- Session directories unbounded (no retention policy)
+- Session directories unbounded until operator configures retention (ALPHA-012: `ork retention` / `ork gc`; default retain-all)
 - No Workshop long-term memory across sessions
 - No interactive WarBoss approval prompt
 - Orky skin = English templates only
@@ -34,3 +34,4 @@ Cert-era detail: `docs/validation/KNOWN_LIMITATIONS_UPDATED.md`
 - **Cooperative cancel** (ALPHA-008): `request_cancel` / Ctrl+C marks Job cancelling; stops at phase boundaries; terminal `cancelled` with reason/stage/retries in logbook + job JSON. **Still no** mid-adapter hard kill.
 - **Job timeline** (ALPHA-009): ordered `timeline` on each Job (`ts`/`stage`/`event`/`outcome`); exposed via job JSON / `--json`; mirrored as `job.timeline` logbook shouts.
 - **Audit export** (ALPHA-011): `ork export <job-id>` → redacted local JSON pack (`orkestrator.audit.v1`); heuristic secret redaction; no new persistence.
+- **Session retention / GC** (ALPHA-012): `{workspace}/retention.json`; `ork gc` dry-run by default; deletes only eligible `sessions/<id>/`; preserves active Jobs and `exports/`.

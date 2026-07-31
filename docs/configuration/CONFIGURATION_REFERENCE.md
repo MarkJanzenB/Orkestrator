@@ -91,6 +91,25 @@ Affect every `ork` subcommand unless noted.
 | **`--workspace`** | Search `sessions/*/jobs/` under workspace |
 | **Affects** | **Tooling** — read-only; does not run a Job |
 
+### `ork retention show|set`
+
+| | |
+|--|--|
+| **Purpose** | View/set local `{workspace}/retention.json` |
+| **set modes** | `--all` · `--last-n N` · `--days D` |
+| **`--gc-on-shutdown` / `--no-gc-on-shutdown`** | Optional GC on runtime shutdown (default off) |
+| **Affects** | **Tooling** — policy file only |
+
+### `ork gc`
+
+| | |
+|--|--|
+| **Purpose** | Plan/apply session directory cleanup per retention policy |
+| **Default** | `--dry-run` (report only) |
+| **`--no-dry-run`** | Delete planned `sessions/<id>/` trees |
+| **`--json`** | Machine-readable report |
+| **Affects** | **Tooling** — filesystem under workspace; never running Jobs / `exports/` |
+
 ### `ork run REQUEST…`
 
 | Flag / arg | Purpose | Default | Valid values | When to change | Affects |

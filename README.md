@@ -2,7 +2,7 @@
 
 Deterministic runtime that orchestrates interchangeable AI providers through **role contracts** and **ACP** (propose → validate → execute).
 
-> **Status:** MVP complete (`v0.1.0-MVP`) · ALPHA-000…011 complete · Next: ALPHA-012 (await CTO)  
+> **Status:** MVP complete (`v0.1.0-MVP`) · ALPHA-000…012 complete · Next: ALPHA-013 (await CTO)  
 > **Install:** [`docs/releases/PACKAGING_GUIDE.md`](docs/releases/PACKAGING_GUIDE.md)
 
 > MVP question: Can a deterministic runtime successfully orchestrate multiple interchangeable AI providers through role contracts while remaining provider-agnostic?

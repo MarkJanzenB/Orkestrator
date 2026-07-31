@@ -1,14 +1,14 @@
 # PROJECT_STATE.md
 
 **Canonical engineering save file — AgentOS / Orkestrator**  
-**As of:** 2026-07-31 (ALPHA-011 — Audit export & redaction)  
+**As of:** 2026-07-31 (ALPHA-012 — Session retention & GC)  
 **Audience:** Engineers with zero prior conversation context  
 
-> **Milestone:** **MVP COMPLETE** · **ALPHA-000…011 COMPLETE** · **AWAITING CTO → ALPHA-012**  
-> **ALPHA-011:** Redacted Job audit export (`ork export`) — freeze assessment ALL NO  
+> **Milestone:** **MVP COMPLETE** · **ALPHA-000…012 COMPLETE** · **AWAITING CTO → ALPHA-013**  
+> **ALPHA-012:** Local retention + deterministic GC — freeze assessment ALL NO  
 > **Git:** `main` · tag `v0.1.0-MVP`  
-> **Next:** CTO review of ALPHA-011. **STOP** before ALPHA-012.  
-> **pytest:** 68 passed
+> **Next:** CTO review of ALPHA-012. **STOP** before ALPHA-013.  
+> **pytest:** 76 passed
 
 ---
 
@@ -100,6 +100,7 @@ MVP answer with mocks: **yes** on happy path. Adversarial gaps found then harden
 | **Job timeline (ALPHA-009)** | **COMPLETE** — Job.timeline + logbook mirror; assessment ALL NO |
 | **Packaging (ALPHA-010)** | **COMPLETE** — `PACKAGING_GUIDE.md` + `ork --version`; runtime unchanged |
 | **Audit export (ALPHA-011)** | **COMPLETE** — redacted `orkestrator.audit.v1` packs; assessment ALL NO |
+| **Retention/GC (ALPHA-012)** | **COMPLETE** — `retention.json` + `ork gc`; assessment ALL NO |
 | **Hard cancel (ALPHA-008)** | **NOT STARTED** — **STOP** until CTO approves |
 
 Alpha readiness decision on file: **READY FOR ALPHA WITH LIMITATIONS** (`docs/validation/ALPHA_READINESS_REPORT.md`).  
@@ -112,11 +113,11 @@ Supported live pair (policy): **opencode + opencode-alt**. `opencode-ollama`: **
 | Dimension | Status |
 |-----------|--------|
 | Milestone | **MVP COMPLETE** · **ALPHA-000…007 COMPLETE** |
-| Build / tests | **Stable** — 68 pytest passed (verified ALPHA-011) |
-| Architecture | **Frozen** — ALPHA-011 export is read-only over Job snapshots |
+| Build / tests | **Stable** — 76 pytest passed (verified ALPHA-012) |
+| Architecture | **Frozen** — ALPHA-012 GC is ops-only over session dirs |
 | Certification | READY FOR ALPHA WITH LIMITATIONS |
 | Git | **YES** — `main` · tag `v0.1.0-MVP` |
-| Ownership | CTO gate on ALPHA-011 closeout before ALPHA-012 |
+| Ownership | CTO gate on ALPHA-012 closeout before ALPHA-013 |
 
 **Classification legend used below:** Verified | Deferred | Proposed | Rejected
 
@@ -511,7 +512,7 @@ No formal `TODO` tracker file in repo. Outstanding items = Deferred Work + Recom
 
 ## 25. Recommended Next Phase
 
-**ALPHA-011 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA011_FINAL_REPORT.md`, then **ALPHA-012**.
+**ALPHA-012 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA012_FINAL_REPORT.md`, then **ALPHA-013**.
 
 ---
 
@@ -564,7 +565,7 @@ MVP complete; Alpha governance + operator policy + cert framework + first eviden
 
 ### Recommended first task
 
-**(Recommendation)** CTO review `docs/alpha/ALPHA011_FINAL_REPORT.md`. Prefer session retention/GC or gated TUI next — not DLP expansion.
+**(Recommendation)** CTO review `docs/alpha/ALPHA012_FINAL_REPORT.md`. No daemon GC; TUI only if UX is the next priority.
 
 ### Recommended priorities
 
@@ -598,7 +599,7 @@ See §24.
 
 ### Success criteria for next session
 
-**(Recommendation)** CTO-approved ALPHA-011; ALPHA-012 under freeze discipline.
+**(Recommendation)** CTO-approved ALPHA-012; ALPHA-013 under freeze discipline.
 
 ---
 
@@ -607,7 +608,7 @@ See §24.
 | Question | Answer |
 |----------|--------|
 | MVP milestone complete? | **YES** — tag `v0.1.0-MVP` |
-| Alpha through ALPHA-011? | **YES** — audit export / redaction shipped |
+| Alpha through ALPHA-012? | **YES** — session retention / GC shipped |
 | Ready for ALPHA-008? | **AWAITING CTO** |
 | Ready for production? | **NO** |
 
@@ -619,4 +620,4 @@ Alpha includes **bounded REVISE→Foreman replan** without thawing PC/XC/validat
 
 **Milestone classification:** **MVP COMPLETE** · **ALPHA-000…007 COMPLETE** · **AWAITING CTO FOR ALPHA-008**.
 
-**Handoff:** ALPHA-011 closed. **STOP** before ALPHA-012 until CTO approval.
+**Handoff:** ALPHA-012 closed. **STOP** before ALPHA-013 until CTO approval.
