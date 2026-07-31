@@ -8,6 +8,13 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 ## [Unreleased]
 
+### ALPHA-010 — Packaging, installation & MVP distribution
+
+- `docs/releases/PACKAGING_GUIDE.md` — install commands, version map, pitfalls
+- `ork --version` / `__version__` via importlib.metadata (runtime behavior unchanged)
+- Tests: `tests/test_alpha010_packaging.py`
+- Assessment: `docs/alpha/ALPHA010_ARCHITECTURE_ASSESSMENT.md` (freeze ALL NO)
+
 ### ALPHA-009 — Job timeline observability
 
 - Runtime: `Job.timeline` + `_timeline()` mirrored to logbook `job.timeline`

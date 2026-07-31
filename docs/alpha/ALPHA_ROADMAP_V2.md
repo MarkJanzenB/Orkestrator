@@ -146,7 +146,10 @@ Each milestone needs its **own APPROVED mission order** before code.
 | | |
 |--|--|
 | **Dependencies** | Tag from ALPHA-001 |
-| **Arch impact** | None |
+| **Arch impact** | **None** (assessment ALL NO) |
+| **Complexity** | S |
+| **Status** | **COMPLETE** — see `ALPHA010_FINAL_REPORT.md` |
+| **Acceptance** | Packaging guide + version report + docs index; 62 pytest green; runtime unchanged |
 
 ---
 
@@ -176,4 +179,4 @@ Queue/parallel, enterprise, DR-* research — explicit CTO missions only.
 
 ## Order (summary)
 
-`000 → 009` COMPLETE → **010 packaging** (await CTO) → … · session retention deferred · live cert re-canary when Experimental health available
+`000 → 010` COMPLETE → **011 audit export / session ops** (await CTO) → … · PyPI publish deferred · live cert re-canary when Experimental health available

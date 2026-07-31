@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "AgentOS MVP — deterministic runtime orchestrating interchangeable AI providers via ACP"
 readme = "README.md"
 requires-python = ">=3.11"
+keywords = ["agentos", "orkestrator", "acp", "orchestration"]
 dependencies = []
 
 [project.optional-dependencies]
@@ -15,6 +16,10 @@ dev = ["pytest>=8.0"]
 
 [project.scripts]
 ork = "orkestrator.cli:main"
+
+[project.urls]
+Documentation = "docs/releases/PACKAGING_GUIDE.md"
+Changelog = "CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]

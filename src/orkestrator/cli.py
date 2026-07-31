@@ -8,6 +8,7 @@ import signal
 import sys
 from pathlib import Path
 
+from orkestrator import __version__
 from orkestrator.adapters.mocks import default_registry as mock_registry
 from orkestrator.adapters.registry import full_registry, real_crews
 from orkestrator.adapters.traffic import set_traffic_path
@@ -28,6 +29,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="ork",
         description="Orkestrator AgentOS — WarBoss CLI",
+    )
+    parser.add_argument(
+        "-V",
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
     )
     parser.add_argument(
         "--workspace",

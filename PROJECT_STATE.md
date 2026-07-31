@@ -1,14 +1,14 @@
 # PROJECT_STATE.md
 
 **Canonical engineering save file — AgentOS / Orkestrator**  
-**As of:** 2026-07-31 (ALPHA-009 — Job timeline observability)  
+**As of:** 2026-07-31 (ALPHA-010 — Packaging & MVP distribution)  
 **Audience:** Engineers with zero prior conversation context  
 
-> **Milestone:** **MVP COMPLETE** · **ALPHA-000…009 COMPLETE** · **AWAITING CTO → ALPHA-010**  
-> **ALPHA-009:** Job timeline (`ts`/`stage`/`event`/`outcome`) — freeze assessment ALL NO  
+> **Milestone:** **MVP COMPLETE** · **ALPHA-000…010 COMPLETE** · **AWAITING CTO → ALPHA-011**  
+> **ALPHA-010:** Packaging guide + version reporting — freeze assessment ALL NO · **runtime unchanged**  
 > **Git:** `main` · tag `v0.1.0-MVP`  
-> **Next:** CTO review of ALPHA-009. **STOP** before ALPHA-010.  
-> **pytest:** 60 passed
+> **Next:** CTO review of ALPHA-010. **STOP** before ALPHA-011.  
+> **pytest:** 62 passed
 
 ---
 
@@ -98,6 +98,7 @@ MVP answer with mocks: **yes** on happy path. Adversarial gaps found then harden
 | **REVISE replan (ALPHA-007)** | **COMPLETE** — bounded loop; assessment ALL NO |
 | **Cooperative cancel (ALPHA-008)** | **COMPLETE** — phase-boundary; assessment ALL NO |
 | **Job timeline (ALPHA-009)** | **COMPLETE** — Job.timeline + logbook mirror; assessment ALL NO |
+| **Packaging (ALPHA-010)** | **COMPLETE** — `PACKAGING_GUIDE.md` + `ork --version`; runtime unchanged |
 | **Hard cancel (ALPHA-008)** | **NOT STARTED** — **STOP** until CTO approves |
 
 Alpha readiness decision on file: **READY FOR ALPHA WITH LIMITATIONS** (`docs/validation/ALPHA_READINESS_REPORT.md`).  
@@ -110,11 +111,11 @@ Supported live pair (policy): **opencode + opencode-alt**. `opencode-ollama`: **
 | Dimension | Status |
 |-----------|--------|
 | Milestone | **MVP COMPLETE** · **ALPHA-000…007 COMPLETE** |
-| Build / tests | **Stable** — 60 pytest passed (verified ALPHA-009) |
-| Architecture | **Frozen** — ALPHA-009 timeline is observation-only (no contract thaw) |
+| Build / tests | **Stable** — 62 pytest passed (verified ALPHA-010) |
+| Architecture | **Frozen** — ALPHA-010 packaging/docs only |
 | Certification | READY FOR ALPHA WITH LIMITATIONS |
 | Git | **YES** — `main` · tag `v0.1.0-MVP` |
-| Ownership | CTO gate on ALPHA-009 closeout before ALPHA-010 |
+| Ownership | CTO gate on ALPHA-010 closeout before ALPHA-011 |
 
 **Classification legend used below:** Verified | Deferred | Proposed | Rejected
 
@@ -509,7 +510,7 @@ No formal `TODO` tracker file in repo. Outstanding items = Deferred Work + Recom
 
 ## 25. Recommended Next Phase
 
-**ALPHA-009 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA009_FINAL_REPORT.md`, then **ALPHA-010**.
+**ALPHA-010 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA010_FINAL_REPORT.md`, then **ALPHA-011**.
 
 ---
 
@@ -562,7 +563,7 @@ MVP complete; Alpha governance + operator policy + cert framework + first eviden
 
 ### Recommended first task
 
-**(Recommendation)** CTO review `docs/alpha/ALPHA009_FINAL_REPORT.md` + assessment. Packaging (ALPHA-010) is low arch risk next.
+**(Recommendation)** CTO review `docs/alpha/ALPHA010_FINAL_REPORT.md` + packaging guide. PyPI only under a dedicated release mission.
 
 ### Recommended priorities
 
@@ -596,7 +597,7 @@ See §24.
 
 ### Success criteria for next session
 
-**(Recommendation)** CTO-approved ALPHA-009; ALPHA-010 under freeze discipline.
+**(Recommendation)** CTO-approved ALPHA-010; ALPHA-011 under freeze discipline.
 
 ---
 
@@ -605,7 +606,7 @@ See §24.
 | Question | Answer |
 |----------|--------|
 | MVP milestone complete? | **YES** — tag `v0.1.0-MVP` |
-| Alpha through ALPHA-009? | **YES** — Job timeline shipped |
+| Alpha through ALPHA-010? | **YES** — packaging / install guide shipped |
 | Ready for ALPHA-008? | **AWAITING CTO** |
 | Ready for production? | **NO** |
 
@@ -617,4 +618,4 @@ Alpha includes **bounded REVISE→Foreman replan** without thawing PC/XC/validat
 
 **Milestone classification:** **MVP COMPLETE** · **ALPHA-000…007 COMPLETE** · **AWAITING CTO FOR ALPHA-008**.
 
-**Handoff:** ALPHA-009 closed. **STOP** before ALPHA-010 until CTO approval.
+**Handoff:** ALPHA-010 closed. **STOP** before ALPHA-011 until CTO approval.

@@ -2,12 +2,13 @@
 
 **Mission:** ALPHA-000 · Alpha Planning & Product Architecture  
 **Product:** AgentOS / Orkestrator · **Intent version:** v0.1.0-MVP → Alpha  
-**Status:** PLANNING COMPLETE · ALPHA-001…009 COMPLETE · next ALPHA-010 (CTO)  
+**Status:** PLANNING COMPLETE · ALPHA-001…010 COMPLETE · next ALPHA-011 (CTO)  
 **Architecture:** FROZEN (PC-1.0 · XC-1.0 · propose→validate→execute)  
 **Configuration:** `docs/configuration/CONFIGURATION_REFERENCE.md`  
 **REVISE:** Bounded replan shipped (ALPHA-007) — see `ALPHA007_ARCHITECTURE_ASSESSMENT.md`  
 **Cancel:** Cooperative phase-boundary cancel shipped (ALPHA-008) — see `ALPHA008_ARCHITECTURE_ASSESSMENT.md`  
 **Timeline:** Job timeline observability shipped (ALPHA-009) — see `ALPHA009_ARCHITECTURE_ASSESSMENT.md`  
+**Packaging:** Install/distribution guide shipped (ALPHA-010) — see `docs/releases/PACKAGING_GUIDE.md`  
 **Entry decision:** READY FOR ALPHA WITH LIMITATIONS (`docs/validation/ALPHA_READINESS_REPORT.md`)  
 **Entry guide:** `docs/alpha/ALPHA_ENTRY_GUIDE.md`  
 **Operator guide:** `docs/alpha/ALPHA_OPERATOR_GUIDE.md`  
@@ -66,11 +67,11 @@ Ship a **productizable** WarBoss CLI on the certified OpenCode-shaped path, with
 ## 5. Implementation order (summary)
 
 ```
-ALPHA-000…009 COMPLETE (009 = Job timeline observability)
-  → ALPHA-010 Packaging / next CTO theme
+ALPHA-000…010 COMPLETE (010 = packaging / install)
+  → ALPHA-011 audit export / next CTO theme
 ```
 
-**Next:** CTO review of ALPHA-009 → then ALPHA-010.
+**Next:** CTO review of ALPHA-010 → then ALPHA-011.
 
 ---
 

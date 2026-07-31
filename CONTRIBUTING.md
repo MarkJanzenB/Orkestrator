@@ -12,7 +12,8 @@ ork demo
 python -m pytest -q
 ```
 
-Requires **Python ≥ 3.11**. Full notes: [`docs/DEVELOPMENT_SETUP.md`](docs/DEVELOPMENT_SETUP.md).
+Requires **Python ≥ 3.11**. Full notes: [`docs/DEVELOPMENT_SETUP.md`](docs/DEVELOPMENT_SETUP.md).  
+Packaging / distribution: [`docs/releases/PACKAGING_GUIDE.md`](docs/releases/PACKAGING_GUIDE.md).
 
 ## Branching
 

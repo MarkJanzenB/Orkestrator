@@ -31,12 +31,13 @@ Alpha is **single-user, local CLI**. Not multi-tenant. Not a hosted control plan
 
 ```bash
 python -m pip install -e ".[dev]"
+ork --version
 ork --help
 ork demo
 python -m pytest -q
 ```
 
-Expect **`ork demo`** success and **48** pytest passes at the MVP/cert baseline (count may grow; do not regress trust tests).
+Expect **`ork demo`** success and current pytest green (see `PACKAGING_GUIDE.md`; do not regress trust tests).
 
 Full setup: [`docs/DEVELOPMENT_SETUP.md`](../DEVELOPMENT_SETUP.md).  
 Flags & env: [`docs/configuration/CONFIGURATION_REFERENCE.md`](../configuration/CONFIGURATION_REFERENCE.md) · examples: [`CONFIGURATION_EXAMPLES.md`](../configuration/CONFIGURATION_EXAMPLES.md).

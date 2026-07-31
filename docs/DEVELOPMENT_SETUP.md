@@ -22,16 +22,19 @@ python -m pip install -e ".[dev]"
 
 This installs the `ork` console script and pytest.
 
+Full packaging / version / pitfall notes: [`docs/releases/PACKAGING_GUIDE.md`](releases/PACKAGING_GUIDE.md).
+
 ## Smoke checks
 
 ```bash
+ork --version
 ork --help
 ork crews --registry mock
 ork demo
 python -m pytest -q
 ```
 
-Expect **48 passed** at the MVP / EC-VALIDATION-01 baseline (count may grow; do not regress trust tests).
+Expect **`ork 0.1.0`**, demo Job completed, and **62 passed** at the ALPHA-010 baseline (count may grow; do not regress trust tests).
 
 ## Workspace
 

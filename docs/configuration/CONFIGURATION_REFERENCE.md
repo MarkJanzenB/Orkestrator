@@ -28,6 +28,15 @@ Identical concepts in living docs should use these words.
 
 Affect every `ork` subcommand unless noted.
 
+### `-V` / `--version`
+
+| | |
+|--|--|
+| **Purpose** | Print package version and exit |
+| **Default** | (flag) |
+| **Output** | `ork 0.1.0` (matches `pyproject.toml` / `orkestrator.__version__`) |
+| **Affects** | **Tooling** only — no Job run |
+
 ### `--workspace PATH`
 
 | | |
@@ -155,9 +164,14 @@ Documented for awareness; not env/CLI-tunable without code change:
 | Item | Purpose | Default / note | Affects |
 |------|---------|----------------|---------|
 | Python | Runtime | ≥ 3.11 | Tooling + runtime |
-| `pip install -e ".[dev]"` | Editable install + pytest | — | Tooling |
+| `pip install -e ".[dev]"` | Editable install + pytest | recommended | Tooling |
+| `pip install .` | Non-editable install | rebuild after edits | Tooling |
 | Console script `ork` | Entry point | `orkestrator.cli:main` | Tooling |
+| `ork --version` | Version report | package `0.1.0` | Tooling |
 | `pytest` | Test runner | `tests/` via pyproject | Tooling |
+| Guide | Install / pitfalls / version map | `docs/releases/PACKAGING_GUIDE.md` | Docs |
+
+Tag `v0.1.0-MVP` is the **git freeze label**, not the pip version string — see packaging guide §1.
 
 ---
 
