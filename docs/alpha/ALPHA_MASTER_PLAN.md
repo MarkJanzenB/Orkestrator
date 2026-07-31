@@ -2,12 +2,13 @@
 
 **Mission:** ALPHA-000 · Alpha Planning & Product Architecture  
 **Product:** AgentOS / Orkestrator · **Intent version:** v0.1.0-MVP → Alpha  
-**Status:** PLANNING COMPLETE · ALPHA-001…003 COMPLETE · next ALPHA-004 (CTO)  
+**Status:** PLANNING COMPLETE · ALPHA-001…004 COMPLETE · next ALPHA-005 (CTO)  
 **Architecture:** FROZEN (PC-1.0 · XC-1.0 · propose→validate→execute)  
 **Entry decision:** READY FOR ALPHA WITH LIMITATIONS (`docs/validation/ALPHA_READINESS_REPORT.md`)  
 **Entry guide:** `docs/alpha/ALPHA_ENTRY_GUIDE.md`  
 **Operator guide:** `docs/alpha/ALPHA_OPERATOR_GUIDE.md`  
-**Product entry policy:** `docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md`
+**Product entry policy:** `docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md`  
+**Provider cert framework:** `docs/provider/`
 
 ---
 
@@ -52,7 +53,7 @@ Ship a **productizable** WarBoss CLI on the certified OpenCode-shaped path, with
 | `ALPHA_RISK_REGISTER.md` | Risks + mitigations |
 | `ALPHA_SUCCESS_METRICS.md` | Measurable Alpha goals |
 | `ALPHA_ENGINEERING_GUIDELINES.md` | How to build without thawing freeze |
-| `ALPHA000_FINAL_REPORT.md` / `ALPHA002_FINAL_REPORT.md` / `ALPHA003_FINAL_REPORT.md` | Mission closeouts |
+| `ALPHA003_FINAL_REPORT.md` / `ALPHA004_FINAL_REPORT.md` | Mission closeouts |
 
 **Item catalogs (do not duplicate):** `ALPHA_ROADMAP.md`, `BACKLOG.md`
 
@@ -61,15 +62,15 @@ Ship a **productizable** WarBoss CLI on the certified OpenCode-shaped path, with
 ## 5. Implementation order (summary)
 
 ```
-ALPHA-000…003 COMPLETE
-  → ALPHA-004 Provider cert expansion + timeout knobs
-  → ALPHA-005 DX / config surface
-  → ALPHA-006 REVISE → Foreman replan
-  → ALPHA-007 Runtime reliability (hard cancel / preempt)
-  → ALPHA-008+ session / packaging / observability / stretch
+ALPHA-000…004 COMPLETE
+  → ALPHA-005 Provider cert expansion (checklist-backed)
+  → ALPHA-006 DX / config surface
+  → ALPHA-007 REVISE → Foreman replan
+  → ALPHA-008 Runtime reliability (hard cancel / preempt)
+  → ALPHA-009+ session / packaging / observability / stretch
 ```
 
-Detail: `ALPHA_ROADMAP_V2.md` · Graph: `ALPHA_DEPENDENCY_GRAPH.md` · Renumber ADR: `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`
+Detail: `ALPHA_ROADMAP_V2.md` · Cert: `docs/provider/` · Renumber ADR: `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`
 
 ---
 
@@ -79,5 +80,6 @@ Detail: `ALPHA_ROADMAP_V2.md` · Graph: `ALPHA_DEPENDENCY_GRAPH.md` · Renumber 
 |------|----------|
 | Approve each mission order | Before that milestone’s implementation |
 | ADR for frozen-surface change | Before merge touching PC/XC/admission/contracts |
+| Provider classification change | Checklist + `PROVIDER_CERTIFICATION_WORKFLOW.md` |
 
-**Next:** CTO review of ALPHA-003 → then ALPHA-004.
+**Next:** CTO review of ALPHA-004 → then ALPHA-005.

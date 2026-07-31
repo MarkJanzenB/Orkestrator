@@ -2,7 +2,7 @@
 
 Deterministic runtime that orchestrates interchangeable AI providers through **role contracts** and **ACP** (propose → validate → execute).
 
-> **Status:** MVP complete (`v0.1.0-MVP`) · ALPHA-000…003 complete · Next: ALPHA-004 provider cert (await CTO)
+> **Status:** MVP complete (`v0.1.0-MVP`) · ALPHA-000…004 complete · Next: ALPHA-005 provider cert expansion (await CTO)
 
 > MVP question: Can a deterministic runtime successfully orchestrate multiple interchangeable AI providers through role contracts while remaining provider-agnostic?
 
@@ -40,6 +40,7 @@ CLI status lines use Orky wording. Protocol and logs stay professional/ACP.
 
 | Doc | Role |
 |-----|------|
+| [`docs/provider/PROVIDER_CERTIFICATION_STANDARD.md`](docs/provider/PROVIDER_CERTIFICATION_STANDARD.md) | How crews get promoted/demoted |
 | [`docs/alpha/ALPHA_OPERATOR_GUIDE.md`](docs/alpha/ALPHA_OPERATOR_GUIDE.md) | How to run Alpha |
 | [`docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md`](docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md) | Supported / experimental / unsupported crews |
 | [`docs/alpha/ALPHA_ENTRY_GUIDE.md`](docs/alpha/ALPHA_ENTRY_GUIDE.md) | Alpha phase governance |

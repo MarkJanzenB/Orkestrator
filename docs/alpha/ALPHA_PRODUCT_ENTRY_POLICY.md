@@ -134,20 +134,27 @@ Runtime require-structured-verdict remains a **future mission** if CTO orders it
 
 ---
 
-## 9. Expanding the Supported set
+## 9. Expanding or changing the Supported set
 
-Requires:
+**Do not edit classification tables without an approved certification packet.**
 
-1. Live cert evidence (Group B-style or successor)  
-2. Update to this policy + limitations + readiness notes  
-3. Usually an ALPHA-004+ mission order  
+Path:
 
-No silent promotion from Experimental → Supported.
+1. Follow `docs/provider/PROVIDER_CERTIFICATION_STANDARD.md`  
+2. Complete `docs/provider/PROVIDER_CERTIFICATION_CHECKLIST.md`  
+3. CTO review per `docs/provider/PROVIDER_CERTIFICATION_WORKFLOW.md`  
+4. Only after approval: update this policy + operator guide + limitations as listed in the checklist  
+
+No silent promotion from Experimental → Supported.  
+ALPHA-004 defined the framework; a later mission performs expansion.
 
 ---
 
 ## 10. References
 
+- `docs/provider/PROVIDER_CERTIFICATION_STANDARD.md`  
+- `docs/provider/PROVIDER_CERTIFICATION_CHECKLIST.md`  
+- `docs/provider/PROVIDER_CERTIFICATION_WORKFLOW.md`  
 - `docs/validation/ALPHA_READINESS_REPORT.md`  
 - `docs/releases/MVP_LIMITATIONS.md`  
 - `docs/alpha/ALPHA_OPERATOR_GUIDE.md`  

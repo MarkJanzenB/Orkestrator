@@ -4,9 +4,10 @@
 **Amendments:**  
 - ALPHA-001 order — foundation first; IDs shifted  
 - ALPHA-002 order — governance entry docs; product entry → ALPHA-003; later IDs shifted again  
+- ALPHA-004 order — certification **framework** before expansion; expansion → ALPHA-005; later IDs shifted again  
 **Record:** `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`  
+**Cert framework:** `docs/provider/`  
 **Item catalog:** root `ALPHA_ROADMAP.md`  
-**Complexity:** S · M · L · XL  
 
 Each milestone needs its **own APPROVED mission order** before code.
 
@@ -35,13 +36,10 @@ Each milestone needs its **own APPROVED mission order** before code.
 
 | | |
 |--|--|
-| **Status** | **COMPLETE** (this mission) |
+| **Status** | **COMPLETE** |
 | **Objective** | Governance layer for Alpha; docs/process only |
 | **Deliverables** | `ALPHA_ENTRY_GUIDE.md`, `docs/governance/CONTRIBUTION_WORKFLOW.md`, ADR-ALPHA-01, final report |
-| **Maps to** | WS-11, WS-18 |
-| **Complexity** | S |
 | **Arch impact** | None |
-| **Acceptance** | Hierarchy clear; workflow documented; renumber recorded; navigation updated; pytest green |
 
 ---
 
@@ -49,31 +47,43 @@ Each milestone needs its **own APPROVED mission order** before code.
 
 | | |
 |--|--|
-| **Status** | **COMPLETE** (this mission) |
+| **Status** | **COMPLETE** |
 | **Objective** | Operator guide + documented supported-crew / entry policy (docs only) |
 | **Deliverables** | `ALPHA_OPERATOR_GUIDE.md`, `ALPHA_PRODUCT_ENTRY_POLICY.md`, final report |
-| **Maps to** | DX-01, PE-01, PE-05 (docs); RE-01 **deferred** (no ADR-VAL-01 / runtime change per order) |
-| **Complexity** | S |
-| **Dependencies** | ALPHA-002 governance |
 | **Arch impact** | None |
-| **Acceptance** | Operator guide + provider classification + entry policy on disk; nav updated; pytest green |
-| **Workstreams** | WS-01, WS-03, WS-11 |
 
 ---
 
-## ALPHA-004 — Provider Certification Expansion
+## ALPHA-004 — Provider Certification Framework & Evidence Standard
 
 | | |
 |--|--|
-| **Objective** | Expand live matrix only with evidence |
-| **Deliverables** | Live-cert additional crews; Ollama canary; timeout knobs; Group B re-run |
-| **Maps to** | PE-02–PE-06, BL-V01–V02 |
-| **Dependencies** | ALPHA-003 policy |
-| **Arch impact** | Adapter + config |
+| **Status** | **COMPLETE** (this mission) |
+| **Objective** | Formal evidence standard before any Supported-set expansion |
+| **Deliverables** | `docs/provider/PROVIDER_CERTIFICATION_{STANDARD,CHECKLIST,WORKFLOW}.md`, final report |
+| **Maps to** | WS-03, WS-14, WS-11 |
+| **Complexity** | S |
+| **Dependencies** | ALPHA-003 policy classes |
+| **Arch impact** | None |
+| **Acceptance** | Standard + checklist + workflow on disk; classes unchanged; pytest green |
+| **Note** | Does **not** certify providers |
 
 ---
 
-## ALPHA-005 — DX & Configuration Surface
+## ALPHA-005 — Provider Certification Expansion
+
+| | |
+|--|--|
+| **Status** | Next (await CTO) |
+| **Objective** | Expand live matrix only with checklist-backed evidence |
+| **Deliverables** | Live-cert additional crews; Ollama canary; timeout knobs; filled checklists; policy updates if approved |
+| **Maps to** | PE-02–PE-06, BL-V01–V02 |
+| **Dependencies** | ALPHA-004 framework |
+| **Arch impact** | Adapter + config (no PC rewrite) |
+
+---
+
+## ALPHA-006 — DX & Configuration Surface
 
 | | |
 |--|--|
@@ -84,29 +94,29 @@ Each milestone needs its **own APPROVED mission order** before code.
 
 ---
 
-## ALPHA-006 — REVISE → Foreman Replan
+## ALPHA-007 — REVISE → Foreman Replan
 
 | | |
 |--|--|
 | **Maps to** | WF-01, BL-C01 |
-| **Dependencies** | ALPHA-003 verdict honesty; prefer ALPHA-005 DX |
+| **Dependencies** | ALPHA-003 verdict honesty ops; prefer ALPHA-006 DX |
 | **Arch impact** | Workflow (ADR) |
 | **Complexity** | L |
 
 ---
 
-## ALPHA-007 — Runtime Reliability (cancel / preempt)
+## ALPHA-008 — Runtime Reliability (cancel / preempt)
 
 | | |
 |--|--|
 | **Maps to** | RE-02, BL-H07 |
-| **Dependencies** | ALPHA-004 timeouts |
+| **Dependencies** | ALPHA-005 timeouts |
 | **Arch impact** | Kernel-touch (ADR) |
 | **Complexity** | L |
 
 ---
 
-## ALPHA-008 — Session Operations
+## ALPHA-009 — Session Operations
 
 | | |
 |--|--|
@@ -116,7 +126,7 @@ Each milestone needs its **own APPROVED mission order** before code.
 
 ---
 
-## ALPHA-009 — Packaging & Distribution
+## ALPHA-010 — Packaging & Distribution
 
 | | |
 |--|--|
@@ -125,7 +135,7 @@ Each milestone needs its **own APPROVED mission order** before code.
 
 ---
 
-## ALPHA-010 — Observability & Audit Export
+## ALPHA-011 — Observability & Audit Export
 
 | | |
 |--|--|
@@ -133,16 +143,16 @@ Each milestone needs its **own APPROVED mission order** before code.
 
 ---
 
-## ALPHA-011 — Interactive WarBoss / TUI (stretch)
+## ALPHA-012 — Interactive WarBoss / TUI (stretch)
 
 | | |
 |--|--|
 | **Maps to** | WF-02, TUI |
-| **Dependencies** | ALPHA-008 |
+| **Dependencies** | ALPHA-009 |
 
 ---
 
-## ALPHA-012+ — Deferred / Research
+## ALPHA-013+ — Deferred / Research
 
 Queue/parallel, enterprise, DR-* research — explicit CTO missions only.
 
@@ -150,4 +160,4 @@ Queue/parallel, enterprise, DR-* research — explicit CTO missions only.
 
 ## Order (summary)
 
-`000 → 001 → 002 → 003` COMPLETE → **004 providers** → 005 DX → 006 REVISE → 007 cancel → …
+`000 → 004` COMPLETE → **005 cert expansion** → 006 DX → 007 REVISE → 008 cancel → …

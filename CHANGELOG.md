@@ -8,6 +8,13 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 ## [Unreleased]
 
+### ALPHA-004 — Provider Certification Framework & Evidence Standard
+
+- `docs/provider/PROVIDER_CERTIFICATION_STANDARD.md`
+- `docs/provider/PROVIDER_CERTIFICATION_CHECKLIST.md`
+- `docs/provider/PROVIDER_CERTIFICATION_WORKFLOW.md`
+- No provider reclassification; expansion deferred to ALPHA-005
+
 ### ALPHA-003 — Alpha Product Entry Policy & Operator Guide
 
 - `docs/alpha/ALPHA_OPERATOR_GUIDE.md`

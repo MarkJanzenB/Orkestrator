@@ -82,9 +82,9 @@ Item IDs from root `ALPHA_ROADMAP.md` / `BACKLOG.md`.
 
 | Priority | Default milestones |
 |----------|-------------------|
-| P0 | ALPHA-003 docs done; remaining P0 runtime verdict gate = future order |
-| P1 | ALPHA-004, ALPHA-005, ALPHA-006, ALPHA-007 |
-| P2 | ALPHA-008, ALPHA-009, ALPHA-010 |
-| P3 | ALPHA-011, ALPHA-012+ |
+| P0 | Entry docs done (001–003); cert framework=004; expansion=005 |
+| P1 | ALPHA-005, ALPHA-006, ALPHA-007, ALPHA-008 |
+| P2 | ALPHA-009, ALPHA-010, ALPHA-011 |
+| P3 | ALPHA-012, ALPHA-013+ |
 
 Escalate an item only with evidence (incident, cert fail, CTO ask) — not vibes.

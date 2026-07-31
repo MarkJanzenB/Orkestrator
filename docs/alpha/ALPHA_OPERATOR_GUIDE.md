@@ -168,6 +168,7 @@ Invariant: **Providers propose → Runtime validates → Runtime executes.**
 | Validation false | Session `review.md` / job JSON; structured verdict guidance |
 | Path / size rejects | SEC-02 sandbox — intentional |
 | “Is this supported?” | `ALPHA_PRODUCT_ENTRY_POLICY.md` |
+| “How do we promote a crew?” | `docs/provider/PROVIDER_CERTIFICATION_WORKFLOW.md` |
 
 Validation evidence pack: `docs/validation/`.  
 Defect process: `docs/governance/CONTRIBUTION_WORKFLOW.md`.
