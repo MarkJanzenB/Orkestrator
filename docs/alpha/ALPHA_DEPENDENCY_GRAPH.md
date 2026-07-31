@@ -1,6 +1,6 @@
 # ALPHA_DEPENDENCY_GRAPH.md
 
-**Origin:** ALPHA-000 · **Amended:** ALPHA-001, ALPHA-002 (ADR-ALPHA-01)  
+**Origin:** ALPHA-000 · **Amended:** ALPHA-001…003 (ADR-ALPHA-01)  
 **Goal:** Minimize rework.
 
 ---
@@ -8,31 +8,25 @@
 ## Milestone graph
 
 ```
-ALPHA-000 planning          COMPLETE
+ALPHA-000…003 COMPLETE
         |
-ALPHA-001 repo foundation   COMPLETE
-        |
-ALPHA-002 entry governance  COMPLETE
-        |
-   CTO → ALPHA-003 product entry (policy/verdict/guide)
-      /        |         \
-     v         v          v
- ALPHA-004  ALPHA-005
- providers  DX/config
-      \        /
-       v      v
+   CTO → ALPHA-004 provider cert + timeouts
+      /        \
+     v          v
+ ALPHA-005    (policy already documented)
+ DX/config
+      \
+       v
      ALPHA-006 REVISE
            |
      ALPHA-007 hard cancel
            |
-     ALPHA-008 session ops
-           |
-     ALPHA-009+ packaging / observ / stretch
+     ALPHA-008+ session / packaging / observ / stretch
 ```
 
-**Hard edges:** 002→003→004; 003→005; 003→006; 004→007; 006→007 preferred.
+**Hard edges:** 003→004 (no Supported-set expansion without cert); 004→007; 003→006 preferred before REVISE depth.
 
-**Safe parallel after 003:** 004 ∥ 005.
+**Safe parallel after 003:** docs polish ∥ ALPHA-004 prep (creds), not Supported promotion without evidence.
 
 ---
 
@@ -40,6 +34,6 @@ ALPHA-002 entry governance  COMPLETE
 
 | Anti-pattern | Prefer |
 |--------------|--------|
-| Provider expansion before supported-crew policy | ALPHA-003 before ALPHA-004 |
-| REVISE while text verdict spoof remains | ALPHA-003 RE-01 before ALPHA-006 |
-| Skipping governance docs | ALPHA-002 before product entry |
+| Promote Experimental → Supported in chat only | Update `ALPHA_PRODUCT_ENTRY_POLICY.md` + cert |
+| Claim Alpha-ready on `opencode-ollama` | Quarantine policy |
+| REVISE before honest provider policy | 003 done; still prefer structured verdict ops hygiene |

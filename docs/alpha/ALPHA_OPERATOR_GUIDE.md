@@ -1,0 +1,183 @@
+# ALPHA_OPERATOR_GUIDE.md
+
+**Mission:** ALPHA-003  
+**Audience:** Operators (WarBoss) running AgentOS / Orkestrator in Alpha  
+**Living companions:** `ALPHA_PRODUCT_ENTRY_POLICY.md` · `ALPHA_ENTRY_GUIDE.md` · `docs/KNOWN_LIMITATIONS.md`  
+**Architecture:** FROZEN — this guide does not change runtime behavior
+
+---
+
+## 1. Intended Alpha audience
+
+| You are… | This guide is for you if… |
+|----------|---------------------------|
+| **Operator** | You install `ork`, run Jobs, interpret results, and report defects |
+| **Developer / Contributor** | Skim §2–4; use `CONTRIBUTING.md` + `docs/governance/CONTRIBUTION_WORKFLOW.md` for code |
+
+Alpha is **single-user, local CLI**. Not multi-tenant. Not a hosted control plane.
+
+---
+
+## 2. Installation prerequisites
+
+| Requirement | Notes |
+|-------------|--------|
+| Python | ≥ 3.11 |
+| pip | Bundled with that Python |
+| Git | Optional for run; required to contribute |
+| Disk | Workspace under `./.orkestrator` (gitignored); grows per session |
+
+```bash
+python -m pip install -e ".[dev]"
+ork --help
+ork demo
+python -m pytest -q
+```
+
+Expect **`ork demo`** success and **48** pytest passes at the MVP/cert baseline (count may grow; do not regress trust tests).
+
+Full setup: [`docs/DEVELOPMENT_SETUP.md`](../DEVELOPMENT_SETUP.md).
+
+### Live crews (optional)
+
+For the **supported live pair** you also need:
+
+- `opencode` CLI on `PATH`
+- Working OpenCode authentication/models for the default and alt crews
+
+Without them, prefer **mocks** (`ork demo` / `--registry mock`).
+
+---
+
+## 3. Supported operating environments
+
+| Environment | Alpha stance |
+|-------------|--------------|
+| Local developer workstation | **Intended** |
+| CI running mocks + pytest | **Intended** |
+| Shared multi-user host / SaaS | **Out of scope** |
+| Hardened OS sandbox / container-as-product | **Out of scope** (permissions = contract allow-lists only) |
+
+OS: any platform where Python ≥3.11 and (for live) the OpenCode CLI run. Cert evidence was gathered on the project’s validation host; treat other hosts as “same class” only after your own smoke.
+
+---
+
+## 4. Basic startup workflow
+
+### A. Mock path (always start here)
+
+```bash
+ork demo
+# or
+ork --registry mock run "Build a hello-world CLI that greets the WarBoss"
+```
+
+Defaults use `mock-alpha` / `mock-beta`. Confirms install and control plane.
+
+### B. List crews
+
+```bash
+ork crews
+ork crews --registry mock
+ork crews --registry real
+```
+
+**Present in registry ≠ supported.** See product entry policy for classification.
+
+### C. Supported live multi-crew example
+
+Certified composition class (Crew A): Foreman/`opencode`, planner/`opencode`, developer/`opencode-alt`, reviewer/`opencode`.
+
+```bash
+ork --registry real run "Tiny greeting for the WarBoss" \
+  --foreman opencode --planner opencode --developer opencode-alt --reviewer opencode
+```
+
+Only claim success for this path when health is true and OpenCode works on your machine.
+
+### D. Inspect results
+
+After a Job, note CLI fields: `status`, `validation`, `session`, `logbook`.  
+Session tree: artifacts + `jobs/*.json` under the workspace (default `./.orkestrator`).
+
+Optional traffic capture:
+
+```bash
+ork run "…" --traffic ./traffic.jsonl
+```
+
+---
+
+## 5. Operator responsibilities
+
+1. **Start with mocks** before filing “install broken.”  
+2. **Use supported configurations** for defect claims about Alpha product readiness (see policy).  
+3. **Record evidence:** command line, registry mode, crew map, session path, logbook excerpt, health/creds status.  
+4. **Read limitations** before assuming missing features are bugs (`docs/KNOWN_LIMITATIONS.md`).  
+5. **Do not treat Orky skin text as protocol** — ACP/logs are the audit trail.  
+6. **Prefer structured reviewer verdicts** when driving live Jobs (see §7); text `Verdict: ACCEPT` fallback remains a known residual risk — runtime unchanged in ALPHA-003.  
+7. **Delete or manage** old `.orkestrator*` trees when disk grows (no retention GC yet).
+
+---
+
+## 6. Known limitations during Alpha
+
+Authoritative list: [`docs/KNOWN_LIMITATIONS.md`](../KNOWN_LIMITATIONS.md).
+
+Operator-critical highlights:
+
+| Topic | Reality |
+|-------|---------|
+| Providers | Only OpenCode + OpenCode-alt live-certified as a pair |
+| `opencode-ollama` | **Not Alpha-supported** (historical false-healthy / poor productive canary) |
+| Boss Check | Structured verdict preferred; text fallback can be spoofed if structured omitted |
+| Time budget | Phase-boundary only — stuck adapter may run until process returns |
+| Queue / parallel | None |
+| REVISE | No auto-replan loop yet |
+| Interactive approve | None |
+| Token meters | UTF-8 byte proxy, not provider tokenizer truth |
+
+Certification decision: **READY FOR ALPHA WITH LIMITATIONS**.
+
+---
+
+## 7. Operator actions vs runtime guarantees
+
+| Operator does | Runtime guarantees |
+|---------------|-------------------|
+| Chooses crews / flags | Assign fails closed if crew missing/unhealthy (when health false) |
+| Submits request text | Providers **propose**; runtime **validates** then **executes** |
+| Reads Orky lines | Presentation only — does not change ACP semantics |
+| Writes under session | Artifact sandbox + size/duplicate gates |
+| Completes Job | Persist job JSON; Mob dissolve; foreman destroy shouts |
+
+**Not guaranteed:** universal provider success, mid-call cancel, OS isolation, cross-session memory, spoof-proof text-only Boss Check.
+
+Invariant: **Providers propose → Runtime validates → Runtime executes.**
+
+---
+
+## 8. Troubleshooting references
+
+| Symptom | Look at |
+|---------|---------|
+| `ork` missing | Re-run editable install; check venv PATH |
+| Demo fails | `python -m pytest -q`; `docs/DEVELOPMENT_SETUP.md` |
+| Live Job fails assign | `ork crews --registry real`; OpenCode on PATH; env keys |
+| Live Job hangs | Known: no mid-adapter preempt; kill process; see limitations |
+| Validation false | Session `review.md` / job JSON; structured verdict guidance |
+| Path / size rejects | SEC-02 sandbox — intentional |
+| “Is this supported?” | `ALPHA_PRODUCT_ENTRY_POLICY.md` |
+
+Validation evidence pack: `docs/validation/`.  
+Defect process: `docs/governance/CONTRIBUTION_WORKFLOW.md`.
+
+---
+
+## 9. Where next
+
+| Doc | Role |
+|-----|------|
+| [`ALPHA_PRODUCT_ENTRY_POLICY.md`](ALPHA_PRODUCT_ENTRY_POLICY.md) | Supported / experimental / unsupported + entry rules |
+| [`ALPHA_ENTRY_GUIDE.md`](ALPHA_ENTRY_GUIDE.md) | Phase governance |
+| [`PROJECT_STATE.md`](../../PROJECT_STATE.md) | Living status |

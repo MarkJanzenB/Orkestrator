@@ -1,8 +1,9 @@
 # ALPHA_ROADMAP.md
 
 **Status:** Item catalog (sequencing → `docs/alpha/ALPHA_ROADMAP_V2.md`).  
-**Do not start ALPHA-003 until CTO approves ALPHA-002 closeout.**  
-**Renumber history:** `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`
+**Do not start ALPHA-004 until CTO approves ALPHA-003 closeout.**  
+**Renumber history:** `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`  
+**Operator / policy:** `docs/alpha/ALPHA_OPERATOR_GUIDE.md`, `ALPHA_PRODUCT_ENTRY_POLICY.md`
 
 Complexity: **S** small · **M** medium · **L** large · **XL** research/unknown  
 Priority: **P0** Alpha entry · **P1** Alpha core · **P2** stretch · **P3** later
@@ -85,11 +86,11 @@ Priority: **P0** Alpha entry · **P1** Alpha core · **P2** stretch · **P3** la
 
 ## Suggested Alpha sequencing
 
-1. **ALPHA-003** — Operator guide + supported-crew policy (PE-01, PE-05, DX-01, RE-01)  
-2. **ALPHA-004** — Provider cert expansion (PE-02–04, PE-06)  
+1. **ALPHA-004** — Provider cert expansion (PE-02–04, PE-06)  
+2. **ALPHA-005** — DX / config (DX-02, DX-03)  
 3. **ALPHA-006** — Workflow REVISE replan (WF-01) per V2 numbering  
 4. **ALPHA-007+** — Runtime depth and selective enterprise/research  
 
-(ALPHA-001 = repository foundation · ALPHA-002 = entry governance — complete.)
+(ALPHA-001 foundation · ALPHA-002 governance · ALPHA-003 operator/policy docs — complete. RE-01 runtime gate still deferred.)
 
 Each Alpha mission requires its own APPROVED order. This file is the item catalog.

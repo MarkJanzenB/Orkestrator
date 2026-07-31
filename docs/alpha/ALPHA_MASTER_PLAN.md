@@ -2,10 +2,12 @@
 
 **Mission:** ALPHA-000 · Alpha Planning & Product Architecture  
 **Product:** AgentOS / Orkestrator · **Intent version:** v0.1.0-MVP → Alpha  
-**Status:** PLANNING COMPLETE · ALPHA-001/002 COMPLETE · next ALPHA-003 (CTO)  
+**Status:** PLANNING COMPLETE · ALPHA-001…003 COMPLETE · next ALPHA-004 (CTO)  
 **Architecture:** FROZEN (PC-1.0 · XC-1.0 · propose→validate→execute)  
 **Entry decision:** READY FOR ALPHA WITH LIMITATIONS (`docs/validation/ALPHA_READINESS_REPORT.md`)  
-**Entry guide:** `docs/alpha/ALPHA_ENTRY_GUIDE.md`
+**Entry guide:** `docs/alpha/ALPHA_ENTRY_GUIDE.md`  
+**Operator guide:** `docs/alpha/ALPHA_OPERATOR_GUIDE.md`  
+**Product entry policy:** `docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md`
 
 ---
 
@@ -41,6 +43,8 @@ Ship a **productizable** WarBoss CLI on the certified OpenCode-shaped path, with
 |------|------|
 | `ALPHA_MASTER_PLAN.md` | This index + governance |
 | `ALPHA_ENTRY_GUIDE.md` | Alpha Entry framework (ALPHA-002) |
+| `ALPHA_OPERATOR_GUIDE.md` | Operator how-to (ALPHA-003) |
+| `ALPHA_PRODUCT_ENTRY_POLICY.md` | Supported/experimental/unsupported (ALPHA-003) |
 | `ALPHA_ROADMAP_V2.md` | Milestones with acceptance |
 | `ALPHA_WORKSTREAMS.md` | Workstream purposes / scope / exclusions |
 | `ALPHA_DEPENDENCY_GRAPH.md` | Implementation order graph |
@@ -48,7 +52,7 @@ Ship a **productizable** WarBoss CLI on the certified OpenCode-shaped path, with
 | `ALPHA_RISK_REGISTER.md` | Risks + mitigations |
 | `ALPHA_SUCCESS_METRICS.md` | Measurable Alpha goals |
 | `ALPHA_ENGINEERING_GUIDELINES.md` | How to build without thawing freeze |
-| `ALPHA000_FINAL_REPORT.md` / `ALPHA002_FINAL_REPORT.md` | Mission closeouts |
+| `ALPHA000_FINAL_REPORT.md` / `ALPHA002_FINAL_REPORT.md` / `ALPHA003_FINAL_REPORT.md` | Mission closeouts |
 
 **Item catalogs (do not duplicate):** `ALPHA_ROADMAP.md`, `BACKLOG.md`
 
@@ -57,10 +61,7 @@ Ship a **productizable** WarBoss CLI on the certified OpenCode-shaped path, with
 ## 5. Implementation order (summary)
 
 ```
-ALPHA-000 COMPLETE — planning
-ALPHA-001 COMPLETE — repo foundation & DX
-ALPHA-002 COMPLETE — Alpha Entry governance docs
-  → ALPHA-003 Alpha Entry product controls (policy + verdict + operator guide)
+ALPHA-000…003 COMPLETE
   → ALPHA-004 Provider cert expansion + timeout knobs
   → ALPHA-005 DX / config surface
   → ALPHA-006 REVISE → Foreman replan
@@ -79,4 +80,4 @@ Detail: `ALPHA_ROADMAP_V2.md` · Graph: `ALPHA_DEPENDENCY_GRAPH.md` · Renumber 
 | Approve each mission order | Before that milestone’s implementation |
 | ADR for frozen-surface change | Before merge touching PC/XC/admission/contracts |
 
-**Next:** CTO review of ALPHA-002 → then ALPHA-003.
+**Next:** CTO review of ALPHA-003 → then ALPHA-004.

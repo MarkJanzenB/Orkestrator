@@ -8,6 +8,12 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 ## [Unreleased]
 
+### ALPHA-003 — Alpha Product Entry Policy & Operator Guide
+
+- `docs/alpha/ALPHA_OPERATOR_GUIDE.md`
+- `docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md` (Supported / Experimental / Unsupported)
+- Docs-only quarantine for `opencode-ollama`; no runtime / ADR-VAL-01 changes
+
 ### ALPHA-002 — Alpha Entry Framework & Governance Documentation
 
 - `docs/alpha/ALPHA_ENTRY_GUIDE.md`

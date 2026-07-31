@@ -166,4 +166,7 @@ If a historical doc conflicts with living SoT, **believe living SoT** and leave 
 ## 12. Milestone ID note
 
 ALPHA-001 was executed as **Repository Foundation** (not the originally planned product “Alpha Entry”). See [`docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`](../ADR/ADR-ALPHA-01-milestone-renumbering.md).  
-ALPHA-002 (this mission) establishes **Alpha Entry governance**. Product P0 (operator guide, supported-crew policy, structured verdict) is **ALPHA-003**.
+ALPHA-002 established **Alpha Entry governance**.  
+ALPHA-003 delivered **operator guide + product entry / provider policy** (docs). Runtime structured-verdict *requirement* remains deferred per ALPHA-003 constraints.
+
+**Operator docs:** [`ALPHA_OPERATOR_GUIDE.md`](ALPHA_OPERATOR_GUIDE.md) · [`ALPHA_PRODUCT_ENTRY_POLICY.md`](ALPHA_PRODUCT_ENTRY_POLICY.md)

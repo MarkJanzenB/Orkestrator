@@ -1,18 +1,19 @@
 # PROJECT_STATE.md
 
 **Canonical engineering save file — AgentOS / Orkestrator**  
-**As of:** 2026-07-31 (ALPHA-002 — Alpha Entry Framework & Governance)  
+**As of:** 2026-07-31 (ALPHA-003 — Product Entry Policy & Operator Guide)  
 **Audience:** Engineers with zero prior conversation context  
 
-> **Milestone:** **MVP COMPLETE** · **ALPHA-000…002 COMPLETE** · **AWAITING CTO → ALPHA-003**  
+> **Milestone:** **MVP COMPLETE** · **ALPHA-000…003 COMPLETE** · **AWAITING CTO → ALPHA-004**  
 > **Fact vs recommendation:** Unmarked statements are verified against the repository at handoff. Items labeled **(Recommendation)** are not verified deliverables.  
 > **Release pack:** `docs/releases/` · `ALPHA_ROADMAP.md` · `BACKLOG.md` · `CHANGELOG.md` · `MVP_TAG.md`  
-> **Alpha plan SoT:** `docs/alpha/` · **Entry guide:** `docs/alpha/ALPHA_ENTRY_GUIDE.md`  
+> **Alpha plan SoT:** `docs/alpha/` · **Entry guide:** `ALPHA_ENTRY_GUIDE.md`  
+> **Operator / policy:** `ALPHA_OPERATOR_GUIDE.md` · `ALPHA_PRODUCT_ENTRY_POLICY.md`  
 > **Governance:** `docs/governance/CONTRIBUTION_WORKFLOW.md` · **Renumber ADR:** `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`  
 > **Repo foundation:** `docs/repository/` · `CONTRIBUTING.md` · `docs/DEVELOPMENT_SETUP.md`  
 > **Certification:** EC-VALIDATION-01 — READY FOR ALPHA WITH LIMITATIONS (`docs/validation/`)  
 > **Git:** initialized · tag `v0.1.0-MVP` · branch `main`  
-> **Next:** CTO review of ALPHA-002. **STOP** before ALPHA-003 product work.
+> **Next:** CTO review of ALPHA-003. **STOP** before ALPHA-004.
 
 ---
 
@@ -95,9 +96,11 @@ MVP answer with mocks: **yes** on happy path. Adversarial gaps found then harden
 | **Alpha planning (ALPHA-000)** | **COMPLETE** — `docs/alpha/` |
 | **Repo foundation (ALPHA-001)** | **COMPLETE** — git, tag, `docs/repository/` |
 | **Alpha Entry governance (ALPHA-002)** | **COMPLETE** — entry guide, contribution workflow, ADR-ALPHA-01 |
-| **Alpha Entry product (ALPHA-003)** | **NOT STARTED** — **STOP** until CTO approves |
+| **Alpha Entry product docs (ALPHA-003)** | **COMPLETE** — operator guide + provider/entry policy (docs-only) |
+| **Provider cert expansion (ALPHA-004)** | **NOT STARTED** — **STOP** until CTO approves |
 
-Alpha readiness decision on file: **READY FOR ALPHA WITH LIMITATIONS** (`docs/validation/ALPHA_READINESS_REPORT.md`).
+Alpha readiness decision on file: **READY FOR ALPHA WITH LIMITATIONS** (`docs/validation/ALPHA_READINESS_REPORT.md`).  
+Supported live pair (policy): **opencode + opencode-alt**. `opencode-ollama`: **Unsupported** (docs quarantine).
 
 ---
 
@@ -105,12 +108,12 @@ Alpha readiness decision on file: **READY FOR ALPHA WITH LIMITATIONS** (`docs/va
 
 | Dimension | Status |
 |-----------|--------|
-| Milestone | **MVP COMPLETE** · **ALPHA-000…002 COMPLETE** |
-| Build / tests | **Stable** — 48 pytest passed (verified ALPHA-002) |
+| Milestone | **MVP COMPLETE** · **ALPHA-000…003 COMPLETE** |
+| Build / tests | **Stable** — 48 pytest passed (verified ALPHA-003) |
 | Architecture | **Frozen** for MVP; changes require ADR |
 | Certification | READY FOR ALPHA WITH LIMITATIONS |
 | Git | **YES** — `main` · tag `v0.1.0-MVP` |
-| Ownership | CTO gate on ALPHA-002 closeout before ALPHA-003 |
+| Ownership | CTO gate on ALPHA-003 closeout before ALPHA-004 |
 
 **Classification legend used below:** Verified | Deferred | Proposed | Rejected
 
@@ -395,6 +398,8 @@ High deferred with ADR: MS-04 only.
 | `docs/ADR/*` | MVP ADRs |
 | `docs/DOCUMENTATION_REVIEW.md` | Doc review |
 | `docs/waaagh/*` | Present (successor/ops) |
+| `docs/alpha/ALPHA_OPERATOR_GUIDE.md` | **Operator guide** (ALPHA-003) |
+| `docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md` | **Supported crew / entry policy** (ALPHA-003) |
 | `docs/alpha/ALPHA_ENTRY_GUIDE.md` | **Alpha Entry governance** (ALPHA-002) |
 | `docs/governance/*` | Contribution workflow |
 | `docs/ADR/*` | Alpha/governance ADRs (ADR-ALPHA-01) |
@@ -500,18 +505,18 @@ No formal `TODO` tracker file in repo. Outstanding items = Deferred Work + Recom
 
 ## 25. Recommended Next Phase
 
-**ALPHA-002 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA002_FINAL_REPORT.md`, then **ALPHA-003** (product entry: operator guide, supported-crew policy, structured verdict).
+**ALPHA-003 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA003_FINAL_REPORT.md`, then **ALPHA-004** (provider cert expansion + timeout knobs).
 
-**(Recommendation)** Do not redesign the kernel. See `docs/alpha/ALPHA_ENTRY_GUIDE.md`.
+**(Recommendation)** Expand Supported set only with live evidence; keep freeze. Structured-verdict *runtime* gate still deferred unless separately ordered.
 
 ---
 
 ## 26. Roadmap
 
-**Canonical:** `docs/alpha/ALPHA_ROADMAP_V2.md` · **Entry:** `ALPHA_ENTRY_GUIDE.md` · **Renumber:** `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`  
+**Canonical:** `docs/alpha/ALPHA_ROADMAP_V2.md` · **Operator:** `ALPHA_OPERATOR_GUIDE.md` · **Policy:** `ALPHA_PRODUCT_ENTRY_POLICY.md`  
 **Catalogs:** `ALPHA_ROADMAP.md` · `BACKLOG.md` · `CHANGELOG.md`
 
-Sequence: `000–002 COMPLETE` → **003 product entry** → 004 providers → 005+ per V2.
+Sequence: `000–003 COMPLETE` → **004 providers** → 005+ per V2.
 
 ---
 
@@ -557,13 +562,13 @@ MVP complete; Alpha planning complete. Not Alpha implementation. Not production.
 
 ### Recommended first task
 
-**(Recommendation)** CTO review `docs/alpha/ALPHA002_FINAL_REPORT.md`. On approval, open ALPHA-003 (product entry) only.
+**(Recommendation)** CTO review `docs/alpha/ALPHA003_FINAL_REPORT.md`. On approval, open ALPHA-004 only.
 
 ### Recommended priorities
 
 1. Preserve SEC-01 / SEC-02 invariants.  
-2. ALPHA-003 P0 product entry (policy, verdict, guide).  
-3. Provider cert expansion under supported-crew honesty (ALPHA-004).  
+2. ALPHA-004 provider cert under documented policy.  
+3. Optional later: runtime structured-verdict requirement (separate order).  
 4. Optional: GitHub remote + Actions CI.
 
 ### Things NOT to change
@@ -586,12 +591,12 @@ See §24.
 ### Open questions
 
 - CLI-Anything: Crew vs Bitz-host?  
-- ALPHA-003: gate vs flag for retiring text Boss Check fallback?  
+- Separate mission for runtime require-structured-verdict?  
 - Authorize GitHub remote + CI?
 
 ### Success criteria for next session
 
-**(Recommendation)** CTO-approved ALPHA-002; ALPHA-003 without Critical pytest regressions; kernel invariants intact.
+**(Recommendation)** CTO-approved ALPHA-003; ALPHA-004 without Critical pytest regressions; kernel invariants intact; Supported set only grows with cert evidence.
 
 ---
 
@@ -604,15 +609,16 @@ See §24.
 | Alpha planning (ALPHA-000) complete? | **YES** |
 | Repo foundation (ALPHA-001) complete? | **YES** |
 | Alpha Entry governance (ALPHA-002) complete? | **YES** |
-| Ready for Alpha product entry? | **AWAITING CTO** — then ALPHA-003 |
+| Alpha product entry docs (ALPHA-003) complete? | **YES** |
+| Ready for provider cert expansion? | **AWAITING CTO** — then ALPHA-004 |
 | Ready for production? | **NO** |
 
 ---
 
 ## 32. Final Assessment
 
-Certified MVP + Alpha planning + repo foundation + **Alpha Entry governance**. Architecture frozen. Next product mission: **ALPHA-003**.
+Certified MVP + Alpha planning + repo foundation + governance + **operator/product entry policy (docs)**. Architecture frozen. Next: **ALPHA-004**.
 
-**Milestone classification:** **MVP COMPLETE** · **ALPHA-000…002 COMPLETE** · **AWAITING CTO FOR ALPHA-003**.
+**Milestone classification:** **MVP COMPLETE** · **ALPHA-000…003 COMPLETE** · **AWAITING CTO FOR ALPHA-004**.
 
-**Handoff:** ALPHA-002 closed. **STOP** before ALPHA-003 until CTO approval.
+**Handoff:** ALPHA-003 closed. **STOP** before ALPHA-004 until CTO approval.

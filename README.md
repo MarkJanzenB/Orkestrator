@@ -2,7 +2,7 @@
 
 Deterministic runtime that orchestrates interchangeable AI providers through **role contracts** and **ACP** (propose → validate → execute).
 
-> **Status:** MVP complete (`v0.1.0-MVP`) · ALPHA-000…002 complete · Next: ALPHA-003 product entry (await CTO)
+> **Status:** MVP complete (`v0.1.0-MVP`) · ALPHA-000…003 complete · Next: ALPHA-004 provider cert (await CTO)
 
 > MVP question: Can a deterministic runtime successfully orchestrate multiple interchangeable AI providers through role contracts while remaining provider-agnostic?
 
@@ -15,7 +15,7 @@ ork demo
 python -m pytest -q
 ```
 
-Details: [`docs/DEVELOPMENT_SETUP.md`](docs/DEVELOPMENT_SETUP.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md)
+Details: [`docs/DEVELOPMENT_SETUP.md`](docs/DEVELOPMENT_SETUP.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · **Operators:** [`docs/alpha/ALPHA_OPERATOR_GUIDE.md`](docs/alpha/ALPHA_OPERATOR_GUIDE.md)
 
 ## Architecture (locked for MVP)
 
@@ -40,6 +40,8 @@ CLI status lines use Orky wording. Protocol and logs stay professional/ACP.
 
 | Doc | Role |
 |-----|------|
+| [`docs/alpha/ALPHA_OPERATOR_GUIDE.md`](docs/alpha/ALPHA_OPERATOR_GUIDE.md) | How to run Alpha |
+| [`docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md`](docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md) | Supported / experimental / unsupported crews |
 | [`docs/alpha/ALPHA_ENTRY_GUIDE.md`](docs/alpha/ALPHA_ENTRY_GUIDE.md) | Alpha phase governance |
 | [`docs/governance/CONTRIBUTION_WORKFLOW.md`](docs/governance/CONTRIBUTION_WORKFLOW.md) | Mission workflow / DoD / STOP |
 | [`docs/alpha/`](docs/alpha/) | Alpha roadmap SoT |

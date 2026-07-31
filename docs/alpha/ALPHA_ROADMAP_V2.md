@@ -49,14 +49,15 @@ Each milestone needs its **own APPROVED mission order** before code.
 
 | | |
 |--|--|
-| **Status** | Next (await CTO) |
-| **Objective** | Make Alpha safe on the certified path |
-| **Deliverables** | Operator guide; supported-crew policy (OpenCode pair); quarantine `opencode-ollama`; require structured reviewer `verdict` |
-| **Maps to** | DX-01, PE-01, PE-05, RE-01 |
-| **Complexity** | S–M |
+| **Status** | **COMPLETE** (this mission) |
+| **Objective** | Operator guide + documented supported-crew / entry policy (docs only) |
+| **Deliverables** | `ALPHA_OPERATOR_GUIDE.md`, `ALPHA_PRODUCT_ENTRY_POLICY.md`, final report |
+| **Maps to** | DX-01, PE-01, PE-05 (docs); RE-01 **deferred** (no ADR-VAL-01 / runtime change per order) |
+| **Complexity** | S |
 | **Dependencies** | ALPHA-002 governance |
-| **Arch impact** | Config/CLI + Boss Check policy (ADR amend VAL-01 if behavior changes) |
-| **Workstreams** | WS-01, WS-03, WS-11, WS-17 |
+| **Arch impact** | None |
+| **Acceptance** | Operator guide + provider classification + entry policy on disk; nav updated; pytest green |
+| **Workstreams** | WS-01, WS-03, WS-11 |
 
 ---
 
@@ -149,4 +150,4 @@ Queue/parallel, enterprise, DR-* research — explicit CTO missions only.
 
 ## Order (summary)
 
-`000 → 001 → 002` COMPLETE → **003 product entry** → 004 providers → 005 DX → 006 REVISE → 007 cancel → …
+`000 → 001 → 002 → 003` COMPLETE → **004 providers** → 005 DX → 006 REVISE → 007 cancel → …
