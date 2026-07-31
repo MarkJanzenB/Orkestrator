@@ -5,7 +5,8 @@
 **Phase:** Beta Hardening (not feature expansion)  
 **Batch theme:** Operator trust — diagnostics integrity + export fail-closed validation  
 **Runtime Freeze:** HELD · **Runtime Authority:** INTACT  
-**pytest:** see Testing summary  
+**pytest:** **86 passed**  
+**Git:** `8fa95ee`
 
 ---
 
