@@ -36,7 +36,7 @@ IDs map to `ALPHA_ROADMAP.md` where applicable.
 
 | ID | Item | Destination |
 |----|------|-------------|
-| BL-C01 | REVISE auto-replan loop | WF-01 |
+| BL-C01 | REVISE auto-replan loop | **DONE** — ALPHA-007 (bounded under Budget.retry) |
 | BL-C02 | Interactive WarBoss approval | WF-02 |
 | BL-C03 | Cancel semantics beyond fail Job | RE-02 / XC |
 | BL-C04 | Cost budget | RE-03 |

@@ -103,10 +103,11 @@ Each milestone needs its **own APPROVED mission order** before code.
 
 | | |
 |--|--|
+| **Status** | **COMPLETE** (implemented; freeze assessment ALL NO) |
 | **Maps to** | WF-01, BL-C01 |
-| **Dependencies** | ALPHA-003 verdict honesty ops; prefer ALPHA-006 DX |
-| **Arch impact** | Workflow (ADR) |
-| **Complexity** | L |
+| **Deliverables** | Bounded replan in `runtime.py`; tests; assessment + final report |
+| **Arch impact** | None (XC target; see `ALPHA007_ARCHITECTURE_ASSESSMENT.md`) |
+| **Acceptance** | REVISE→replan→complete and exhaust-fail tested; 51 pytest green |
 
 ---
 
@@ -165,4 +166,4 @@ Queue/parallel, enterprise, DR-* research — explicit CTO missions only.
 
 ## Order (summary)
 
-`000 → 006` COMPLETE → **007 REVISE** (await CTO) → 008 cancel → … · live cert re-canary when Experimental health available
+`000 → 007` COMPLETE → **008 hard cancel** (await CTO) → … · live cert re-canary when Experimental health available

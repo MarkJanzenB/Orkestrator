@@ -136,7 +136,7 @@ Operator-critical highlights:
 | Boss Check | Structured verdict preferred; text fallback can be spoofed if structured omitted |
 | Time budget | Phase-boundary only — stuck adapter may run until process returns |
 | Queue / parallel | None |
-| REVISE | No auto-replan loop yet |
+| REVISE | Bounded auto-replan under `Budget.retry` (ALPHA-007); exhausted → fail |
 | Interactive approve | None |
 | Token meters | UTF-8 byte proxy, not provider tokenizer truth |
 

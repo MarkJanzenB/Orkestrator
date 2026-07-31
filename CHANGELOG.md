@@ -8,6 +8,12 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 ## [Unreleased]
 
+### ALPHA-007 — Bounded REVISE → Foreman replan
+
+- Runtime: on reviewer REVISE, replan under `Budget.retry` (Foreman pass without second `mob.create`)
+- Tests: `tests/test_alpha007_revise_replan.py`
+- Assessment: `docs/alpha/ALPHA007_ARCHITECTURE_ASSESSMENT.md` (freeze ALL NO)
+
 ### ALPHA-006 — Developer Experience & Configuration Surface Standardization
 
 - `docs/configuration/CONFIGURATION_REFERENCE.md`

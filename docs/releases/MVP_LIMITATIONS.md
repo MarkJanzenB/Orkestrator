@@ -34,7 +34,7 @@ These limitations are **accepted** for the MVP freeze. They are tracked in `BACK
 
 | Limitation | Impact |
 |------------|--------|
-| No auto-replan on REVISE | Job fails; operator retries |
+| No auto-replan on REVISE | Job fails after retry budget; operator may still resubmit | **Alpha:** bounded replan under `Budget.retry` (ALPHA-007) |
 | No interactive WarBoss approval | Automated Boss Check only |
 | Session dirs unbounded | Disk growth over time |
 | No Workshop long-term memory | Each session cold |

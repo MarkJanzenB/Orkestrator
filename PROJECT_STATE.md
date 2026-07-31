@@ -1,15 +1,14 @@
 # PROJECT_STATE.md
 
 **Canonical engineering save file — AgentOS / Orkestrator**  
-**As of:** 2026-07-31 (ALPHA-006 — Configuration Surface Standardization)  
+**As of:** 2026-07-31 (ALPHA-007 — Bounded REVISE replan implemented)  
 **Audience:** Engineers with zero prior conversation context  
 
-> **Milestone:** **MVP COMPLETE** · **ALPHA-000…006 COMPLETE** · **AWAITING CTO → ALPHA-007**  
-> **Fact vs recommendation:** Unmarked = verified. **(Recommendation)** = not a deliverable.  
-> **Alpha SoT:** `docs/alpha/` · **Config:** `docs/configuration/` · **Cert:** `docs/provider/`  
-> **Provider classes:** unchanged  
+> **Milestone:** **MVP COMPLETE** · **ALPHA-000…007 COMPLETE** · **AWAITING CTO → ALPHA-008**  
+> **ALPHA-007:** Bounded REVISE→Foreman replan under `Budget.retry` — freeze assessment ALL NO  
 > **Git:** `main` · tag `v0.1.0-MVP`  
-> **Next:** CTO review of ALPHA-006. **STOP** before ALPHA-007.
+> **Next:** CTO review of ALPHA-007. **STOP** before ALPHA-008.  
+> **pytest:** 51 passed
 
 ---
 
@@ -96,7 +95,8 @@ MVP answer with mocks: **yes** on happy path. Adversarial gaps found then harden
 | **Provider cert framework (ALPHA-004)** | **COMPLETE** — standard, checklist, workflow (`docs/provider/`) |
 | **Provider cert campaign (ALPHA-005)** | **COMPLETE** — packets + Remain Experimental (all); **no** class edits |
 | **Config / DX docs (ALPHA-006)** | **COMPLETE** — `docs/configuration/` reference + examples |
-| **REVISE replan (ALPHA-007)** | **NOT STARTED** — **STOP** until CTO approves |
+| **REVISE replan (ALPHA-007)** | **COMPLETE** — bounded loop; assessment ALL NO |
+| **Hard cancel (ALPHA-008)** | **NOT STARTED** — **STOP** until CTO approves |
 
 Alpha readiness decision on file: **READY FOR ALPHA WITH LIMITATIONS** (`docs/validation/ALPHA_READINESS_REPORT.md`).  
 Supported live pair (policy): **opencode + opencode-alt**. `opencode-ollama`: **Unsupported** (docs quarantine). Classifications **unchanged** through ALPHA-005.
@@ -107,12 +107,12 @@ Supported live pair (policy): **opencode + opencode-alt**. `opencode-ollama`: **
 
 | Dimension | Status |
 |-----------|--------|
-| Milestone | **MVP COMPLETE** · **ALPHA-000…006 COMPLETE** |
-| Build / tests | **Stable** — 48 pytest passed (verified ALPHA-006) |
-| Architecture | **Frozen** for MVP; changes require ADR |
+| Milestone | **MVP COMPLETE** · **ALPHA-000…007 COMPLETE** |
+| Build / tests | **Stable** — 51 pytest passed (verified ALPHA-007) |
+| Architecture | **Frozen** — ALPHA-007 implemented XC target without amending contracts |
 | Certification | READY FOR ALPHA WITH LIMITATIONS |
 | Git | **YES** — `main` · tag `v0.1.0-MVP` |
-| Ownership | CTO gate on ALPHA-006 closeout before ALPHA-007 |
+| Ownership | CTO gate on ALPHA-007 closeout before ALPHA-008 |
 
 **Classification legend used below:** Verified | Deferred | Proposed | Rejected
 
@@ -507,16 +507,14 @@ No formal `TODO` tracker file in repo. Outstanding items = Deferred Work + Recom
 
 ## 25. Recommended Next Phase
 
-**ALPHA-006 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA006_FINAL_REPORT.md`, then **ALPHA-007** (REVISE replan) per V2 — or live cert re-canary if Experimental health appears.
-
-**(Recommendation)** Keep freeze; do not add config knobs without a runtime mission.
+**ALPHA-007 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA007_FINAL_REPORT.md`, then **ALPHA-008** (hard cancel / preempt — expect ADR).
 
 ---
 
 ## 26. Roadmap
 
-**Canonical:** `docs/alpha/ALPHA_ROADMAP_V2.md` · **Config:** `docs/configuration/`  
-Sequence: `000–006 COMPLETE` → **007 REVISE** → 008+ per V2.
+**Canonical:** `docs/alpha/ALPHA_ROADMAP_V2.md`  
+Sequence: `000–007 COMPLETE` → **008 cancel/preempt** → 009+ per V2.
 
 ---
 
@@ -562,14 +560,14 @@ MVP complete; Alpha governance + operator policy + cert framework + first eviden
 
 ### Recommended first task
 
-**(Recommendation)** CTO review `docs/alpha/ALPHA006_FINAL_REPORT.md`. On approval, open ALPHA-007 only with ADR if needed.
+**(Recommendation)** CTO review `docs/alpha/ALPHA007_FINAL_REPORT.md` + assessment. On approval, open ALPHA-008 only with ADR if process model changes.
 
 ### Recommended priorities
 
 1. Preserve SEC-01 / SEC-02 invariants.  
-2. ALPHA-007 REVISE replan (runtime — needs approved order).  
-3. Live cert campaign only after Experimental health + E5.  
-4. Optional: expose timeouts via env/CLI (separate runtime mission).
+2. ALPHA-008 hard cancel (ADR likely).  
+3. Live cert campaign when Experimental health + E5.  
+4. Optional: timeout env/CLI exposure.
 
 ### Things NOT to change
 
@@ -596,7 +594,7 @@ See §24.
 
 ### Success criteria for next session
 
-**(Recommendation)** CTO-approved ALPHA-006; ALPHA-007 only under freeze-safe ADR discipline.
+**(Recommendation)** CTO-approved ALPHA-007; ALPHA-008 only under ADR discipline for preempt/cancel.
 
 ---
 
@@ -605,16 +603,16 @@ See §24.
 | Question | Answer |
 |----------|--------|
 | MVP milestone complete? | **YES** — tag `v0.1.0-MVP` |
-| Alpha docs through ALPHA-006? | **YES** — config reference + examples |
-| Ready for ALPHA-007? | **AWAITING CTO** |
+| Alpha through ALPHA-007? | **YES** — bounded REVISE replan shipped |
+| Ready for ALPHA-008? | **AWAITING CTO** |
 | Ready for production? | **NO** |
 
 ---
 
 ## 32. Final Assessment
 
-Alpha through **configuration surface documentation**. Runtime unchanged. Next per V2: **ALPHA-007 REVISE replan** (product/runtime — separate order).
+Alpha includes **bounded REVISE→Foreman replan** without thawing PC/XC/validation/security. Next: **ALPHA-008** reliability (cancel/preempt).
 
-**Milestone classification:** **MVP COMPLETE** · **ALPHA-000…006 COMPLETE** · **AWAITING CTO FOR ALPHA-007**.
+**Milestone classification:** **MVP COMPLETE** · **ALPHA-000…007 COMPLETE** · **AWAITING CTO FOR ALPHA-008**.
 
-**Handoff:** ALPHA-006 closed. **STOP** before ALPHA-007 until CTO approval.
+**Handoff:** ALPHA-007 closed. **STOP** before ALPHA-008 until CTO approval.

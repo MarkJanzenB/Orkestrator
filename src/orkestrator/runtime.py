@@ -29,6 +29,7 @@ from orkestrator.skin import skin
 from orkestrator.state import Job, JobStatus, Mek, MekStatus, Mob
 from orkestrator.validation import validate_job_outputs
 from orkestrator.validation.admit import validate_admission
+from orkestrator.validation.framework import ValidationResult
 from orkestrator.validation.schema import schema_issues_as_admission_error
 
 
@@ -98,46 +99,56 @@ class OrkestratorRuntime:
                 raise AdmissionError("Foreman never proposed a Mob that was admitted")
             self._assert_mvp_mob(job)
 
-            self._assign_and_run_meks(job)
+            # XC-1.0 target: bounded REVISE → Foreman replan under Budget.retry (ALPHA-007)
+            while True:
+                self._assign_and_run_meks(job)
 
-            job.status = JobStatus.WAITING_REVIEW
-            self.on_skin(skin("validate"))
-            result = validate_job_outputs(job)
-            job.validation_passed = result.ok
-            self.logger.shout(
-                "validate.result",
-                "validation finished",
-                job_id=job.id,
-                data={
-                    "ok": result.ok,
-                    "reasons": result.reasons,
-                    "issues": result.to_dict()["issues"],
-                    "stage": result.stage,
-                },
-            )
-            self._runtime_commit(
-                job,
-                AcpMessage(
-                    type=AcpType.VALIDATE_RESULT,
+                job.status = JobStatus.WAITING_REVIEW
+                self.on_skin(skin("validate"))
+                result = validate_job_outputs(job)
+                job.validation_passed = result.ok
+                self.logger.shout(
+                    "validate.result",
+                    "validation finished",
                     job_id=job.id,
-                    from_role="runtime",
-                    proposal=False,
-                    payload={
+                    data={
                         "ok": result.ok,
                         "reasons": result.reasons,
                         "issues": result.to_dict()["issues"],
+                        "stage": result.stage,
+                        "retries_used": job.budget.retries_used,
                     },
-                ),
-            )
+                )
+                self._runtime_commit(
+                    job,
+                    AcpMessage(
+                        type=AcpType.VALIDATE_RESULT,
+                        job_id=job.id,
+                        from_role="runtime",
+                        proposal=False,
+                        payload={
+                            "ok": result.ok,
+                            "reasons": result.reasons,
+                            "issues": result.to_dict()["issues"],
+                        },
+                    ),
+                )
 
-            if result.ok:
-                job.status = JobStatus.COMPLETED
-                job.final_result = self._compose_result(job)
-                self.on_skin(skin("ok"))
-            else:
+                if result.ok:
+                    job.status = JobStatus.COMPLETED
+                    job.final_result = self._compose_result(job)
+                    self.on_skin(skin("ok"))
+                    break
+
+                if self._should_replan(job, result) and job.budget.retry_ok():
+                    job.budget.consume_retry()
+                    self._prepare_replan(job, result)
+                    continue
+
                 job.status = JobStatus.FAILED
                 job.error = "; ".join(result.reasons)
                 self.on_skin(skin("bad", reason=job.error))
+                break
 
             self._finalize_job(job)
             return job
@@ -188,6 +199,7 @@ class OrkestratorRuntime:
             role=FOREMAN,
             warboss_request=job.warboss_request,
             available_crews=tuple(self.adapters.keys()),
+            extras={"replan_cycle": job.budget.retries_used},
         )
         result = adapter.run_role(ctx)
         self.logger.shout(
@@ -197,6 +209,53 @@ class OrkestratorRuntime:
             data={"proposal_count": len(result.proposals)},
         )
         return result.proposals
+
+    def _should_replan(self, job: Job, result: ValidationResult) -> bool:
+        """True only for REVISE verdicts — other Boss Check failures stay fail-closed."""
+        if job.reviewer_verdict == "REVISE":
+            return True
+        if any(i.code == "SEM_VERDICT_REVISE" for i in result.issues):
+            return True
+        if job.reviewer_verdict is None:
+            review = job.artifacts.get("review.md", "")
+            if "Verdict: REVISE" in review:
+                return True
+        return False
+
+    def _prepare_replan(self, job: Job, result: ValidationResult) -> None:
+        """Clear Mob work product and ask Foreman again (no second mob.create)."""
+        self.logger.shout(
+            "job.replan",
+            "REVISE → bounded Foreman replan",
+            job_id=job.id,
+            data={
+                "retries_used": job.budget.retries_used,
+                "retry_budget": job.budget.retry,
+                "reasons": list(result.reasons),
+            },
+        )
+        job.artifacts.clear()
+        job.reviewer_verdict = None
+        job.validation_passed = None
+        job.error = None
+        job.final_result = None
+        if job.mob is not None:
+            for m in job.mob.meks:
+                m.status = MekStatus.PROPOSED
+                m.artifact_names.clear()
+                m.crew = None
+
+        self._check_time_budget(job)
+        proposals = self._run_foreman(job)
+        # Mob already exists — skip mob.create; MEK_SPAWN is idempotent for existing roles
+        proposals = [p for p in proposals if p.type != AcpType.MOB_CREATE]
+        if len(proposals) > MAX_FOREMAN_PROPOSALS:
+            raise AdmissionError(
+                f"foreman proposal cap exceeded ({len(proposals)} > {MAX_FOREMAN_PROPOSALS})"
+            )
+        for msg in proposals:
+            self.admit_proposal(job, msg, expected_role="foreman")
+        self._assert_mvp_mob(job)
 
     # --- Mek execution ---
 
@@ -230,6 +289,7 @@ class OrkestratorRuntime:
                 warboss_request=job.warboss_request,
                 artifacts=dict(job.artifacts),
                 available_crews=tuple(self.adapters.keys()),
+                extras={"replan_cycle": job.budget.retries_used},
             )
             result = adapter.run_role(ctx)
             self._check_time_budget(job)

@@ -147,13 +147,21 @@ class MockAlphaAdapter(ProviderAdapter):
     def _reviewer(self, ctx: AdapterContext) -> AdapterResult:
         has_plan = "plan.md" in ctx.artifacts
         has_del = "deliverable.md" in ctx.artifacts
-        ok = has_plan and has_del
+        replan_cycle = int(ctx.extras.get("replan_cycle") or 0)
+        # Test hooks (ALPHA-007): force REVISE paths without changing production defaults
+        if "__ALWAYS_REVISE__" in ctx.warboss_request:
+            ok = False
+        elif "__REVISE_ONCE__" in ctx.warboss_request and replan_cycle == 0:
+            ok = False
+        else:
+            ok = has_plan and has_del
         body = (
             f"# Review\n"
             f"Plan present: {has_plan}\n"
             f"Deliverable present: {has_del}\n"
             f"Verdict: {'ACCEPT' if ok else 'REVISE'}\n"
             f"Crew: {self.name}\n"
+            f"replan_cycle: {replan_cycle}\n"
         )
         return AdapterResult(
             proposals=[

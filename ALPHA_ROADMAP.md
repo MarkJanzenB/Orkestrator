@@ -1,9 +1,9 @@
 # ALPHA_ROADMAP.md
 
 **Status:** Item catalog (sequencing → `docs/alpha/ALPHA_ROADMAP_V2.md`).  
-**Do not start ALPHA-007 until CTO approves ALPHA-006 closeout.**  
-**Config reference:** `docs/configuration/CONFIGURATION_REFERENCE.md`  
-**Cert campaign:** `docs/provider/ALPHA005_CERTIFICATION_SUMMARY.md` (advisory Remain Experimental)
+**Do not start ALPHA-008 until CTO approves ALPHA-007 closeout.**  
+**REVISE:** ALPHA-007 implemented (assessment ALL NO)  
+**Config reference:** `docs/configuration/CONFIGURATION_REFERENCE.md`
 
 Complexity: **S** small · **M** medium · **L** large · **XL** research/unknown  
 Priority: **P0** Alpha entry · **P1** Alpha core · **P2** stretch · **P3** later
@@ -86,11 +86,11 @@ Priority: **P0** Alpha entry · **P1** Alpha core · **P2** stretch · **P3** la
 
 ## Suggested Alpha sequencing
 
-1. **ALPHA-007** — REVISE replan (WF-01) per V2 — runtime mission  
-2. **ALPHA-008** — Hard cancel / preempt  
-3. Live cert re-canary when Experimental `health()` true  
-4. Optional: timeout env/CLI exposure (new runtime mission)  
+1. **ALPHA-008** — Hard cancel / preempt (ADR likely)  
+2. Live cert re-canary when Experimental `health()` true  
+3. Optional: timeout env/CLI exposure  
+4. Session ops / packaging per V2  
 
-(ALPHA-001…006 complete. ALPHA-006 = config **docs** only.)
+(ALPHA-001…007 complete. ALPHA-007 = bounded REVISE replan.)
 
 Each Alpha mission requires its own APPROVED order. This file is the item catalog.

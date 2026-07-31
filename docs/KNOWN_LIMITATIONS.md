@@ -26,5 +26,8 @@ Cert-era detail: `docs/validation/KNOWN_LIMITATIONS_UPDATED.md`
 - No interactive WarBoss approval prompt
 - Orky skin = English templates only
 - ACP = JSON dicts, no schema versioning field
-- No interactive Foreman replanning loop / auto-replan on REVISE
 - Cost budget deferred; token meters = UTF-8 byte proxy (estimate)
+
+## Alpha updates
+
+- **Bounded REVISE → Foreman replan** (ALPHA-007): on reviewer REVISE, runtime retries under `Budget.retry` (default 2) — Foreman replan pass (no second `mob.create`) then Mob re-run. Non-REVISE Boss Check failures still fail closed. Exhausted retries → Job FAILED.
