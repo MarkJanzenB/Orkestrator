@@ -4,7 +4,7 @@
 **Status:** COMPLETE — await Independent CTO review  
 **Mode:** Parallel implementation + architecture review  
 **Runtime Freeze:** HELD · **Runtime Authority:** INTACT  
-**Git:** (see commit after this report)  
+**Git:** `d365edd` (feat: ALPHA-013 workspace inspect; ARCH-002 convergence)  
 **pytest:** see Part I
 
 ---

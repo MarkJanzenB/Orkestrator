@@ -612,7 +612,7 @@ See §24.
 | Question | Answer |
 |----------|--------|
 | MVP milestone complete? | **YES** — tag `v0.1.0-MVP` |
-| Alpha through ALPHA-012? | **YES** — session retention / GC shipped |
+| Alpha through ALPHA-013? | **YES** — workspace inspect + ARCH-002 convergence |
 | Ready for ALPHA-008? | **AWAITING CTO** |
 | Ready for production? | **NO** |
 
