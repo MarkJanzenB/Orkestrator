@@ -68,6 +68,7 @@ Checklist:
 | Architecture | `docs/ARCHITECTURE.md` |
 | Alpha plan / entry | `docs/alpha/` · `ALPHA_ENTRY_GUIDE.md` |
 | Operator guide / crew policy | `ALPHA_OPERATOR_GUIDE.md` · `ALPHA_PRODUCT_ENTRY_POLICY.md` |
+| Configuration (CLI/env) | `docs/configuration/` |
 | Provider certification | `docs/provider/` |
 | Contribution workflow | `docs/governance/CONTRIBUTION_WORKFLOW.md` |
 | Milestone renumber ADR | `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md` |

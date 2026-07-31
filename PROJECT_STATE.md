@@ -1,15 +1,15 @@
 # PROJECT_STATE.md
 
 **Canonical engineering save file — AgentOS / Orkestrator**  
-**As of:** 2026-07-31 (ALPHA-005 — First Provider Certification Campaign)  
+**As of:** 2026-07-31 (ALPHA-006 — Configuration Surface Standardization)  
 **Audience:** Engineers with zero prior conversation context  
 
-> **Milestone:** **MVP COMPLETE** · **ALPHA-000…005 COMPLETE** · **AWAITING CTO → ALPHA-006**  
+> **Milestone:** **MVP COMPLETE** · **ALPHA-000…006 COMPLETE** · **AWAITING CTO → ALPHA-007**  
 > **Fact vs recommendation:** Unmarked = verified. **(Recommendation)** = not a deliverable.  
-> **Alpha SoT:** `docs/alpha/` · **Policy:** `ALPHA_PRODUCT_ENTRY_POLICY.md` · **Cert:** `docs/provider/` + `certifications/`  
-> **Provider classes:** unchanged — Experimental remain Experimental (ALPHA-005 advisory)  
+> **Alpha SoT:** `docs/alpha/` · **Config:** `docs/configuration/` · **Cert:** `docs/provider/`  
+> **Provider classes:** unchanged  
 > **Git:** `main` · tag `v0.1.0-MVP`  
-> **Next:** CTO review of ALPHA-005. **STOP** before ALPHA-006.
+> **Next:** CTO review of ALPHA-006. **STOP** before ALPHA-007.
 
 ---
 
@@ -95,7 +95,8 @@ MVP answer with mocks: **yes** on happy path. Adversarial gaps found then harden
 | **Alpha Entry product docs (ALPHA-003)** | **COMPLETE** — operator guide + provider/entry policy (docs-only) |
 | **Provider cert framework (ALPHA-004)** | **COMPLETE** — standard, checklist, workflow (`docs/provider/`) |
 | **Provider cert campaign (ALPHA-005)** | **COMPLETE** — packets + Remain Experimental (all); **no** class edits |
-| **DX / config (ALPHA-006)** | **NOT STARTED** — **STOP** until CTO approves |
+| **Config / DX docs (ALPHA-006)** | **COMPLETE** — `docs/configuration/` reference + examples |
+| **REVISE replan (ALPHA-007)** | **NOT STARTED** — **STOP** until CTO approves |
 
 Alpha readiness decision on file: **READY FOR ALPHA WITH LIMITATIONS** (`docs/validation/ALPHA_READINESS_REPORT.md`).  
 Supported live pair (policy): **opencode + opencode-alt**. `opencode-ollama`: **Unsupported** (docs quarantine). Classifications **unchanged** through ALPHA-005.
@@ -106,12 +107,12 @@ Supported live pair (policy): **opencode + opencode-alt**. `opencode-ollama`: **
 
 | Dimension | Status |
 |-----------|--------|
-| Milestone | **MVP COMPLETE** · **ALPHA-000…005 COMPLETE** |
-| Build / tests | **Stable** — 48 pytest passed (verified ALPHA-005) |
+| Milestone | **MVP COMPLETE** · **ALPHA-000…006 COMPLETE** |
+| Build / tests | **Stable** — 48 pytest passed (verified ALPHA-006) |
 | Architecture | **Frozen** for MVP; changes require ADR |
 | Certification | READY FOR ALPHA WITH LIMITATIONS |
 | Git | **YES** — `main` · tag `v0.1.0-MVP` |
-| Ownership | CTO gate on ALPHA-005 closeout before ALPHA-006 |
+| Ownership | CTO gate on ALPHA-006 closeout before ALPHA-007 |
 
 **Classification legend used below:** Verified | Deferred | Proposed | Rejected
 
@@ -396,6 +397,7 @@ High deferred with ADR: MS-04 only.
 | `docs/ADR/*` | MVP ADRs |
 | `docs/DOCUMENTATION_REVIEW.md` | Doc review |
 | `docs/waaagh/*` | Present (successor/ops) |
+| `docs/configuration/*` | **CLI/env configuration reference** (ALPHA-006) |
 | `docs/provider/certifications/*` | ALPHA-005 certification packets |
 | `docs/provider/ALPHA005_CERTIFICATION_SUMMARY.md` | Campaign summary |
 | `docs/alpha/ALPHA_OPERATOR_GUIDE.md` | **Operator guide** (ALPHA-003) |
@@ -505,18 +507,16 @@ No formal `TODO` tracker file in repo. Outstanding items = Deferred Work + Recom
 
 ## 25. Recommended Next Phase
 
-**ALPHA-005 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA005_FINAL_REPORT.md`, then **ALPHA-006** (DX & configuration) — or live re-canary when Experimental crews are healthy.
+**ALPHA-006 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA006_FINAL_REPORT.md`, then **ALPHA-007** (REVISE replan) per V2 — or live cert re-canary if Experimental health appears.
 
-**(Recommendation)** Do not edit classification tables until a packet with E5 Pass is CTO-approved.
+**(Recommendation)** Keep freeze; do not add config knobs without a runtime mission.
 
 ---
 
 ## 26. Roadmap
 
-**Canonical:** `docs/alpha/ALPHA_ROADMAP_V2.md` · **Cert:** `docs/provider/` + `certifications/`  
-**Operator / policy:** `ALPHA_OPERATOR_GUIDE.md` · `ALPHA_PRODUCT_ENTRY_POLICY.md`
-
-Sequence: `000–005 COMPLETE` → **006 DX** → 007+ per V2.
+**Canonical:** `docs/alpha/ALPHA_ROADMAP_V2.md` · **Config:** `docs/configuration/`  
+Sequence: `000–006 COMPLETE` → **007 REVISE** → 008+ per V2.
 
 ---
 
@@ -562,14 +562,14 @@ MVP complete; Alpha governance + operator policy + cert framework + first eviden
 
 ### Recommended first task
 
-**(Recommendation)** CTO review `docs/alpha/ALPHA005_FINAL_REPORT.md`. On approval, open ALPHA-006 (DX) or a live cert re-run when health allows.
+**(Recommendation)** CTO review `docs/alpha/ALPHA006_FINAL_REPORT.md`. On approval, open ALPHA-007 only with ADR if needed.
 
 ### Recommended priorities
 
 1. Preserve SEC-01 / SEC-02 invariants.  
-2. ALPHA-006 DX/config while live Experimental health is blocked.  
-3. Live cert campaign only after health true + E5 evidence.  
-4. Optional: GitHub remote + Actions CI.
+2. ALPHA-007 REVISE replan (runtime — needs approved order).  
+3. Live cert campaign only after Experimental health + E5.  
+4. Optional: expose timeouts via env/CLI (separate runtime mission).
 
 ### Things NOT to change
 
@@ -596,7 +596,7 @@ See §24.
 
 ### Success criteria for next session
 
-**(Recommendation)** CTO-approved ALPHA-005; ALPHA-006 without Critical pytest regressions; no silent classification edits.
+**(Recommendation)** CTO-approved ALPHA-006; ALPHA-007 only under freeze-safe ADR discipline.
 
 ---
 
@@ -605,17 +605,16 @@ See §24.
 | Question | Answer |
 |----------|--------|
 | MVP milestone complete? | **YES** — tag `v0.1.0-MVP` |
-| Alpha docs through ALPHA-005? | **YES** — cert campaign evidence only |
-| Provider classes changed by ALPHA-005? | **NO** |
-| Ready for ALPHA-006? | **AWAITING CTO** |
+| Alpha docs through ALPHA-006? | **YES** — config reference + examples |
+| Ready for ALPHA-007? | **AWAITING CTO** |
 | Ready for production? | **NO** |
 
 ---
 
 ## 32. Final Assessment
 
-Alpha through **first certification campaign**: all Experimental crews remain Experimental (advisory). Framework exercised; promotions blocked on E5. Next: **ALPHA-006** (typical) or live re-canary when healthy.
+Alpha through **configuration surface documentation**. Runtime unchanged. Next per V2: **ALPHA-007 REVISE replan** (product/runtime — separate order).
 
-**Milestone classification:** **MVP COMPLETE** · **ALPHA-000…005 COMPLETE** · **AWAITING CTO FOR ALPHA-006**.
+**Milestone classification:** **MVP COMPLETE** · **ALPHA-000…006 COMPLETE** · **AWAITING CTO FOR ALPHA-007**.
 
-**Handoff:** ALPHA-005 closed. **STOP** before ALPHA-006 / classification edits until CTO approval.
+**Handoff:** ALPHA-006 closed. **STOP** before ALPHA-007 until CTO approval.

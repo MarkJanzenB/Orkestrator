@@ -2,8 +2,10 @@
 
 **Mission:** ALPHA-003  
 **Audience:** Operators (WarBoss) running AgentOS / Orkestrator in Alpha  
-**Living companions:** `ALPHA_PRODUCT_ENTRY_POLICY.md` · `ALPHA_ENTRY_GUIDE.md` · `docs/KNOWN_LIMITATIONS.md`  
+**Living companions:** `ALPHA_PRODUCT_ENTRY_POLICY.md` · `ALPHA_ENTRY_GUIDE.md` · `docs/KNOWN_LIMITATIONS.md` · **`docs/configuration/CONFIGURATION_REFERENCE.md`**  
 **Architecture:** FROZEN — this guide does not change runtime behavior
+
+**Config terms:** Use **crew**, **registry mode** (`full`/`mock`/`real`), **workspace**, **WarBoss request**, **role→crew map** — see Configuration Reference.
 
 ---
 
@@ -36,7 +38,8 @@ python -m pytest -q
 
 Expect **`ork demo`** success and **48** pytest passes at the MVP/cert baseline (count may grow; do not regress trust tests).
 
-Full setup: [`docs/DEVELOPMENT_SETUP.md`](../DEVELOPMENT_SETUP.md).
+Full setup: [`docs/DEVELOPMENT_SETUP.md`](../DEVELOPMENT_SETUP.md).  
+Flags & env: [`docs/configuration/CONFIGURATION_REFERENCE.md`](../configuration/CONFIGURATION_REFERENCE.md) · examples: [`CONFIGURATION_EXAMPLES.md`](../configuration/CONFIGURATION_EXAMPLES.md).
 
 ### Live crews (optional)
 
@@ -86,14 +89,14 @@ ork crews --registry real
 
 ### C. Supported live multi-crew example
 
-Certified composition class (Crew A): Foreman/`opencode`, planner/`opencode`, developer/`opencode-alt`, reviewer/`opencode`.
+Certified composition class (Crew A): Foreman/planner/reviewer=`opencode`, developer=`opencode-alt` (**Supported** crews).
 
 ```bash
 ork --registry real run "Tiny greeting for the WarBoss" \
   --foreman opencode --planner opencode --developer opencode-alt --reviewer opencode
 ```
 
-Only claim success for this path when health is true and OpenCode works on your machine.
+Only claim success for this path when `ork crews --registry real` shows those crews healthy. More examples: `docs/configuration/CONFIGURATION_EXAMPLES.md`.
 
 ### D. Inspect results
 
@@ -169,6 +172,7 @@ Invariant: **Providers propose → Runtime validates → Runtime executes.**
 | Path / size rejects | SEC-02 sandbox — intentional |
 | “Is this supported?” | `ALPHA_PRODUCT_ENTRY_POLICY.md` |
 | “How do we promote a crew?” | `docs/provider/PROVIDER_CERTIFICATION_WORKFLOW.md` |
+| “What flags/env exist?” | `docs/configuration/CONFIGURATION_REFERENCE.md` |
 
 Validation evidence pack: `docs/validation/`.  
 Defect process: `docs/governance/CONTRIBUTION_WORKFLOW.md`.

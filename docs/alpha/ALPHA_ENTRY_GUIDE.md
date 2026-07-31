@@ -130,6 +130,7 @@ Missions may be **docs-only** (e.g. ALPHA-000…002) or **product** (later). Bot
    docs/ADR/
    docs/ADR/             (Alpha/governance ADRs; see ADR-ALPHA-01)
    docs/provider/        (certification framework — ALPHA-004)
+   docs/configuration/   (CLI/env reference — ALPHA-006)
 
 4. Evidence (immutable snapshots)
    docs/validation/, docs/hardening/, docs/qa/, docs/waaagh/

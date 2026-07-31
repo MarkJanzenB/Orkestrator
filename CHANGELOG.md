@@ -8,6 +8,13 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 ## [Unreleased]
 
+### ALPHA-006 — Developer Experience & Configuration Surface Standardization
+
+- `docs/configuration/CONFIGURATION_REFERENCE.md`
+- `docs/configuration/CONFIGURATION_EXAMPLES.md`
+- Terminology: crew / registry mode / workspace / WarBoss request
+- No new config options or runtime changes
+
 ### ALPHA-005 — First Provider Certification Campaign
 
 - Packets under `docs/provider/certifications/` for all Experimental crews

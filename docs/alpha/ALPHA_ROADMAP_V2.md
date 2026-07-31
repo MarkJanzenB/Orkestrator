@@ -89,10 +89,13 @@ Each milestone needs its **own APPROVED mission order** before code.
 
 | | |
 |--|--|
-| **Objective** | Scriptable CLI + crew templates |
-| **Maps to** | DX-02, DX-03, BL-G02 |
-| **Dependencies** | ALPHA-003 |
-| **Arch impact** | CLI / config only |
+| **Status** | **COMPLETE** (docs only) |
+| **Objective** | Document existing CLI/env configuration; examples; terminology |
+| **Deliverables** | `docs/configuration/CONFIGURATION_REFERENCE.md`, `CONFIGURATION_EXAMPLES.md`, final report |
+| **Maps to** | DX-02/DX-03 docs aspect; WS-02, WS-05, WS-11 |
+| **Dependencies** | ALPHA-003 policy terms |
+| **Arch impact** | None |
+| **Acceptance** | Reference + examples; no new knobs; pytest green |
 
 ---
 
@@ -162,4 +165,4 @@ Queue/parallel, enterprise, DR-* research — explicit CTO missions only.
 
 ## Order (summary)
 
-`000 → 005` COMPLETE (005 = evidence only, no class changes) → **006 DX** → 007 REVISE → … · Live promotion campaign when Experimental health available (future order)
+`000 → 006` COMPLETE → **007 REVISE** (await CTO) → 008 cancel → … · live cert re-canary when Experimental health available

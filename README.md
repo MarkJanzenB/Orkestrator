@@ -2,7 +2,7 @@
 
 Deterministic runtime that orchestrates interchangeable AI providers through **role contracts** and **ACP** (propose → validate → execute).
 
-> **Status:** MVP complete (`v0.1.0-MVP`) · ALPHA-000…005 complete · Next: ALPHA-006 DX (await CTO)
+> **Status:** MVP complete (`v0.1.0-MVP`) · ALPHA-000…006 complete · Next: ALPHA-007 (await CTO)
 
 > MVP question: Can a deterministic runtime successfully orchestrate multiple interchangeable AI providers through role contracts while remaining provider-agnostic?
 
@@ -10,12 +10,12 @@ Deterministic runtime that orchestrates interchangeable AI providers through **r
 
 ```bash
 python -m pip install -e ".[dev]"
-ork run "Build a hello-world CLI that greets the WarBoss"
+ork --registry mock run "Build a hello-world CLI that greets the WarBoss"
 ork demo
 python -m pytest -q
 ```
 
-Details: [`docs/DEVELOPMENT_SETUP.md`](docs/DEVELOPMENT_SETUP.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · **Operators:** [`docs/alpha/ALPHA_OPERATOR_GUIDE.md`](docs/alpha/ALPHA_OPERATOR_GUIDE.md)
+Details: [`docs/DEVELOPMENT_SETUP.md`](docs/DEVELOPMENT_SETUP.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · **Config:** [`docs/configuration/CONFIGURATION_REFERENCE.md`](docs/configuration/CONFIGURATION_REFERENCE.md) · **Operators:** [`docs/alpha/ALPHA_OPERATOR_GUIDE.md`](docs/alpha/ALPHA_OPERATOR_GUIDE.md)
 
 ## Architecture (locked for MVP)
 
@@ -42,6 +42,8 @@ CLI status lines use Orky wording. Protocol and logs stay professional/ACP.
 |-----|------|
 | [`docs/provider/ALPHA005_CERTIFICATION_SUMMARY.md`](docs/provider/ALPHA005_CERTIFICATION_SUMMARY.md) | First cert campaign results (advisory) |
 | [`docs/provider/PROVIDER_CERTIFICATION_STANDARD.md`](docs/provider/PROVIDER_CERTIFICATION_STANDARD.md) | How crews get promoted/demoted |
+| [`docs/configuration/CONFIGURATION_REFERENCE.md`](docs/configuration/CONFIGURATION_REFERENCE.md) | CLI flags & env (existing only) |
+| [`docs/configuration/CONFIGURATION_EXAMPLES.md`](docs/configuration/CONFIGURATION_EXAMPLES.md) | Mock / Supported / Experimental examples |
 | [`docs/alpha/ALPHA_OPERATOR_GUIDE.md`](docs/alpha/ALPHA_OPERATOR_GUIDE.md) | How to run Alpha |
 | [`docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md`](docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md) | Supported / experimental / unsupported crews |
 | [`docs/alpha/ALPHA_ENTRY_GUIDE.md`](docs/alpha/ALPHA_ENTRY_GUIDE.md) | Alpha phase governance |

@@ -35,7 +35,12 @@ Expect **48 passed** at the MVP / EC-VALIDATION-01 baseline (count may grow; do 
 
 ## Workspace
 
-Default Job workspace: `./.orkestrator` (gitignored). Safe to delete when not debugging sessions.
+Default **workspace**: `./.orkestrator` (gitignored). Override with `ork --workspace PATH`. Safe to delete when not debugging sessions.
+
+## Configuration
+
+Authoritative flag/env list: [`CONFIGURATION_REFERENCE.md`](configuration/CONFIGURATION_REFERENCE.md)  
+Copy-paste scenarios: [`CONFIGURATION_EXAMPLES.md`](configuration/CONFIGURATION_EXAMPLES.md)
 
 ## Useful paths
 
@@ -44,10 +49,12 @@ Default Job workspace: `./.orkestrator` (gitignored). Safe to delete when not de
 | `src/orkestrator/` | Package |
 | `tests/` | pytest |
 | `docs/` | Canon + mission packs |
+| `docs/configuration/` | CLI/env reference (ALPHA-006) |
 | `pyproject.toml` | Package metadata + `ork` entry point |
 
 ## Next reading
 
 - [`CONTRIBUTING.md`](../CONTRIBUTING.md) — branches, commits, mission discipline  
+- [`docs/alpha/ALPHA_OPERATOR_GUIDE.md`](alpha/ALPHA_OPERATOR_GUIDE.md) — operator path  
 - [`docs/repository/REPOSITORY_STRUCTURE_GUIDE.md`](repository/REPOSITORY_STRUCTURE_GUIDE.md) — layout + branching  
 - [`docs/alpha/ALPHA_ENGINEERING_GUIDELINES.md`](alpha/ALPHA_ENGINEERING_GUIDELINES.md) — freeze rules  

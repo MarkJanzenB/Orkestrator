@@ -2,8 +2,9 @@
 
 **Mission:** ALPHA-000 · Alpha Planning & Product Architecture  
 **Product:** AgentOS / Orkestrator · **Intent version:** v0.1.0-MVP → Alpha  
-**Status:** PLANNING COMPLETE · ALPHA-001…005 COMPLETE · next ALPHA-006 (CTO)  
+**Status:** PLANNING COMPLETE · ALPHA-001…006 COMPLETE · next ALPHA-007 (CTO)  
 **Architecture:** FROZEN (PC-1.0 · XC-1.0 · propose→validate→execute)  
+**Configuration:** `docs/configuration/CONFIGURATION_REFERENCE.md`  
 **Entry decision:** READY FOR ALPHA WITH LIMITATIONS (`docs/validation/ALPHA_READINESS_REPORT.md`)  
 **Entry guide:** `docs/alpha/ALPHA_ENTRY_GUIDE.md`  
 **Operator guide:** `docs/alpha/ALPHA_OPERATOR_GUIDE.md`  
@@ -62,14 +63,13 @@ Ship a **productizable** WarBoss CLI on the certified OpenCode-shaped path, with
 ## 5. Implementation order (summary)
 
 ```
-ALPHA-000…005 COMPLETE (005 evidence only — Remain Experimental)
-  → ALPHA-006 DX / config surface
-  → ALPHA-007 REVISE → Foreman replan
+ALPHA-000…006 COMPLETE
+  → ALPHA-007 REVISE → Foreman replan (runtime — ADR if needed)
   → ALPHA-008+ …
-  · parallel later: live cert re-canary when Experimental health true
+  · live cert re-canary when Experimental health true
 ```
 
-**Next:** CTO review of ALPHA-005 → then ALPHA-006.
+**Next:** CTO review of ALPHA-006 → then ALPHA-007.
 
 ---
 
