@@ -2,10 +2,11 @@
 
 **Mission:** ALPHA-000 · Alpha Planning & Product Architecture  
 **Product:** AgentOS / Orkestrator · **Intent version:** v0.1.0-MVP → Alpha  
-**Status:** PLANNING COMPLETE · ALPHA-001…007 COMPLETE · next ALPHA-008 (CTO)  
+**Status:** PLANNING COMPLETE · ALPHA-001…008 COMPLETE · next ALPHA-009 (CTO)  
 **Architecture:** FROZEN (PC-1.0 · XC-1.0 · propose→validate→execute)  
 **Configuration:** `docs/configuration/CONFIGURATION_REFERENCE.md`  
 **REVISE:** Bounded replan shipped (ALPHA-007) — see `ALPHA007_ARCHITECTURE_ASSESSMENT.md`  
+**Cancel:** Cooperative phase-boundary cancel shipped (ALPHA-008) — see `ALPHA008_ARCHITECTURE_ASSESSMENT.md`  
 **Entry decision:** READY FOR ALPHA WITH LIMITATIONS (`docs/validation/ALPHA_READINESS_REPORT.md`)  
 **Entry guide:** `docs/alpha/ALPHA_ENTRY_GUIDE.md`  
 **Operator guide:** `docs/alpha/ALPHA_OPERATOR_GUIDE.md`  
@@ -64,12 +65,11 @@ Ship a **productizable** WarBoss CLI on the certified OpenCode-shaped path, with
 ## 5. Implementation order (summary)
 
 ```
-ALPHA-000…007 COMPLETE (007 = bounded REVISE replan)
-  → ALPHA-008 Runtime reliability (hard cancel / preempt)
-  → ALPHA-009+ …
+ALPHA-000…008 COMPLETE (008 = cooperative cancel)
+  → ALPHA-009 Session operations / next CTO theme
 ```
 
-**Next:** CTO review of ALPHA-007 → then ALPHA-008.
+**Next:** CTO review of ALPHA-008 → then ALPHA-009.
 
 ---
 

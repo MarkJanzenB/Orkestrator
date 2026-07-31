@@ -37,6 +37,25 @@ class AdmissionError(Exception):
     """ACP proposal rejected by runtime."""
 
 
+class CancellationError(Exception):
+    """Cooperative cancel reached a safe phase boundary (ALPHA-008)."""
+
+    def __init__(self, stage: str, reason: str) -> None:
+        self.stage = stage
+        self.reason = reason
+        super().__init__(f"cancelled at {stage}: {reason}")
+
+
+_TERMINAL = frozenset(
+    {
+        JobStatus.COMPLETED,
+        JobStatus.FAILED,
+        JobStatus.CANCELLED,
+        JobStatus.SHUTDOWN,
+    }
+)
+
+
 class OrkestratorRuntime:
     def __init__(
         self,
@@ -64,6 +83,8 @@ class OrkestratorRuntime:
         }
         self.on_skin = on_skin or (lambda _s: None)
         self._jobs: dict[str, Job] = {}
+        self._active_job_id: str | None = None
+        self._pending_cancel_reason: str | None = None
         self.logger.shout("session.start", "runtime boot", data={"session_id": self.session_id})
         self.on_skin(skin("boot"))
 
@@ -77,17 +98,62 @@ class OrkestratorRuntime:
             for a in self.adapters.values()
         ]
 
+    def request_cancel(self, job_id: str | None = None, reason: str = "user") -> bool:
+        """Ask the Job to stop at the next phase boundary. Cooperative only (no kill)."""
+        jid = job_id or self._active_job_id
+        if jid is None:
+            self._pending_cancel_reason = reason
+            return True
+        job = self._jobs.get(jid)
+        if job is None or job.status in _TERMINAL:
+            return False
+        if job.cancel_requested:
+            return True
+        job.cancel_requested = True
+        job.cancel_reason = reason
+        job.status = JobStatus.CANCELLING
+        self.logger.shout(
+            "job.cancel",
+            "cancellation requested",
+            job_id=job.id,
+            data={
+                "reason": reason,
+                "status": job.status.value,
+                "retries_used": job.budget.retries_used,
+            },
+        )
+        return True
+
+    def _adapter_extras(self, job: Job) -> dict[str, Any]:
+        return {
+            "replan_cycle": job.budget.retries_used,
+            "cancel_requested": job.cancel_requested,
+        }
+
+    def _raise_if_cancelled(self, job: Job, stage: str) -> None:
+        if job.cancel_requested:
+            job.cancel_stage = stage
+            raise CancellationError(stage, job.cancel_reason or "user")
+
     def run_job(self, warboss_request: str) -> Job:
         job = Job(warboss_request=warboss_request)
         job.started_monotonic = time.monotonic()
         self._jobs[job.id] = job
+        self._active_job_id = job.id
+        pending = self._pending_cancel_reason
+        self._pending_cancel_reason = None
+        if pending is not None:
+            self.request_cancel(job.id, pending)
         self.logger.shout("job.create", "WarBoss request accepted", job_id=job.id, data=job.to_dict())
         self.on_skin(skin("job_start"))
 
         try:
+            self._raise_if_cancelled(job, "pre_foreman")
             self._launch_foreman(job)
+            self._raise_if_cancelled(job, "pre_foreman_run")
             proposals = self._run_foreman(job)
             self._check_time_budget(job)
+            self._raise_if_cancelled(job, "post_foreman")
             if len(proposals) > MAX_FOREMAN_PROPOSALS:
                 raise AdmissionError(
                     f"foreman proposal cap exceeded ({len(proposals)} > {MAX_FOREMAN_PROPOSALS})"
@@ -101,7 +167,9 @@ class OrkestratorRuntime:
 
             # XC-1.0 target: bounded REVISE → Foreman replan under Budget.retry (ALPHA-007)
             while True:
+                self._raise_if_cancelled(job, "pre_mek_cycle")
                 self._assign_and_run_meks(job)
+                self._raise_if_cancelled(job, "pre_validate")
 
                 job.status = JobStatus.WAITING_REVIEW
                 self.on_skin(skin("validate"))
@@ -141,6 +209,7 @@ class OrkestratorRuntime:
                     break
 
                 if self._should_replan(job, result) and job.budget.retry_ok():
+                    self._raise_if_cancelled(job, "pre_replan")
                     job.budget.consume_retry()
                     self._prepare_replan(job, result)
                     continue
@@ -150,6 +219,28 @@ class OrkestratorRuntime:
                 self.on_skin(skin("bad", reason=job.error))
                 break
 
+            self._finalize_job(job)
+            return job
+        except CancellationError as exc:
+            job.status = JobStatus.CANCELLED
+            job.cancel_stage = exc.stage
+            job.cancel_reason = exc.reason
+            job.error = str(exc)
+            job.validation_passed = False
+            job.final_result = None
+            self._mark_incomplete_meks_failed(job)
+            self.logger.shout(
+                "job.cancelled",
+                "job cancelled",
+                job_id=job.id,
+                data={
+                    "reason": exc.reason,
+                    "stage": exc.stage,
+                    "retries_used": job.budget.retries_used,
+                    "status": job.status.value,
+                },
+            )
+            self.on_skin(skin("bad", reason=str(exc)))
             self._finalize_job(job)
             return job
         except Exception as exc:  # noqa: BLE001
@@ -165,6 +256,9 @@ class OrkestratorRuntime:
             self.on_skin(skin("bad", reason=str(exc)))
             self._finalize_job(job)
             return job
+        finally:
+            if self._active_job_id == job.id:
+                self._active_job_id = None
 
     def shutdown(self) -> None:
         self.logger.shout("session.shutdown", "clean shutdown", data={"session_id": self.session_id})
@@ -199,7 +293,7 @@ class OrkestratorRuntime:
             role=FOREMAN,
             warboss_request=job.warboss_request,
             available_crews=tuple(self.adapters.keys()),
-            extras={"replan_cycle": job.budget.retries_used},
+            extras=self._adapter_extras(job),
         )
         result = adapter.run_role(ctx)
         self.logger.shout(
@@ -246,6 +340,7 @@ class OrkestratorRuntime:
                 m.crew = None
 
         self._check_time_budget(job)
+        self._raise_if_cancelled(job, "pre_replan_foreman")
         proposals = self._run_foreman(job)
         # Mob already exists — skip mob.create; MEK_SPAWN is idempotent for existing roles
         proposals = [p for p in proposals if p.type != AcpType.MOB_CREATE]
@@ -256,15 +351,18 @@ class OrkestratorRuntime:
         for msg in proposals:
             self.admit_proposal(job, msg, expected_role="foreman")
         self._assert_mvp_mob(job)
+        self._raise_if_cancelled(job, "post_replan_foreman")
 
     # --- Mek execution ---
 
     def _assign_and_run_meks(self, job: Job) -> None:
         assert job.mob is not None
-        job.status = JobStatus.EXECUTING
+        if not job.cancel_requested:
+            job.status = JobStatus.EXECUTING
         order = ["planner", "developer", "reviewer"]
         by_role = {m.role: m for m in job.mob.meks}
         for role in order:
+            self._raise_if_cancelled(job, f"pre_mek_{role}")
             mek = by_role.get(role)
             if mek is None:
                 raise AdmissionError(f"missing mek role {role}")
@@ -289,10 +387,12 @@ class OrkestratorRuntime:
                 warboss_request=job.warboss_request,
                 artifacts=dict(job.artifacts),
                 available_crews=tuple(self.adapters.keys()),
-                extras={"replan_cycle": job.budget.retries_used},
+                extras=self._adapter_extras(job),
             )
             result = adapter.run_role(ctx)
             self._check_time_budget(job)
+            # Fail closed: discard in-flight proposals if cancel arrived during the call
+            self._raise_if_cancelled(job, f"post_mek_{role}")
             expected = f"mek:{role}"
             if result.artifact_name and result.artifact_body is not None:
                 art_prop = AcpMessage(

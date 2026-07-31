@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import signal
 import sys
 from pathlib import Path
 
@@ -113,12 +114,27 @@ def main(argv: list[str] | None = None) -> int:
         role_crew_map=role_map,
         on_skin=emit,
     )
-    job = rt.run_job(request)
+
+    def _on_sigint(_signum, _frame) -> None:
+        # Cooperative: first Ctrl+C arms cancel; second abandons the process.
+        if not rt.request_cancel(reason="SIGINT"):
+            raise KeyboardInterrupt
+
+    prev = signal.signal(signal.SIGINT, _on_sigint)
+    try:
+        job = rt.run_job(request)
+    finally:
+        signal.signal(signal.SIGINT, prev)
+
     print("--- RESULT ---")
     print(f"status: {job.status.value}")
     print(f"validation: {job.validation_passed}")
     print(f"session: {rt.session_dir}")
     print(f"logbook: {rt.logger.path}")
+    if job.cancel_reason:
+        print(f"cancel_reason: {job.cancel_reason}")
+        print(f"cancel_stage: {job.cancel_stage}")
+        print(f"retries_used: {job.budget.retries_used}")
     if job.final_result:
         print()
         print(job.final_result)

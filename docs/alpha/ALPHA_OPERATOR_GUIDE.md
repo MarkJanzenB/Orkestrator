@@ -154,7 +154,21 @@ Certification decision: **READY FOR ALPHA WITH LIMITATIONS**.
 | Writes under session | Artifact sandbox + size/duplicate gates |
 | Completes Job | Persist job JSON; Mob dissolve; foreman destroy shouts |
 
-**Not guaranteed:** universal provider success, mid-call cancel, OS isolation, cross-session memory, spoof-proof text-only Boss Check.
+**Not guaranteed:** universal provider success, mid-call hard kill, OS isolation, cross-session memory, spoof-proof text-only Boss Check.
+
+### Cancellation (ALPHA-008)
+
+| Action | Behavior |
+|--------|----------|
+| `OrkestratorRuntime.request_cancel(job_id?, reason)` | Marks Job `cancelling`; stops at next **phase boundary** |
+| Ctrl+C once during `ork run` / `ork demo` | Same as `request_cancel(reason="SIGINT")` |
+| Ctrl+C again | Process interrupt (KeyboardInterrupt) |
+| After `completed` / `failed` / `cancelled` | No-op |
+
+Reported in logbook (`job.cancel`, `job.cancelled`) and job JSON: `cancel_reason`, `cancel_stage`, `retries_used`, `status=cancelled`.
+
+**Still not guaranteed:** aborting a hung vendor call mid-adapter (same class as time-budget phase-boundary limit).
+
 
 Invariant: **Providers propose → Runtime validates → Runtime executes.**
 
@@ -167,7 +181,7 @@ Invariant: **Providers propose → Runtime validates → Runtime executes.**
 | `ork` missing | Re-run editable install; check venv PATH |
 | Demo fails | `python -m pytest -q`; `docs/DEVELOPMENT_SETUP.md` |
 | Live Job fails assign | `ork crews --registry real`; OpenCode on PATH; env keys |
-| Live Job hangs | Known: no mid-adapter preempt; kill process; see limitations |
+| Live Job hangs | First Ctrl+C = cooperative cancel (phase boundary); if still stuck mid-adapter, second Ctrl+C / kill process; see limitations |
 | Validation false | Session `review.md` / job JSON; structured verdict guidance |
 | Path / size rejects | SEC-02 sandbox — intentional |
 | “Is this supported?” | `ALPHA_PRODUCT_ENTRY_POLICY.md` |

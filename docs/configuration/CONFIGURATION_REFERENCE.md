@@ -84,7 +84,9 @@ Affect every `ork` subcommand unless noted.
 | `--traffic PATH` | Write ACP/provider traffic JSONL | unset (off) | Writable path | Debug / cert evidence | **Tooling** (+ records during run) |
 | `--json` | Print Job snapshot JSON after result | off | flag | Scripting / CI | **Tooling** (stdout) |
 
-**Exit code:** `0` if Job `status == completed`, else `1` (including validation failure / errors).
+**Exit code:** `0` if Job `status == completed`, else `1` (including validation failure / errors / `cancelled`).
+
+**SIGINT (ALPHA-008):** First Ctrl+C during `ork run` / `ork demo` requests cooperative cancel (phase boundary). Second Ctrl+C raises KeyboardInterrupt. See `docs/alpha/ALPHA_OPERATOR_GUIDE.md`.
 
 ---
 

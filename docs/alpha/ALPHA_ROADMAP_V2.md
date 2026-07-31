@@ -116,9 +116,13 @@ Each milestone needs its **own APPROVED mission order** before code.
 | | |
 |--|--|
 | **Maps to** | RE-02, BL-H07 |
-| **Dependencies** | ALPHA-005 timeouts |
-| **Arch impact** | Kernel-touch (ADR) |
-| **Complexity** | L |
+| **Dependencies** | ALPHA-007 (REVISE must remain functional) |
+| **Arch impact** | Kernel-touch assessed **ALL NO** — cooperative phase-boundary only (no ADR) |
+| **Complexity** | M |
+| **Status** | **COMPLETE** — see `ALPHA008_FINAL_REPORT.md` |
+| **Acceptance** | Cancel before/during/after/repeat + REVISE interaction tested; 56 pytest green |
+
+**Note:** Mid-adapter hard preempt remains deferred (ADR if process model changes).
 
 ---
 
@@ -166,4 +170,4 @@ Queue/parallel, enterprise, DR-* research — explicit CTO missions only.
 
 ## Order (summary)
 
-`000 → 007` COMPLETE → **008 hard cancel** (await CTO) → … · live cert re-canary when Experimental health available
+`000 → 008` COMPLETE → **009 session ops** (await CTO) → … · mid-adapter hard preempt only via ADR · live cert re-canary when Experimental health available

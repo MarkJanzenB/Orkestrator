@@ -15,6 +15,8 @@ class JobStatus(str, Enum):
     WAITING_REVIEW = "waiting_review"
     COMPLETED = "completed"
     FAILED = "failed"
+    CANCELLING = "cancelling"
+    CANCELLED = "cancelled"
     SHUTDOWN = "shutdown"
 
 
@@ -61,7 +63,7 @@ class Budget:
             "retries_used": self.retries_used,
             "tokens_used": self.tokens_used,
             "context_used": self.context_used,
-            # ponytail: phase-boundary wall-clock only (no mid-adapter preempt); upgrade = hard cancel
+            # ponytail: phase-boundary wall-clock only (no mid-adapter preempt); upgrade = adapter-polled cancel
             "time_enforced": True,
         }
 
@@ -112,6 +114,9 @@ class Job:
     error: str | None = None
     reviewer_verdict: str | None = None  # structured ADR-VAL-01 when mek.complete carries verdict
     started_monotonic: float | None = None  # runtime wall-clock; not persisted
+    cancel_requested: bool = False
+    cancel_reason: str | None = None
+    cancel_stage: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -126,4 +131,8 @@ class Job:
             "final_result": self.final_result,
             "error": self.error,
             "reviewer_verdict": self.reviewer_verdict,
+            "cancel_requested": self.cancel_requested,
+            "cancel_reason": self.cancel_reason,
+            "cancel_stage": self.cancel_stage,
+            "retries_used": self.budget.retries_used,
         }

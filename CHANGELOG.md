@@ -8,6 +8,12 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 ## [Unreleased]
 
+### ALPHA-008 — Cooperative cancel (phase-boundary)
+
+- Runtime: `request_cancel`; Job statuses `cancelling`/`cancelled`; barriers; SIGINT on CLI
+- Tests: `tests/test_alpha008_cancel.py`
+- Assessment: `docs/alpha/ALPHA008_ARCHITECTURE_ASSESSMENT.md` (freeze ALL NO)
+
 ### ALPHA-007 — Bounded REVISE → Foreman replan
 
 - Runtime: on reviewer REVISE, replan under `Budget.retry` (Foreman pass without second `mob.create`)
