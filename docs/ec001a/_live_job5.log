@@ -1,0 +1,108 @@
+OI WARBOSS.
+Workshop awake.
+Orkestrator ready.
+
+Job heard.
+Finding Foreman...
+
+Foreman up.
+Crew: opencode
+
+Mob built.
+Planner. Developer. Reviewer.
+
+Mek planner workin'.
+Crew: opencode-alt
+
+Mek developer workin'.
+Crew: opencode
+
+Mek reviewer workin'.
+Crew: opencode-alt
+
+Boss Check...
+Lookin' at loot.
+
+GOOD.
+Job done.
+Loot in Logbook.
+
+--- RESULT ---
+status: completed
+validation: True
+session: D:\Others\Personal\Orkestrator\.orkestrator-ec001a\sessions\44cb438f-a239-41f5-9b72-2fa2a55ba249
+logbook: D:\Others\Personal\Orkestrator\.orkestrator-ec001a\sessions\44cb438f-a239-41f5-9b72-2fa2a55ba249\logbook\shouts.jsonl
+
+Job b14e6a94-171b-46e1-8786-e057cf541d1f COMPLETED
+Request: Write a 5-line Python function greet(name) that returns Hello, {name}! Plan briefly. Review must Verdict: ACCEPT.
+Foreman crew: opencode
+Artifacts:
+- deliverable.md
+- plan.md
+- review.md
+
+```python
+def greet(name):
+    return f"Hello, {name}!"
+```
+
+{
+  "id": "b14e6a94-171b-46e1-8786-e057cf541d1f",
+  "warboss_request": "Write a 5-line Python function greet(name) that returns Hello, {name}! Plan briefly. Review must Verdict: ACCEPT.",
+  "status": "completed",
+  "foreman_crew": "opencode",
+  "mob": {
+    "id": "7e02dcb1-0efe-49f8-a9e0-625712b78f4b",
+    "meks": [
+      {
+        "id": "cf389ca3-6a1b-48e2-87b1-c93a27de6e5d",
+        "role": "planner",
+        "crew": "opencode-alt",
+        "status": "completed",
+        "artifact_names": [
+          "plan.md"
+        ]
+      },
+      {
+        "id": "786f073c-3029-4b5c-853b-a24393e5bc1f",
+        "role": "developer",
+        "crew": "opencode",
+        "status": "completed",
+        "artifact_names": [
+          "deliverable.md"
+        ]
+      },
+      {
+        "id": "7426b469-3504-4558-b482-9ec955f7ac48",
+        "role": "reviewer",
+        "crew": "opencode-alt",
+        "status": "completed",
+        "artifact_names": [
+          "review.md"
+        ]
+      }
+    ],
+    "dissolved": true
+  },
+  "artifacts": {
+    "plan.md": "## Plan: greet(name)\n\n1. Define function `greet(name)` with a single parameter.\n2. Use an f-string to embed `name` into `\"Hello, {name}!\"`.\n3. Return the formatted string.\n4. No side effects (print, I/O).\n5. Keep under 5 lines total.\n\nThe implementation is trivial \u2014 this plan exists only to satisfy the planner contract before the writer crew executes.",
+    "deliverable.md": "```python\ndef greet(name):\n    return f\"Hello, {name}!\"\n```",
+    "review.md": "## Review: greet(name)\n\n- [x] Implementation matches plan (f-string, return, no side effects)\n- [x] Under 5 lines\n- [x] Correct syntax\n\nVerdict: ACCEPT"
+  },
+  "budget": {
+    "retry": 2,
+    "token": 50000,
+    "time_seconds": 120,
+    "context": 32000,
+    "retries_used": 0,
+    "tokens_used": 565,
+    "context_used": 565,
+    "time_enforced": false
+  },
+  "validation_passed": true,
+  "final_result": "Job b14e6a94-171b-46e1-8786-e057cf541d1f COMPLETED\nRequest: Write a 5-line Python function greet(name) that returns Hello, {name}! Plan briefly. Review must Verdict: ACCEPT.\nForeman crew: opencode\nArtifacts:\n- deliverable.md\n- plan.md\n- review.md\n\n```python\ndef greet(name):\n    return f\"Hello, {name}!\"\n```",
+  "error": null
+}
+Workshop quiet.
+Session dead.
+

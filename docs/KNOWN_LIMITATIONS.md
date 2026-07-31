@@ -1,0 +1,30 @@
+# Known Limitations (post EC-VALIDATION-01)
+
+Cert-era detail: `docs/validation/KNOWN_LIMITATIONS_UPDATED.md`
+
+## Closed / certified
+
+- Provider `from_role` spoofing → execution-bound identity (ADR-SEC-01)
+- Artifact path traversal + size + duplicate names → ADR-SEC-02
+- Token/context budgets metered; Foreman proposal cap (ADR-BUDGET-01)
+- Time budget: phase-boundary wall-clock enforced (not mid-adapter preempt)
+- Job persist / Mob dissolve / foreman.destroy (ADR-LIFE-01)
+- MEK_COMPLETE binding; no force_complete (ADR-COMP-01)
+- Structured Boss Check preferred (ADR-VAL-01)
+- EC-VALIDATION-01: mock pipeline 6/6; security 7/7; failures 10/10; stability 20/20; live OpenCode multi-crew Job COMPLETED
+
+## Still limited / deferred (Alpha limitations)
+
+- OpenRouter / OpenAI / Claude / Cursor / Ollama not live-certified this host (health/credentials)
+- `opencode-ollama` not Alpha-supported without re-canary (A.5 history)
+- Permissions = contract allow-lists, not OS sandbox
+- Time budget: no hard cancel mid-adapter call
+- Residual: text Boss Check spoof if structured verdict omitted
+- No Job queue / parallel Meks (ADR-DEFER-01)
+- Session directories unbounded (no retention policy)
+- No Workshop long-term memory across sessions
+- No interactive WarBoss approval prompt
+- Orky skin = English templates only
+- ACP = JSON dicts, no schema versioning field
+- No interactive Foreman replanning loop / auto-replan on REVISE
+- Cost budget deferred; token meters = UTF-8 byte proxy (estimate)

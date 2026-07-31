@@ -1,0 +1,47 @@
+RUN opencode foreman #1
+  -> ok=True 8.145s class=None notes=opencode:opencode
+RUN opencode foreman #2
+  -> ok=True 8.88s class=None notes=opencode:opencode
+RUN opencode planner #1
+  -> ok=True 15.496s class=None notes=opencode:opencode
+RUN opencode planner #2
+  -> ok=True 8.285s class=None notes=opencode:opencode
+RUN opencode developer #1
+  -> ok=True 9.548s class=None notes=opencode:opencode
+RUN opencode developer #2
+  -> ok=True 7.157s class=None notes=opencode:opencode
+RUN opencode reviewer #1
+  -> ok=True 7.112s class=None notes=opencode:opencode
+RUN opencode reviewer #2
+  -> ok=True 11.589s class=None notes=opencode:opencode
+RUN opencode-alt foreman #1
+  -> ok=True 7.045s class=None notes=opencode:opencode-alt
+RUN opencode-alt foreman #2
+  -> ok=True 8.425s class=None notes=opencode:opencode-alt
+RUN opencode-alt planner #1
+  -> ok=True 11.077s class=None notes=opencode:opencode-alt
+RUN opencode-alt planner #2
+  -> ok=True 8.182s class=None notes=opencode:opencode-alt
+RUN opencode-alt developer #1
+  -> ok=True 12.046s class=None notes=opencode:opencode-alt
+RUN opencode-alt developer #2
+  -> ok=True 10.375s class=None notes=opencode:opencode-alt
+RUN opencode-alt reviewer #1
+  -> ok=True 7.524s class=None notes=opencode:opencode-alt
+RUN opencode-alt reviewer #2
+  -> ok=True 8.939s class=None notes=opencode:opencode-alt
+RUN opencode-ollama foreman #1
+  -> ok=False 3.097s class=provider_failure notes=opencode:opencode-ollama
+RUN opencode-ollama planner #1
+  -> ok=False 2.806s class=missing_mek_complete notes=opencode:opencode-ollama
+RUN opencode-ollama developer #1
+  -> ok=False 3.042s class=missing_mek_complete notes=opencode:opencode-ollama
+RUN opencode-ollama reviewer #1
+  -> ok=False 2.808s class=missing_mek_complete notes=opencode:opencode-ollama
+RUN ollama foreman #1
+  -> ok=True 59.157s class=None notes=ollama error: HTTP Error 500: Internal Server Error
+RUN ollama foreman #2
+  -> ok=True 27.304s class=None notes=ollama error: HTTP Error 500: Internal Server Error
+RUN ollama planner #1
+  -> ok=False 56.56s class=missing_mek_complete notes=ollama error: HTTP Error 500: Internal Server Error
+RUN ollama planner #2

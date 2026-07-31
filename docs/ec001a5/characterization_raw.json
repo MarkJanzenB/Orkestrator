@@ -1,0 +1,493 @@
+{
+  "meta": {
+    "mission": "EC-001A.5",
+    "ok_definition": "Productive ACP success: meks need artifact+mek.complete; HTTP/escalate-only/errors are failures even if harness ok_raw=True",
+    "historical": "Also cite docs/ec001a/ACP_TRAFFIC_REFERENCE.md and Job b14e6a94"
+  },
+  "crews": {
+    "opencode": {
+      "name": "opencode",
+      "capabilities": [
+        "plan",
+        "code",
+        "review",
+        "foreman"
+      ],
+      "healthy": true,
+      "health_latency_s": 0.0088,
+      "skip_reason": null
+    },
+    "opencode-alt": {
+      "name": "opencode-alt",
+      "capabilities": [
+        "plan",
+        "code",
+        "review",
+        "foreman"
+      ],
+      "healthy": true,
+      "health_latency_s": 0.007,
+      "skip_reason": null
+    },
+    "opencode-openrouter": {
+      "name": "opencode-openrouter",
+      "capabilities": [
+        "plan",
+        "code",
+        "review",
+        "foreman"
+      ],
+      "healthy": false,
+      "health_latency_s": 0.007,
+      "skip_reason": "OPENROUTER_API_KEY absent"
+    },
+    "opencode-ollama": {
+      "name": "opencode-ollama",
+      "capabilities": [
+        "plan",
+        "code",
+        "review",
+        "foreman"
+      ],
+      "healthy": true,
+      "health_latency_s": 0.0067,
+      "skip_reason": null
+    },
+    "opencode-openai": {
+      "name": "opencode-openai",
+      "capabilities": [
+        "plan",
+        "code",
+        "review",
+        "foreman"
+      ],
+      "healthy": false,
+      "health_latency_s": 0.0066,
+      "skip_reason": "OPENAI_API_KEY missing or dummy"
+    },
+    "ollama": {
+      "name": "ollama",
+      "capabilities": [
+        "plan",
+        "code",
+        "review",
+        "foreman"
+      ],
+      "healthy": false,
+      "health_latency_s": 2.0121,
+      "skip_reason": "health() false"
+    },
+    "claude-code": {
+      "name": "claude-code",
+      "capabilities": [
+        "plan",
+        "code",
+        "review",
+        "foreman"
+      ],
+      "healthy": false,
+      "health_latency_s": 0.0101,
+      "skip_reason": "ANTHROPIC_API_KEY absent"
+    },
+    "cursor": {
+      "name": "cursor",
+      "capabilities": [
+        "plan",
+        "code",
+        "review",
+        "foreman"
+      ],
+      "healthy": false,
+      "health_latency_s": 0.0,
+      "skip_reason": "CURSOR_API_KEY / SDK absent"
+    }
+  },
+  "skipped": {
+    "opencode-openrouter": "OPENROUTER_API_KEY absent",
+    "opencode-openai": "OPENAI_API_KEY missing or dummy",
+    "ollama": "health() false",
+    "claude-code": "ANTHROPIC_API_KEY absent",
+    "cursor": "CURSOR_API_KEY / SDK absent"
+  },
+  "trials": [
+    {
+      "crew": "opencode",
+      "role": "foreman",
+      "trial": 1,
+      "ok_raw": true,
+      "ok": true,
+      "latency_s": 8.145,
+      "failure_class": null,
+      "notes": "opencode:opencode",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode",
+      "role": "foreman",
+      "trial": 2,
+      "ok_raw": true,
+      "ok": true,
+      "latency_s": 8.88,
+      "failure_class": null,
+      "notes": "opencode:opencode",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode",
+      "role": "planner",
+      "trial": 1,
+      "ok_raw": true,
+      "ok": true,
+      "latency_s": 15.496,
+      "failure_class": null,
+      "notes": "opencode:opencode",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode",
+      "role": "planner",
+      "trial": 2,
+      "ok_raw": true,
+      "ok": true,
+      "latency_s": 8.285,
+      "failure_class": null,
+      "notes": "opencode:opencode",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode",
+      "role": "developer",
+      "trial": 1,
+      "ok_raw": true,
+      "ok": true,
+      "latency_s": 9.548,
+      "failure_class": null,
+      "notes": "opencode:opencode",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode",
+      "role": "developer",
+      "trial": 2,
+      "ok_raw": true,
+      "ok": true,
+      "latency_s": 7.157,
+      "failure_class": null,
+      "notes": "opencode:opencode",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode",
+      "role": "reviewer",
+      "trial": 1,
+      "ok_raw": true,
+      "ok": true,
+      "latency_s": 7.112,
+      "failure_class": null,
+      "notes": "opencode:opencode",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode",
+      "role": "reviewer",
+      "trial": 2,
+      "ok_raw": true,
+      "ok": true,
+      "latency_s": 11.589,
+      "failure_class": null,
+      "notes": "opencode:opencode",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode-alt",
+      "role": "foreman",
+      "trial": 1,
+      "ok_raw": true,
+      "ok": true,
+      "latency_s": 7.045,
+      "failure_class": null,
+      "notes": "opencode:opencode-alt",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode-alt",
+      "role": "foreman",
+      "trial": 2,
+      "ok_raw": true,
+      "ok": true,
+      "latency_s": 8.425,
+      "failure_class": null,
+      "notes": "opencode:opencode-alt",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode-alt",
+      "role": "planner",
+      "trial": 1,
+      "ok_raw": true,
+      "ok": true,
+      "latency_s": 11.077,
+      "failure_class": null,
+      "notes": "opencode:opencode-alt",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode-alt",
+      "role": "planner",
+      "trial": 2,
+      "ok_raw": true,
+      "ok": true,
+      "latency_s": 8.182,
+      "failure_class": null,
+      "notes": "opencode:opencode-alt",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode-alt",
+      "role": "developer",
+      "trial": 1,
+      "ok_raw": true,
+      "ok": true,
+      "latency_s": 12.046,
+      "failure_class": null,
+      "notes": "opencode:opencode-alt",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode-alt",
+      "role": "developer",
+      "trial": 2,
+      "ok_raw": true,
+      "ok": true,
+      "latency_s": 10.375,
+      "failure_class": null,
+      "notes": "opencode:opencode-alt",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode-alt",
+      "role": "reviewer",
+      "trial": 1,
+      "ok_raw": true,
+      "ok": true,
+      "latency_s": 7.524,
+      "failure_class": null,
+      "notes": "opencode:opencode-alt",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode-alt",
+      "role": "reviewer",
+      "trial": 2,
+      "ok_raw": true,
+      "ok": true,
+      "latency_s": 8.939,
+      "failure_class": null,
+      "notes": "opencode:opencode-alt",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode-ollama",
+      "role": "foreman",
+      "trial": 1,
+      "ok_raw": false,
+      "ok": false,
+      "latency_s": 3.097,
+      "failure_class": "provider_failure",
+      "notes": "opencode:opencode-ollama",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode-ollama",
+      "role": "planner",
+      "trial": 1,
+      "ok_raw": false,
+      "ok": false,
+      "latency_s": 2.806,
+      "failure_class": "missing_mek_complete",
+      "notes": "opencode:opencode-ollama",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode-ollama",
+      "role": "developer",
+      "trial": 1,
+      "ok_raw": false,
+      "ok": false,
+      "latency_s": 3.042,
+      "failure_class": "missing_mek_complete",
+      "notes": "opencode:opencode-ollama",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "opencode-ollama",
+      "role": "reviewer",
+      "trial": 1,
+      "ok_raw": false,
+      "ok": false,
+      "latency_s": 2.808,
+      "failure_class": "missing_mek_complete",
+      "notes": "opencode:opencode-ollama",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "ollama",
+      "role": "foreman",
+      "trial": 1,
+      "ok_raw": true,
+      "ok": false,
+      "latency_s": 59.157,
+      "failure_class": "provider_failure",
+      "notes": "ollama error: HTTP Error 500: Internal Server Error",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "ollama",
+      "role": "foreman",
+      "trial": 2,
+      "ok_raw": true,
+      "ok": false,
+      "latency_s": 27.304,
+      "failure_class": "provider_failure",
+      "notes": "ollama error: HTTP Error 500: Internal Server Error",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "ollama",
+      "role": "planner",
+      "trial": 1,
+      "ok_raw": false,
+      "ok": false,
+      "latency_s": 56.56,
+      "failure_class": "missing_mek_complete",
+      "notes": "ollama error: HTTP Error 500: Internal Server Error",
+      "source": "characterize_log"
+    },
+    {
+      "crew": "ollama",
+      "role": "planner",
+      "trial": 2,
+      "ok_raw": false,
+      "ok": false,
+      "latency_s": 2.071,
+      "failure_class": "provider_failure",
+      "notes": "ollama error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "proposal_types": [],
+      "has_complete": false,
+      "artifact_ok": false,
+      "source": "finalize_45s"
+    },
+    {
+      "crew": "ollama",
+      "role": "developer",
+      "trial": 1,
+      "ok_raw": false,
+      "ok": false,
+      "latency_s": 2.003,
+      "failure_class": "provider_failure",
+      "notes": "ollama error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "proposal_types": [],
+      "has_complete": false,
+      "artifact_ok": false,
+      "source": "finalize_45s"
+    },
+    {
+      "crew": "ollama",
+      "role": "developer",
+      "trial": 2,
+      "ok_raw": false,
+      "ok": false,
+      "latency_s": 2.013,
+      "failure_class": "provider_failure",
+      "notes": "ollama error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "proposal_types": [],
+      "has_complete": false,
+      "artifact_ok": false,
+      "source": "finalize_45s"
+    },
+    {
+      "crew": "ollama",
+      "role": "reviewer",
+      "trial": 1,
+      "ok_raw": true,
+      "ok": false,
+      "latency_s": 2.013,
+      "failure_class": "provider_failure",
+      "notes": "ollama error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "proposal_types": [
+        "escalate"
+      ],
+      "has_complete": false,
+      "artifact_ok": false,
+      "source": "finalize_45s"
+    },
+    {
+      "crew": "ollama",
+      "role": "reviewer",
+      "trial": 2,
+      "ok_raw": true,
+      "ok": false,
+      "latency_s": 2.004,
+      "failure_class": "provider_failure",
+      "notes": "ollama error: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "proposal_types": [
+        "escalate"
+      ],
+      "has_complete": false,
+      "artifact_ok": false,
+      "source": "finalize_45s"
+    }
+  ],
+  "benchmarks": {
+    "ollama": {
+      "n": 8,
+      "success_rate": 0.0,
+      "failure_rate": 1.0,
+      "latency_avg_s": 19.141,
+      "latency_p50_s": 2.042,
+      "latency_max_s": 59.157,
+      "latency_min_s": 2.003,
+      "timeout_count": 0,
+      "failure_classes": {
+        "missing_mek_complete": 1,
+        "provider_failure": 7
+      }
+    },
+    "opencode": {
+      "n": 8,
+      "success_rate": 1.0,
+      "failure_rate": 0.0,
+      "latency_avg_s": 9.527,
+      "latency_p50_s": 8.582,
+      "latency_max_s": 15.496,
+      "latency_min_s": 7.112,
+      "timeout_count": 0,
+      "failure_classes": {}
+    },
+    "opencode-alt": {
+      "n": 8,
+      "success_rate": 1.0,
+      "failure_rate": 0.0,
+      "latency_avg_s": 9.202,
+      "latency_p50_s": 8.682,
+      "latency_max_s": 12.046,
+      "latency_min_s": 7.045,
+      "timeout_count": 0,
+      "failure_classes": {}
+    },
+    "opencode-ollama": {
+      "n": 4,
+      "success_rate": 0.0,
+      "failure_rate": 1.0,
+      "latency_avg_s": 2.938,
+      "latency_p50_s": 2.925,
+      "latency_max_s": 3.097,
+      "latency_min_s": 2.806,
+      "timeout_count": 0,
+      "failure_classes": {
+        "missing_mek_complete": 3,
+        "provider_failure": 1
+      }
+    }
+  }
+}

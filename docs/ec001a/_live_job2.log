@@ -1,0 +1,84 @@
+OI WARBOSS.
+Workshop awake.
+Orkestrator ready.
+
+Job heard.
+Finding Foreman...
+
+Foreman up.
+Crew: opencode
+
+Mob built.
+Planner. Developer. Reviewer.
+
+Mek planner workin'.
+Crew: opencode-alt
+
+Mek developer workin'.
+Crew: ollama
+
+BAD.
+Need fix.
+mek developer did not propose mek.complete
+
+--- RESULT ---
+status: failed
+validation: None
+session: .orkestrator-ec001a\sessions\a8973063-a661-4cdf-9e6e-d827c4a06441
+logbook: .orkestrator-ec001a\sessions\a8973063-a661-4cdf-9e6e-d827c4a06441\logbook\shouts.jsonl
+error: mek developer did not propose mek.complete
+
+{
+  "id": "75ca3d1d-3605-4a21-a9ed-a2faf236f3eb",
+  "warboss_request": "Write a 5-line Python function greet(name) that returns Hello, {name}! Include a one-line plan and ACCEPT review.",
+  "status": "failed",
+  "foreman_crew": "opencode",
+  "mob": {
+    "id": "b8619c31-c718-47fe-85e8-56e2e8ab00d8",
+    "meks": [
+      {
+        "id": "2caa3e67-51b1-4b87-9a41-fa1b11b0bfd9",
+        "role": "planner",
+        "crew": "opencode-alt",
+        "status": "completed",
+        "artifact_names": [
+          "plan.md"
+        ]
+      },
+      {
+        "id": "a25489bb-8ad3-40b1-af91-cc4e561a1688",
+        "role": "developer",
+        "crew": "ollama",
+        "status": "failed",
+        "artifact_names": []
+      },
+      {
+        "id": "2e565016-5503-4634-9ee1-32cc2bfde68e",
+        "role": "reviewer",
+        "crew": null,
+        "status": "failed",
+        "artifact_names": []
+      }
+    ],
+    "dissolved": true
+  },
+  "artifacts": {
+    "plan.md": "# Plan: greet(name)\n\n1. Write a 5-line Python function `greet(name)` that returns `Hello, {name}!`\n2. Include a one-line plan as a docstring comment\n3. Submit with ACCEPT review status"
+  },
+  "budget": {
+    "retry": 2,
+    "token": 50000,
+    "time_seconds": 120,
+    "context": 32000,
+    "retries_used": 0,
+    "tokens_used": 184,
+    "context_used": 184,
+    "time_enforced": false
+  },
+  "validation_passed": null,
+  "final_result": null,
+  "error": "mek developer did not propose mek.complete"
+}
+Workshop quiet.
+Session dead.
+

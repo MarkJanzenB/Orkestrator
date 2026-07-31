@@ -1,0 +1,30 @@
+TOTAL_SHOUTS=31
+2026-07-30T16:52:36.388999+00:00 | job.create         | type=None | role=None
+2026-07-30T16:52:36.389500+00:00 | acp.admit          | type=foreman.launch | role=runtime
+2026-07-30T16:52:36.389500+00:00 | foreman.launch     | type=None | role=None
+2026-07-30T16:52:36.389999+00:00 | foreman.result     | type=None | role=None | proposals=5
+2026-07-30T16:52:36.389999+00:00 | acp.admit          | type=mob.create | role=foreman
+2026-07-30T16:52:36.390500+00:00 | mob.create         | type=None | role=None
+2026-07-30T16:52:36.390500+00:00 | acp.admit          | type=mek.spawn | role=foreman
+2026-07-30T16:52:36.391000+00:00 | acp.admit          | type=mek.spawn | role=foreman
+2026-07-30T16:52:36.391000+00:00 | acp.admit          | type=mek.spawn | role=foreman
+2026-07-30T16:52:36.391502+00:00 | acp.admit          | type=validate.request | role=foreman
+2026-07-30T16:52:36.391999+00:00 | validate.request   | type=None | role=None
+2026-07-30T16:52:36.391999+00:00 | acp.admit          | type=mek.assign | role=runtime
+2026-07-30T16:52:36.393006+00:00 | acp.admit          | type=artifact.ref | role=mek:planner
+2026-07-30T16:52:36.394498+00:00 | artifact.commit    | type=None | role=None | name=plan.md bytes=317
+2026-07-30T16:52:36.394498+00:00 | acp.admit          | type=mek.complete | role=mek:planner
+2026-07-30T16:52:36.394998+00:00 | acp.admit          | type=mek.assign | role=runtime
+2026-07-30T16:52:36.395998+00:00 | acp.admit          | type=artifact.ref | role=mek:developer
+2026-07-30T16:52:36.397007+00:00 | artifact.commit    | type=None | role=None | name=deliverable.md bytes=562
+2026-07-30T16:52:36.397515+00:00 | acp.admit          | type=mek.complete | role=mek:developer
+2026-07-30T16:52:36.397515+00:00 | acp.admit          | type=mek.assign | role=runtime
+2026-07-30T16:52:36.398516+00:00 | acp.admit          | type=artifact.ref | role=mek:reviewer
+2026-07-30T16:52:36.400516+00:00 | artifact.commit    | type=None | role=None | name=review.md bytes=87
+2026-07-30T16:52:36.400516+00:00 | acp.admit          | type=mek.complete | role=mek:reviewer
+2026-07-30T16:52:36.401015+00:00 | validate.result    | type=None | role=None | ok=True reasons=[]
+2026-07-30T16:52:36.401516+00:00 | acp.admit          | type=validate.result | role=runtime
+2026-07-30T16:52:36.401516+00:00 | mob.destroy        | type=None | role=None
+2026-07-30T16:52:36.403515+00:00 | acp.admit          | type=foreman.destroy | role=runtime
+2026-07-30T16:52:36.404016+00:00 | foreman.destroy    | type=None | role=None
+2026-07-30T16:52:36.404016+00:00 | job.persist        | type=None | role=None

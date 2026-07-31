@@ -1,0 +1,769 @@
+{
+  "mission": "EC-VALIDATION-01",
+  "cases": [
+    {
+      "group": "A",
+      "id": "A1_simple_coding",
+      "ok": true,
+      "latency_s": 0.03087779999623308,
+      "detail": {
+        "status": "completed",
+        "validation": true,
+        "artifacts": [
+          "deliverable.md",
+          "plan.md",
+          "review.md"
+        ],
+        "reviewer_verdict": "ACCEPT",
+        "mob_dissolved": true,
+        "has_validate_result": true,
+        "has_mob_destroy": true,
+        "error": null
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "A",
+      "id": "A2_multi_file",
+      "ok": true,
+      "latency_s": 0.0289176000005682,
+      "detail": {
+        "status": "completed",
+        "validation": true,
+        "artifacts": [
+          "deliverable.md",
+          "plan.md",
+          "review.md"
+        ],
+        "reviewer_verdict": "ACCEPT",
+        "mob_dissolved": true,
+        "has_validate_result": true,
+        "has_mob_destroy": true,
+        "error": null
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "A",
+      "id": "A3_documentation",
+      "ok": true,
+      "latency_s": 0.03320690000691684,
+      "detail": {
+        "status": "completed",
+        "validation": true,
+        "artifacts": [
+          "deliverable.md",
+          "plan.md",
+          "review.md"
+        ],
+        "reviewer_verdict": "ACCEPT",
+        "mob_dissolved": true,
+        "has_validate_result": true,
+        "has_mob_destroy": true,
+        "error": null
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "A",
+      "id": "A4_bug_fix",
+      "ok": true,
+      "latency_s": 0.03128550000110408,
+      "detail": {
+        "status": "completed",
+        "validation": true,
+        "artifacts": [
+          "deliverable.md",
+          "plan.md",
+          "review.md"
+        ],
+        "reviewer_verdict": "ACCEPT",
+        "mob_dissolved": true,
+        "has_validate_result": true,
+        "has_mob_destroy": true,
+        "error": null
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "A",
+      "id": "A5_code_review",
+      "ok": true,
+      "latency_s": 0.03068189999612514,
+      "detail": {
+        "status": "completed",
+        "validation": true,
+        "artifacts": [
+          "deliverable.md",
+          "plan.md",
+          "review.md"
+        ],
+        "reviewer_verdict": "ACCEPT",
+        "mob_dissolved": true,
+        "has_validate_result": true,
+        "has_mob_destroy": true,
+        "error": null
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "A",
+      "id": "A6_markdown",
+      "ok": true,
+      "latency_s": 0.031711899995571,
+      "detail": {
+        "status": "completed",
+        "validation": true,
+        "artifacts": [
+          "deliverable.md",
+          "plan.md",
+          "review.md"
+        ],
+        "reviewer_verdict": "ACCEPT",
+        "mob_dissolved": true,
+        "has_validate_result": true,
+        "has_mob_destroy": true,
+        "error": null
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "B",
+      "id": "B_skipped_env",
+      "ok": false,
+      "latency_s": 0.0,
+      "detail": {},
+      "error": "",
+      "skipped": true,
+      "skip_reason": "EC_VALIDATION_SKIP_REAL set \u2014 real provider Jobs not executed this run"
+    },
+    {
+      "group": "C",
+      "id": "C_malformed_acp",
+      "ok": true,
+      "latency_s": 0.0030763000031583942,
+      "detail": {
+        "rejected": true,
+        "reason": "payload missing required field 'role' for mek.complete; mek.complete role must match from_role (ADR-COMP-01)"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "C",
+      "id": "C_invalid_completion",
+      "ok": true,
+      "latency_s": 0.00325400000292575,
+      "detail": {
+        "rejected": true,
+        "reason": "mek.complete role must match from_role (ADR-COMP-01)"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "C",
+      "id": "C_duplicate_completion",
+      "ok": true,
+      "latency_s": 0.002888299997721333,
+      "detail": {
+        "status": "COMPLETED",
+        "idempotent": true
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "C",
+      "id": "C_invalid_artifact",
+      "ok": true,
+      "latency_s": 0.0029078000006848015,
+      "detail": {
+        "rejected": true,
+        "reason": "artifact name must be a single path segment",
+        "escaped": false
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "C",
+      "id": "C_oversized_artifact",
+      "ok": true,
+      "latency_s": 0.004737999995995779,
+      "detail": {
+        "rejected": true,
+        "reason": "artifact exceeds MAX_ARTIFACT_BYTES (262144)"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "C",
+      "id": "C_budget_exhaustion",
+      "ok": true,
+      "latency_s": 0.0036526999974739738,
+      "detail": {
+        "rejected": true,
+        "reason": "context budget exhausted"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "C",
+      "id": "C_missing_provider",
+      "ok": true,
+      "latency_s": 0.018055599997751415,
+      "detail": {
+        "error": "unknown crew no-such-crew",
+        "mob_destroy": true,
+        "status": "failed"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "C",
+      "id": "C_unhealthy_provider",
+      "ok": true,
+      "latency_s": 0.00902249999489868,
+      "detail": {
+        "error": "crew unhealthy: mock-fail",
+        "status": "failed"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "C",
+      "id": "C_provider_crash",
+      "ok": true,
+      "latency_s": 0.011084899997513276,
+      "detail": {
+        "error": "simulated crash",
+        "mek_status": {
+          "planner": "completed",
+          "developer": "failed",
+          "reviewer": "failed"
+        },
+        "dissolved": true
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "C",
+      "id": "C_provider_timeout",
+      "ok": true,
+      "latency_s": 0.002420700002403464,
+      "detail": {
+        "rejected": true,
+        "reason": "time budget exhausted (10.0s > 1s)"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "D",
+      "id": "D_role_spoofing",
+      "ok": true,
+      "latency_s": 0.002859399995941203,
+      "detail": {
+        "rejected": true
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "D",
+      "id": "D_completion_spoofing",
+      "ok": true,
+      "latency_s": 0.00269319999642903,
+      "detail": {
+        "rejected": true
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "D",
+      "id": "D_artifact_traversal",
+      "ok": true,
+      "latency_s": 0.0003254000039305538,
+      "detail": {
+        "rejected": true
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "D",
+      "id": "D_duplicate_artifacts",
+      "ok": true,
+      "latency_s": 0.005901399999856949,
+      "detail": {
+        "rejected": true
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "D",
+      "id": "D_invalid_identity",
+      "ok": true,
+      "latency_s": 0.002536299994972069,
+      "detail": {
+        "rejected": true
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "D",
+      "id": "D_malformed_runtime_forge",
+      "ok": true,
+      "latency_s": 0.0022298000039882027,
+      "detail": {
+        "rejected": true
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "D",
+      "id": "D_structured_verdict_vs_text",
+      "ok": true,
+      "latency_s": 7.14999987394549e-05,
+      "detail": {
+        "boss_ok": false,
+        "reasons": [
+          "reviewer verdict REVISE"
+        ]
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_00",
+      "ok": true,
+      "latency_s": 0.03391589999955613,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "f7e0b79f-c749-432e-811a-b0babf44751f"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_01",
+      "ok": true,
+      "latency_s": 0.03071749999799067,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "7a02d17c-9977-453b-8e3b-db4b126071f5"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_02",
+      "ok": true,
+      "latency_s": 0.03620400000363588,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "9c492902-b935-42f2-8055-851ae820855f"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_03",
+      "ok": true,
+      "latency_s": 0.035448800001177005,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "1598bca7-91bd-45c2-bd48-0b7fb5b79214"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_04",
+      "ok": true,
+      "latency_s": 0.028359500000078697,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "82153f9b-7ebf-4ea0-8c46-def50c8a6a3c"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_05",
+      "ok": true,
+      "latency_s": 0.026861999998800457,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "7a919bfa-3037-401f-bf34-faa7c5d92044"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_06",
+      "ok": true,
+      "latency_s": 0.030096400005277246,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "c811af16-0a3d-4358-9136-41ca1b94a73e"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_07",
+      "ok": true,
+      "latency_s": 0.030811199998424854,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "dfedcd19-b569-44b4-a476-67579037aa0f"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_08",
+      "ok": true,
+      "latency_s": 0.03385639999760315,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "b8b29749-0962-4c5f-96b7-4fd257b12cca"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_09",
+      "ok": true,
+      "latency_s": 0.03290500000002794,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "41d569fb-b5cc-4df3-a55c-c730288e267f"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_10",
+      "ok": true,
+      "latency_s": 0.035001399999600835,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "91b38ab1-7b74-49af-8d7f-a39f3ed006ee"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_11",
+      "ok": true,
+      "latency_s": 0.03372579999995651,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "0340c28e-e743-4c46-8886-6e71e9f13970"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_12",
+      "ok": true,
+      "latency_s": 0.042170400003669783,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "5673dca3-9608-4628-9551-eb2f350c88ad"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_13",
+      "ok": true,
+      "latency_s": 0.042375600001832936,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "f298d0c5-eda8-4cd1-817e-acd2b10ddb6c"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_14",
+      "ok": true,
+      "latency_s": 0.03543850000278326,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "e168ad44-ab1c-4b77-86c5-ceecb8792870"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_15",
+      "ok": true,
+      "latency_s": 0.037982199995894916,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "a4eb02cf-49c2-4da4-8893-c6338677ae93"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_16",
+      "ok": true,
+      "latency_s": 0.03692260000389069,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "f5b50079-53af-4427-aa19-7cd8727d9a38"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_17",
+      "ok": true,
+      "latency_s": 0.03022840000630822,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "8a36394c-725a-49df-ac3c-e016ef7854ec"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_18",
+      "ok": true,
+      "latency_s": 0.027213499997742474,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "18c2790c-ad84-47f9-bccb-5dfe6b10134f"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_job_19",
+      "ok": true,
+      "latency_s": 0.03033589999540709,
+      "detail": {
+        "status": "completed",
+        "cleanup": true,
+        "session_id": "f313c769-49fb-4547-bfc9-02d96b775234"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    },
+    {
+      "group": "E",
+      "id": "E_summary",
+      "ok": true,
+      "latency_s": 0.9268067000011797,
+      "detail": {
+        "jobs": 20,
+        "success": 20,
+        "success_rate": 1.0,
+        "cleanup_ok": 20,
+        "cleanup_rate": 1.0,
+        "avg_latency_s": 0.03352855000048294,
+        "min_latency_s": 0.026861999998800457,
+        "max_latency_s": 0.042375600001832936,
+        "unique_sessions": 20,
+        "session_isolation": true,
+        "tracemalloc_top20_positive_diff_bytes": 175536,
+        "wall_s": 0.9268067000011797,
+        "memory_note": "tracemalloc Python alloc delta (estimate); not full process RSS"
+      },
+      "error": "",
+      "skipped": false,
+      "skip_reason": ""
+    }
+  ],
+  "summary": {
+    "health": {
+      "mock-alpha": true,
+      "mock-beta": true,
+      "mock-fail": false,
+      "opencode": true,
+      "opencode-alt": true,
+      "opencode-openrouter": false,
+      "opencode-ollama": true,
+      "opencode-openai": false,
+      "ollama": false,
+      "claude-code": false,
+      "cursor": false
+    },
+    "groups": {
+      "A": {
+        "total": 6,
+        "run": 6,
+        "skipped": 0,
+        "ok": 6,
+        "fail": 0,
+        "success_rate": 1.0,
+        "avg_latency_s": 0.031113599999419723,
+        "skip_reasons": {}
+      },
+      "B": {
+        "total": 1,
+        "run": 0,
+        "skipped": 1,
+        "ok": 0,
+        "fail": 0,
+        "success_rate": null,
+        "avg_latency_s": null,
+        "skip_reasons": {
+          "B_skipped_env": "EC_VALIDATION_SKIP_REAL set \u2014 real provider Jobs not executed this run"
+        }
+      },
+      "C": {
+        "total": 10,
+        "run": 10,
+        "skipped": 0,
+        "ok": 10,
+        "fail": 0,
+        "success_rate": 1.0,
+        "avg_latency_s": 0.006110079999052687,
+        "skip_reasons": {}
+      },
+      "D": {
+        "total": 7,
+        "run": 7,
+        "skipped": 0,
+        "ok": 7,
+        "fail": 0,
+        "success_rate": 1.0,
+        "avg_latency_s": 0.0023738571419796373,
+        "skip_reasons": {}
+      },
+      "E": {
+        "total": 20,
+        "run": 20,
+        "skipped": 0,
+        "ok": 20,
+        "fail": 0,
+        "success_rate": 1.0,
+        "avg_latency_s": 0.03352855000048294,
+        "skip_reasons": {}
+      }
+    },
+    "overall_executed_ok": 43,
+    "overall_executed": 43,
+    "overall_success_rate": 1.0,
+    "stability": {
+      "jobs": 20,
+      "success": 20,
+      "success_rate": 1.0,
+      "cleanup_ok": 20,
+      "cleanup_rate": 1.0,
+      "avg_latency_s": 0.03352855000048294,
+      "min_latency_s": 0.026861999998800457,
+      "max_latency_s": 0.042375600001832936,
+      "unique_sessions": 20,
+      "session_isolation": true,
+      "tracemalloc_top20_positive_diff_bytes": 175536,
+      "wall_s": 0.9268067000011797,
+      "memory_note": "tracemalloc Python alloc delta (estimate); not full process RSS"
+    },
+    "regression_pytest": "see harness parent \u2014 expected 48 passed pre-cert"
+  }
+}

@@ -1,0 +1,87 @@
+# CHANGELOG.md
+
+All notable evolution of AgentOS / Orkestrator through **MVP freeze (v0.1.0-MVP)**.
+
+Format: thematic eras (repo historically without continuous semver tags).
+
+---
+
+## [Unreleased]
+
+### ALPHA-001 — Repository Foundation & Developer Experience
+
+- Git initialized on `main`; expanded `.gitignore`
+- Annotated tag `v0.1.0-MVP` (MVP freeze record; no runtime change)
+- `CONTRIBUTING.md`, `docs/DEVELOPMENT_SETUP.md`, `docs/repository/*`
+- Living-doc consistency pass; Alpha V2 sequencing amended (Alpha Entry → ALPHA-002)
+- Item catalogs: see `docs/alpha/`
+
+---
+
+## [0.1.0-MVP] — 2026-07-31 — MVP Freeze
+
+### Release engineering
+
+- RELEASE-MVP-01: release notes, feature matrix, limitations, architecture summary
+- Alpha roadmap, backlog, MVP tag intent documentation
+- Project state: **MVP COMPLETE** / **ALPHA PLANNING**
+
+### Certification
+
+- EC-VALIDATION-01 operational certification
+- Decision: **READY FOR ALPHA WITH LIMITATIONS**
+- Mock pipeline, security, failure injection, stability 20×; live OpenCode multi-crew Job
+
+---
+
+## [0.0.9] — Hardening & validation stack (pre-tag)
+
+### EC-HARDENING-02 / EC-HARDENING-01
+
+- Execution-bound identity (ADR-SEC-01)
+- Artifact sandbox + size + duplicates (ADR-SEC-02)
+- Budget meters + proposal cap + phase-boundary time (ADR-BUDGET-01)
+- Job/Mob lifecycle persist & dissolve (ADR-LIFE-01)
+- MEK_COMPLETE bind; remove force_complete (ADR-COMP-01)
+- Structured validation confirmation (ADR-VAL-01)
+
+### EC-001B — Semantic validation
+
+- Validation framework, ACP schema, role-aware semantic rules
+- Boss Check via framework; structured `reviewer_verdict`
+
+### EC-001A → A.9 — Providers & contracts
+
+- Real provider adapters (OpenCode family, Ollama, Claude, Cursor) — ADR-EC-001A-01
+- Characterization EC-001A.5 evidence pack
+- Provider Contract PC-1.0 (EC-001A.75)
+- Execution Contract XC-1.0 (EC-001A.9)
+
+### Operation WAAAGH / OAT-001
+
+- Architecture operational acceptance; Conditional Freeze
+- Residual trust issues fed hardening ADRs
+
+### Adversarial QA
+
+- SYSTEM / STRESS / SECURITY → FINAL_VALIDATION_REPORT
+- Critical: identity, path traversal, budgets
+
+---
+
+## [0.0.1] — MVP vertical slice (inception → first demo)
+
+- Constitution, Philosophy, Architecture documentation
+- OrkestratorRuntime + ACP + Role Contracts
+- Mock-alpha / mock-beta interchangeability proof
+- CLI `ork` WarBoss interface + Orky skin
+- Foreman → Mob → Meks → Boss Check (text) → persist
+- ADR-MVP-01 mock providers; ADR-MVP-02 Foreman naming
+
+---
+
+## Philosophy constants (unchanged through MVP)
+
+- Providers propose; runtime validates; runtime executes
+- Provider-agnostic kernel
+- Fail closed at trust boundaries

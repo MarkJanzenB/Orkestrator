@@ -1,0 +1,88 @@
+OI WARBOSS.
+Workshop awake.
+Orkestrator ready.
+
+Job heard.
+Finding Foreman...
+
+Foreman up.
+Crew: opencode
+
+Mob built.
+Planner. Developer. Reviewer.
+
+Mek planner workin'.
+Crew: opencode-alt
+
+Mek developer workin'.
+Crew: ollama
+
+Foreman shout no fit.
+Orkestrator say no.
+contract developer forbids escalate
+
+BAD.
+Need fix.
+contract developer forbids escalate
+
+--- RESULT ---
+status: failed
+validation: None
+session: .orkestrator-ec001a\sessions\0477c416-45a1-40fb-8194-b80c89fed465
+logbook: .orkestrator-ec001a\sessions\0477c416-45a1-40fb-8194-b80c89fed465\logbook\shouts.jsonl
+error: contract developer forbids escalate
+
+{
+  "id": "96f22726-d607-4bd2-ae31-dbc5ebdb8958",
+  "warboss_request": "Write a 5-line Python function greet(name) that returns Hello, {name}! Include a one-line plan and ACCEPT review.",
+  "status": "failed",
+  "foreman_crew": "opencode",
+  "mob": {
+    "id": "c2a16e53-3284-4e42-982e-48fd251b11a5",
+    "meks": [
+      {
+        "id": "39fb4e83-fb79-417b-ae89-9afcc3625d1f",
+        "role": "planner",
+        "crew": "opencode-alt",
+        "status": "completed",
+        "artifact_names": [
+          "plan.md"
+        ]
+      },
+      {
+        "id": "4d4fdcd0-304b-49b9-af6c-4ecc76965198",
+        "role": "developer",
+        "crew": "ollama",
+        "status": "failed",
+        "artifact_names": []
+      },
+      {
+        "id": "f64da5e3-0f51-4c1e-adce-7911508b0e99",
+        "role": "reviewer",
+        "crew": null,
+        "status": "failed",
+        "artifact_names": []
+      }
+    ],
+    "dissolved": true
+  },
+  "artifacts": {
+    "plan.md": "# Plan\n\n1. Write `greet(name)` in 5 lines: define function, validate input, format string, return result, include inline plan comment.\n2. Tag for ACCEPT review."
+  },
+  "budget": {
+    "retry": 2,
+    "token": 50000,
+    "time_seconds": 120,
+    "context": 32000,
+    "retries_used": 0,
+    "tokens_used": 160,
+    "context_used": 160,
+    "time_enforced": false
+  },
+  "validation_passed": null,
+  "final_result": null,
+  "error": "contract developer forbids escalate"
+}
+Workshop quiet.
+Session dead.
+
