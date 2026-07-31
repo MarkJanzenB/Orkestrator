@@ -1,19 +1,15 @@
 # PROJECT_STATE.md
 
 **Canonical engineering save file — AgentOS / Orkestrator**  
-**As of:** 2026-07-31 (ALPHA-004 — Provider Certification Framework)  
+**As of:** 2026-07-31 (ALPHA-005 — First Provider Certification Campaign)  
 **Audience:** Engineers with zero prior conversation context  
 
-> **Milestone:** **MVP COMPLETE** · **ALPHA-000…004 COMPLETE** · **AWAITING CTO → ALPHA-005**  
-> **Fact vs recommendation:** Unmarked statements are verified against the repository at handoff. Items labeled **(Recommendation)** are not verified deliverables.  
-> **Release pack:** `docs/releases/` · `ALPHA_ROADMAP.md` · `BACKLOG.md` · `CHANGELOG.md` · `MVP_TAG.md`  
-> **Alpha plan SoT:** `docs/alpha/` · **Entry / operator / policy:** see `docs/alpha/`  
-> **Provider cert framework:** `docs/provider/` (ALPHA-004) — classifications unchanged  
-> **Governance:** `docs/governance/CONTRIBUTION_WORKFLOW.md` · **Renumber ADR:** `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`  
-> **Repo foundation:** `docs/repository/` · `CONTRIBUTING.md` · `docs/DEVELOPMENT_SETUP.md`  
-> **Certification:** EC-VALIDATION-01 — READY FOR ALPHA WITH LIMITATIONS (`docs/validation/`)  
-> **Git:** initialized · tag `v0.1.0-MVP` · branch `main`  
-> **Next:** CTO review of ALPHA-004. **STOP** before ALPHA-005.
+> **Milestone:** **MVP COMPLETE** · **ALPHA-000…005 COMPLETE** · **AWAITING CTO → ALPHA-006**  
+> **Fact vs recommendation:** Unmarked = verified. **(Recommendation)** = not a deliverable.  
+> **Alpha SoT:** `docs/alpha/` · **Policy:** `ALPHA_PRODUCT_ENTRY_POLICY.md` · **Cert:** `docs/provider/` + `certifications/`  
+> **Provider classes:** unchanged — Experimental remain Experimental (ALPHA-005 advisory)  
+> **Git:** `main` · tag `v0.1.0-MVP`  
+> **Next:** CTO review of ALPHA-005. **STOP** before ALPHA-006.
 
 ---
 
@@ -98,10 +94,11 @@ MVP answer with mocks: **yes** on happy path. Adversarial gaps found then harden
 | **Alpha Entry governance (ALPHA-002)** | **COMPLETE** — entry guide, contribution workflow, ADR-ALPHA-01 |
 | **Alpha Entry product docs (ALPHA-003)** | **COMPLETE** — operator guide + provider/entry policy (docs-only) |
 | **Provider cert framework (ALPHA-004)** | **COMPLETE** — standard, checklist, workflow (`docs/provider/`) |
-| **Provider cert expansion (ALPHA-005)** | **NOT STARTED** — **STOP** until CTO approves |
+| **Provider cert campaign (ALPHA-005)** | **COMPLETE** — packets + Remain Experimental (all); **no** class edits |
+| **DX / config (ALPHA-006)** | **NOT STARTED** — **STOP** until CTO approves |
 
 Alpha readiness decision on file: **READY FOR ALPHA WITH LIMITATIONS** (`docs/validation/ALPHA_READINESS_REPORT.md`).  
-Supported live pair (policy): **opencode + opencode-alt**. `opencode-ollama`: **Unsupported** (docs quarantine). Classifications **unchanged** by ALPHA-004.
+Supported live pair (policy): **opencode + opencode-alt**. `opencode-ollama`: **Unsupported** (docs quarantine). Classifications **unchanged** through ALPHA-005.
 
 ---
 
@@ -109,12 +106,12 @@ Supported live pair (policy): **opencode + opencode-alt**. `opencode-ollama`: **
 
 | Dimension | Status |
 |-----------|--------|
-| Milestone | **MVP COMPLETE** · **ALPHA-000…004 COMPLETE** |
-| Build / tests | **Stable** — 48 pytest passed (verified ALPHA-004) |
+| Milestone | **MVP COMPLETE** · **ALPHA-000…005 COMPLETE** |
+| Build / tests | **Stable** — 48 pytest passed (verified ALPHA-005) |
 | Architecture | **Frozen** for MVP; changes require ADR |
 | Certification | READY FOR ALPHA WITH LIMITATIONS |
 | Git | **YES** — `main` · tag `v0.1.0-MVP` |
-| Ownership | CTO gate on ALPHA-004 closeout before ALPHA-005 |
+| Ownership | CTO gate on ALPHA-005 closeout before ALPHA-006 |
 
 **Classification legend used below:** Verified | Deferred | Proposed | Rejected
 
@@ -399,7 +396,8 @@ High deferred with ADR: MS-04 only.
 | `docs/ADR/*` | MVP ADRs |
 | `docs/DOCUMENTATION_REVIEW.md` | Doc review |
 | `docs/waaagh/*` | Present (successor/ops) |
-| `docs/provider/*` | **Provider certification framework** (ALPHA-004) |
+| `docs/provider/certifications/*` | ALPHA-005 certification packets |
+| `docs/provider/ALPHA005_CERTIFICATION_SUMMARY.md` | Campaign summary |
 | `docs/alpha/ALPHA_OPERATOR_GUIDE.md` | **Operator guide** (ALPHA-003) |
 | `docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md` | **Supported crew / entry policy** (ALPHA-003) |
 | `docs/alpha/ALPHA_ENTRY_GUIDE.md` | **Alpha Entry governance** (ALPHA-002) |
@@ -564,13 +562,13 @@ MVP complete; Alpha planning complete. Not Alpha implementation. Not production.
 
 ### Recommended first task
 
-**(Recommendation)** CTO review `docs/alpha/ALPHA004_FINAL_REPORT.md`. On approval, open ALPHA-005 only.
+**(Recommendation)** CTO review `docs/alpha/ALPHA005_FINAL_REPORT.md`. On approval, open ALPHA-006 (DX) or a live cert re-run when health allows.
 
 ### Recommended priorities
 
 1. Preserve SEC-01 / SEC-02 invariants.  
-2. ALPHA-005 checklist-backed provider cert expansion.  
-3. Optional later: runtime structured-verdict requirement (separate order).  
+2. ALPHA-006 DX/config while live Experimental health is blocked.  
+3. Live cert campaign only after health true + E5 evidence.  
 4. Optional: GitHub remote + Actions CI.
 
 ### Things NOT to change
@@ -598,7 +596,7 @@ See §24.
 
 ### Success criteria for next session
 
-**(Recommendation)** CTO-approved ALPHA-004; ALPHA-005 uses certification checklist; kernel invariants intact; Supported set only grows with approved packets.
+**(Recommendation)** CTO-approved ALPHA-005; ALPHA-006 without Critical pytest regressions; no silent classification edits.
 
 ---
 
@@ -607,21 +605,17 @@ See §24.
 | Question | Answer |
 |----------|--------|
 | MVP milestone complete? | **YES** — tag `v0.1.0-MVP` |
-| Ready for Operational Acceptance? | **DONE** — EC-VALIDATION-01 |
-| Alpha planning (ALPHA-000) complete? | **YES** |
-| Repo foundation (ALPHA-001) complete? | **YES** |
-| Alpha Entry governance (ALPHA-002) complete? | **YES** |
-| Alpha product entry docs (ALPHA-003) complete? | **YES** |
-| Provider cert framework (ALPHA-004) complete? | **YES** — `docs/provider/` |
-| Ready for provider cert expansion? | **AWAITING CTO** — then ALPHA-005 |
+| Alpha docs through ALPHA-005? | **YES** — cert campaign evidence only |
+| Provider classes changed by ALPHA-005? | **NO** |
+| Ready for ALPHA-006? | **AWAITING CTO** |
 | Ready for production? | **NO** |
 
 ---
 
 ## 32. Final Assessment
 
-Certified MVP + Alpha docs through **provider certification framework**. Classifications unchanged. Next: **ALPHA-005** expansion using the framework.
+Alpha through **first certification campaign**: all Experimental crews remain Experimental (advisory). Framework exercised; promotions blocked on E5. Next: **ALPHA-006** (typical) or live re-canary when healthy.
 
-**Milestone classification:** **MVP COMPLETE** · **ALPHA-000…004 COMPLETE** · **AWAITING CTO FOR ALPHA-005**.
+**Milestone classification:** **MVP COMPLETE** · **ALPHA-000…005 COMPLETE** · **AWAITING CTO FOR ALPHA-006**.
 
-**Handoff:** ALPHA-004 closed. **STOP** before ALPHA-005 until CTO approval.
+**Handoff:** ALPHA-005 closed. **STOP** before ALPHA-006 / classification edits until CTO approval.

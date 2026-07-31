@@ -74,12 +74,14 @@ Each milestone needs its **own APPROVED mission order** before code.
 
 | | |
 |--|--|
-| **Status** | Next (await CTO) |
-| **Objective** | Expand live matrix only with checklist-backed evidence |
-| **Deliverables** | Live-cert additional crews; Ollama canary; timeout knobs; filled checklists; policy updates if approved |
-| **Maps to** | PE-02–PE-06, BL-V01–V02 |
+| **Status** | **COMPLETE** (evidence campaign; **no** promotions) |
+| **Objective** | First checklist-backed evaluation of Experimental crews |
+| **Deliverables** | `docs/provider/certifications/*-CERTIFICATION_PACKET.md`, `ALPHA005_CERTIFICATION_SUMMARY.md`, final report |
+| **Maps to** | PE-02–PE-04 evidence; framework ALPHA-004 |
 | **Dependencies** | ALPHA-004 framework |
-| **Arch impact** | Adapter + config (no PC rewrite) |
+| **Arch impact** | None |
+| **Acceptance** | Packets + recommendations; classes unchanged; pytest green |
+| **Outcome** | All five Experimental → advisory **Remain Experimental** (E5 unmet) |
 
 ---
 
@@ -160,4 +162,4 @@ Queue/parallel, enterprise, DR-* research — explicit CTO missions only.
 
 ## Order (summary)
 
-`000 → 004` COMPLETE → **005 cert expansion** → 006 DX → 007 REVISE → 008 cancel → …
+`000 → 005` COMPLETE (005 = evidence only, no class changes) → **006 DX** → 007 REVISE → … · Live promotion campaign when Experimental health available (future order)

@@ -2,13 +2,13 @@
 
 **Mission:** ALPHA-000 · Alpha Planning & Product Architecture  
 **Product:** AgentOS / Orkestrator · **Intent version:** v0.1.0-MVP → Alpha  
-**Status:** PLANNING COMPLETE · ALPHA-001…004 COMPLETE · next ALPHA-005 (CTO)  
+**Status:** PLANNING COMPLETE · ALPHA-001…005 COMPLETE · next ALPHA-006 (CTO)  
 **Architecture:** FROZEN (PC-1.0 · XC-1.0 · propose→validate→execute)  
 **Entry decision:** READY FOR ALPHA WITH LIMITATIONS (`docs/validation/ALPHA_READINESS_REPORT.md`)  
 **Entry guide:** `docs/alpha/ALPHA_ENTRY_GUIDE.md`  
 **Operator guide:** `docs/alpha/ALPHA_OPERATOR_GUIDE.md`  
 **Product entry policy:** `docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md`  
-**Provider cert framework:** `docs/provider/`
+**Provider cert framework:** `docs/provider/` · **Campaign:** `docs/provider/ALPHA005_CERTIFICATION_SUMMARY.md`
 
 ---
 
@@ -62,24 +62,11 @@ Ship a **productizable** WarBoss CLI on the certified OpenCode-shaped path, with
 ## 5. Implementation order (summary)
 
 ```
-ALPHA-000…004 COMPLETE
-  → ALPHA-005 Provider cert expansion (checklist-backed)
+ALPHA-000…005 COMPLETE (005 evidence only — Remain Experimental)
   → ALPHA-006 DX / config surface
   → ALPHA-007 REVISE → Foreman replan
-  → ALPHA-008 Runtime reliability (hard cancel / preempt)
-  → ALPHA-009+ session / packaging / observability / stretch
+  → ALPHA-008+ …
+  · parallel later: live cert re-canary when Experimental health true
 ```
 
-Detail: `ALPHA_ROADMAP_V2.md` · Cert: `docs/provider/` · Renumber ADR: `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`
-
----
-
-## 6. CTO gate
-
-| Gate | Required |
-|------|----------|
-| Approve each mission order | Before that milestone’s implementation |
-| ADR for frozen-surface change | Before merge touching PC/XC/admission/contracts |
-| Provider classification change | Checklist + `PROVIDER_CERTIFICATION_WORKFLOW.md` |
-
-**Next:** CTO review of ALPHA-004 → then ALPHA-005.
+**Next:** CTO review of ALPHA-005 → then ALPHA-006.

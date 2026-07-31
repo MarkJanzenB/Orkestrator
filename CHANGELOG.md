@@ -8,6 +8,12 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 ## [Unreleased]
 
+### ALPHA-005 — First Provider Certification Campaign
+
+- Packets under `docs/provider/certifications/` for all Experimental crews
+- Summary: `docs/provider/ALPHA005_CERTIFICATION_SUMMARY.md`
+- Advisory: Remain Experimental (all); **no** classification changes
+
 ### ALPHA-004 — Provider Certification Framework & Evidence Standard
 
 - `docs/provider/PROVIDER_CERTIFICATION_STANDARD.md`

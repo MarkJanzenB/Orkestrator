@@ -1,9 +1,8 @@
 # ALPHA_ROADMAP.md
 
 **Status:** Item catalog (sequencing → `docs/alpha/ALPHA_ROADMAP_V2.md`).  
-**Do not start ALPHA-005 until CTO approves ALPHA-004 closeout.**  
-**Cert framework:** `docs/provider/`  
-**Operator / policy:** `docs/alpha/ALPHA_OPERATOR_GUIDE.md`, `ALPHA_PRODUCT_ENTRY_POLICY.md`
+**Do not start ALPHA-006 until CTO approves ALPHA-005 closeout.**  
+**Cert campaign:** `docs/provider/ALPHA005_CERTIFICATION_SUMMARY.md` (advisory Remain Experimental)
 
 Complexity: **S** small · **M** medium · **L** large · **XL** research/unknown  
 Priority: **P0** Alpha entry · **P1** Alpha core · **P2** stretch · **P3** later
