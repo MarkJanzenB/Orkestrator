@@ -124,6 +124,7 @@ Orkestrator **intentionally rejects** the following, even when they appear in su
 | Runtime event streaming | SSE-style progress is an operator UX idea; must not invert Runtime Authority |
 | Process supervision improvements | Dual timeout + process-tree kill for hung CLI adapters may deserve a future ADR if cooperative cancel remains insufficient |
 | Stronger prompt contract documentation | Per-step stdout schemas as contributor guidance (already partially present) |
+| Lite readiness CLI | **Adopted in ALPHA-013** as `ork doctor` (PATH/workspace counts only — not a model health probe) |
 
 Any of the above would require a **separate CTO-approved mission** (and an ADR if a frozen surface is touched). Listing them here does **not** authorize work.
 

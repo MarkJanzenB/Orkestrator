@@ -1,14 +1,15 @@
 # PROJECT_STATE.md
 
 **Canonical engineering save file — AgentOS / Orkestrator**  
-**As of:** 2026-07-31 (ARCH-001 — Runtime Authority Principle documented)  
+**As of:** 2026-07-31 (ALPHA-013 + ARCH-002 convergence)  
 **Audience:** Engineers with zero prior conversation context  
 
-> **Milestone:** **MVP COMPLETE** · **ALPHA-000…012 COMPLETE** · **ARCH-001 COMPLETE** · **AWAITING CTO**  
-> **ARCH-001:** Runtime Authority + architectural lessons — **docs only**; freeze held  
+> **Milestone:** **MVP COMPLETE** · **ALPHA-000…013** · **ARCH-001/002** · **AWAITING CTO → ALPHA-014**  
+> **ALPHA-013:** `ork jobs` / `ork doctor` / `export latest` — freeze ALL NO  
+> **ARCH-002:** Architecture review converged — see `docs/alpha/ALPHA013_ARCH002_CONVERGENCE_REPORT.md`  
 > **Git:** `main` · tag `v0.1.0-MVP`  
-> **Next:** CTO review of `docs/architecture/ARCH001_FINAL_REPORT.md`. **STOP**.  
-> **pytest:** 76 passed (runtime unchanged)
+> **Next:** CTO review of convergence report. **STOP** before ALPHA-014.  
+> **pytest:** 79 passed
 
 ---
 
@@ -102,6 +103,8 @@ MVP answer with mocks: **yes** on happy path. Adversarial gaps found then harden
 | **Audit export (ALPHA-011)** | **COMPLETE** — redacted `orkestrator.audit.v1` packs; assessment ALL NO |
 | **Retention/GC (ALPHA-012)** | **COMPLETE** — `retention.json` + `ork gc`; assessment ALL NO |
 | **Runtime Authority (ARCH-001)** | **COMPLETE** — docs only; `docs/architecture/` |
+| **Workspace inspect (ALPHA-013)** | **COMPLETE** — jobs/doctor/export latest; ops-only |
+| **ARCH-002 convergence** | **COMPLETE** — `ALPHA013_ARCH002_CONVERGENCE_REPORT.md` |
 | **Hard cancel (ALPHA-008)** | **NOT STARTED** — **STOP** until CTO approves |
 
 Alpha readiness decision on file: **READY FOR ALPHA WITH LIMITATIONS** (`docs/validation/ALPHA_READINESS_REPORT.md`).  
@@ -114,11 +117,11 @@ Supported live pair (policy): **opencode + opencode-alt**. `opencode-ollama`: **
 | Dimension | Status |
 |-----------|--------|
 | Milestone | **MVP COMPLETE** · **ALPHA-000…007 COMPLETE** |
-| Build / tests | **Stable** — 76 pytest passed (verified ALPHA-012) |
-| Architecture | **Frozen** — ALPHA-012 GC is ops-only over session dirs |
+| Build / tests | **Stable** — 79 pytest passed (verified ALPHA-013) |
+| Architecture | **Frozen** — ALPHA-013 ops CLI + ARCH-002 convergence; Runtime Authority intact |
 | Certification | READY FOR ALPHA WITH LIMITATIONS |
 | Git | **YES** — `main` · tag `v0.1.0-MVP` |
-| Ownership | CTO gate on ALPHA-012 closeout before ALPHA-013 |
+| Ownership | CTO gate on ALPHA013/ARCH002 convergence before ALPHA-014 |
 
 **Classification legend used below:** Verified | Deferred | Proposed | Rejected
 
@@ -513,7 +516,7 @@ No formal `TODO` tracker file in repo. Outstanding items = Deferred Work + Recom
 
 ## 25. Recommended Next Phase
 
-**ARCH-001 COMPLETE** (docs). Next: **CTO review** of `docs/architecture/ARCH001_FINAL_REPORT.md`. No runtime follow-up from this mission.
+**ALPHA-013 + ARCH-002 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA013_ARCH002_CONVERGENCE_REPORT.md`, then **ALPHA-014**.
 
 ---
 
@@ -621,4 +624,4 @@ Alpha includes **bounded REVISE→Foreman replan** without thawing PC/XC/validat
 
 **Milestone classification:** **MVP COMPLETE** · **ALPHA-000…007 COMPLETE** · **AWAITING CTO FOR ALPHA-008**.
 
-**Handoff:** ARCH-001 closed (documentation). **STOP** — await CTO before any next mission.
+**Handoff:** ALPHA-013 + ARCH-002 closed. **STOP** before ALPHA-014 until CTO approval.

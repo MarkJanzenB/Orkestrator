@@ -35,3 +35,4 @@ Cert-era detail: `docs/validation/KNOWN_LIMITATIONS_UPDATED.md`
 - **Job timeline** (ALPHA-009): ordered `timeline` on each Job (`ts`/`stage`/`event`/`outcome`); exposed via job JSON / `--json`; mirrored as `job.timeline` logbook shouts.
 - **Audit export** (ALPHA-011): `ork export <job-id>` → redacted local JSON pack (`orkestrator.audit.v1`); heuristic secret redaction; no new persistence.
 - **Session retention / GC** (ALPHA-012): `{workspace}/retention.json`; `ork gc` dry-run by default; deletes only eligible `sessions/<id>/`; preserves active Jobs and `exports/`.
+- **Workspace inspect** (ALPHA-013): `ork jobs`, `ork doctor`, `ork export latest` — find Jobs without browsing the filesystem.

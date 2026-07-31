@@ -86,10 +86,27 @@ Affect every `ork` subcommand unless noted.
 | | |
 |--|--|
 | **Purpose** | Export redacted audit pack for a persisted Job |
-| **Args** | `JOB` = job id or path to `jobs/<id>.json` |
-| **`-o` / `--output PATH`** | Write JSON file (default: stdout) |
+| **Args** | `JOB` = job id, path to `jobs/<id>.json`, or `latest`/`last` |
+| **`-o` / `--output PATH`** | Write JSON file (default: stdout); creates parent dirs |
 | **`--workspace`** | Search `sessions/*/jobs/` under workspace |
 | **Affects** | **Tooling** — read-only; does not run a Job |
+
+### `ork jobs`
+
+| | |
+|--|--|
+| **Purpose** | List Jobs in workspace (newest first) |
+| **`--limit N`** | Max rows (default 50) |
+| **`--json`** | JSON array |
+| **Affects** | **Tooling** — read-only |
+
+### `ork doctor`
+
+| | |
+|--|--|
+| **Purpose** | Workspace / tooling readiness (counts, retention, OpenCode PATH) |
+| **`--json`** | JSON report |
+| **Affects** | **Tooling** — read-only; exit 1 if workspace missing |
 
 ### `ork retention show|set`
 

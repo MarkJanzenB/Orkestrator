@@ -12,8 +12,9 @@ from orkestrator import __version__
 from orkestrator.adapters.mocks import default_registry as mock_registry
 from orkestrator.adapters.registry import full_registry, real_crews
 from orkestrator.adapters.traffic import set_traffic_path
-from orkestrator.audit import audit_json, build_audit_export, find_job_snapshot, load_job_snapshot
+from orkestrator.audit import audit_json, build_audit_export, load_job_snapshot
 from orkestrator.runtime import OrkestratorRuntime
+from orkestrator.workspace_ops import doctor_report, list_jobs, resolve_job_ref
 
 DEFAULT_WORKSPACE = Path.cwd() / ".orkestrator"
 
@@ -71,7 +72,10 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("crews", help="List crews")
 
     exp_p = sub.add_parser("export", help="Export a redacted Job audit pack (local JSON)")
-    exp_p.add_argument("job", help="Job id or path to jobs/<id>.json")
+    exp_p.add_argument(
+        "job",
+        help="Job id, path to jobs/<id>.json, or alias: latest|last",
+    )
     exp_p.add_argument(
         "-o",
         "--output",
@@ -79,6 +83,13 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Write audit JSON to this path (default: stdout)",
     )
+
+    jobs_p = sub.add_parser("jobs", help="List Jobs in the workspace (newest first)")
+    jobs_p.add_argument("--limit", type=int, default=50, help="Max rows (default 50)")
+    jobs_p.add_argument("--json", action="store_true", help="JSON array output")
+
+    doc_p = sub.add_parser("doctor", help="Workspace / tooling readiness check")
+    doc_p.add_argument("--json", action="store_true", help="JSON report")
 
     ret_p = sub.add_parser("retention", help="Show or set local session retention policy")
     ret_sub = ret_p.add_subparsers(dest="retention_cmd", required=True)
@@ -109,6 +120,33 @@ def main(argv: list[str] | None = None) -> int:
     def emit(s: str) -> None:
         print(s)
         print()
+
+    if args.cmd == "doctor":
+        report = doctor_report(args.workspace)
+        if args.json:
+            print(json.dumps(report, indent=2, sort_keys=True))
+        else:
+            print(f"orkestrator: {report['orkestrator_version']}")
+            print(f"workspace: {report['workspace']} (exists={report['workspace_exists']})")
+            print(f"sessions: {report['sessions']}  jobs: {report['jobs']}")
+            print(f"latest: {report['latest_job_id']} ({report['latest_job_status']})")
+            print(f"retention: {report['retention']}")
+            print(f"exports_dir: {report['exports_dir']} (exists={report['exports_dir_exists']})")
+            print(f"opencode_on_path: {report['opencode_on_path']}")
+            print(f"runtime_authority: {report['runtime_authority']}")
+        return 0 if report["workspace_exists"] else 1
+
+    if args.cmd == "jobs":
+        rows = list_jobs(args.workspace)[: max(0, args.limit)]
+        if args.json:
+            print(json.dumps([r.to_dict() for r in rows], indent=2, sort_keys=True))
+        else:
+            if not rows:
+                print("(no jobs)")
+            for r in rows:
+                preview = r.warboss_request.replace("\n", " ")[:60]
+                print(f"{r.job_id}  {r.status:12}  sess={r.session_id[:8]}…  {preview}")
+        return 0
 
     if args.cmd == "retention":
         from orkestrator.retention import RetentionPolicy, load_policy, save_policy
@@ -161,13 +199,14 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "export":
         try:
-            path = find_job_snapshot(args.workspace, args.job)
+            path = resolve_job_ref(args.workspace, args.job)
             pack = build_audit_export(load_job_snapshot(path))
         except (OSError, ValueError, json.JSONDecodeError) as exc:
             print(f"export failed: {exc}", file=sys.stderr)
             return 1
         text = audit_json(pack)
         if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(text, encoding="utf-8")
             print(f"wrote {args.output}")
         else:

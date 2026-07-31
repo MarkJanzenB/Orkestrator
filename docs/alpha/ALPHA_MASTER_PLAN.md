@@ -2,8 +2,10 @@
 
 **Mission:** ALPHA-000 · Alpha Planning & Product Architecture  
 **Product:** AgentOS / Orkestrator · **Intent version:** v0.1.0-MVP → Alpha  
-**Status:** PLANNING COMPLETE · ALPHA-001…012 COMPLETE · next ALPHA-013 (CTO)  
+**Status:** PLANNING COMPLETE · ALPHA-001…013 COMPLETE · ARCH-001/002 COMPLETE · next ALPHA-014 (CTO)  
 **Architecture:** FROZEN (PC-1.0 · XC-1.0 · propose→validate→execute)  
+**Runtime Authority:** `docs/architecture/RUNTIME_AUTHORITY_PRINCIPLE.md`  
+**Convergence:** `docs/alpha/ALPHA013_ARCH002_CONVERGENCE_REPORT.md`  
 **Configuration:** `docs/configuration/CONFIGURATION_REFERENCE.md`  
 **REVISE:** Bounded replan shipped (ALPHA-007) — see `ALPHA007_ARCHITECTURE_ASSESSMENT.md`  
 **Cancel:** Cooperative phase-boundary cancel shipped (ALPHA-008) — see `ALPHA008_ARCHITECTURE_ASSESSMENT.md`  
@@ -11,6 +13,7 @@
 **Packaging:** Install/distribution guide shipped (ALPHA-010) — see `docs/releases/PACKAGING_GUIDE.md`  
 **Audit export:** Redacted Job packs shipped (ALPHA-011) — see `ALPHA011_ARCHITECTURE_ASSESSMENT.md`  
 **Retention/GC:** Session retention shipped (ALPHA-012) — see `ALPHA012_ARCHITECTURE_ASSESSMENT.md`  
+**Workspace inspect:** `ork jobs` / `ork doctor` / `export latest` (ALPHA-013)  
 **Entry decision:** READY FOR ALPHA WITH LIMITATIONS (`docs/validation/ALPHA_READINESS_REPORT.md`)  
 **Entry guide:** `docs/alpha/ALPHA_ENTRY_GUIDE.md`  
 **Operator guide:** `docs/alpha/ALPHA_OPERATOR_GUIDE.md`  
@@ -69,11 +72,11 @@ Ship a **productizable** WarBoss CLI on the certified OpenCode-shaped path, with
 ## 5. Implementation order (summary)
 
 ```
-ALPHA-000…012 COMPLETE (012 = session retention / GC)
-  → ALPHA-013+ (CTO)
+ALPHA-000…013 COMPLETE (013 = workspace inspect) · ARCH-001/002
+  → ALPHA-014 (CTO: cert re-canary or process-supervision ADR)
 ```
 
-**Next:** CTO review of ALPHA-012 → then ALPHA-013.
+**Next:** CTO review of `ALPHA013_ARCH002_CONVERGENCE_REPORT.md` → then ALPHA-014.
 
 ---
 

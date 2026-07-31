@@ -181,12 +181,25 @@ Each milestone needs its **own APPROVED mission order** before code.
 
 ---
 
-## ALPHA-013+ — Deferred / Research
+## ALPHA-013 — Workspace inspect (jobs / doctor / export latest)
 
-Queue/parallel, enterprise, DR-* research — explicit CTO missions only.
+| | |
+|--|--|
+| **Maps to** | DX operator loop completion |
+| **Dependencies** | ALPHA-011 export + ALPHA-012 sessions layout |
+| **Arch impact** | **ALL NO** — read-only CLI ops |
+| **Complexity** | S |
+| **Status** | **COMPLETE** — see `ALPHA013_ARCH002_CONVERGENCE_REPORT.md` |
+| **Acceptance** | jobs list, doctor, export latest; 79 pytest; converged with ARCH-002 |
+
+---
+
+## ALPHA-014+ — Deferred / Research
+
+Queue/parallel, enterprise, process-supervision ADR, TUI, DR-* — explicit CTO missions only.
 
 ---
 
 ## Order (summary)
 
-`000 → 012` COMPLETE → **013+** (await CTO; TUI / cert re-canary / research) · PyPI publish deferred · no daemon GC
+`000 → 013` COMPLETE (+ ARCH-001/002) → **014** (await CTO: cert re-canary **or** process-supervision ADR) · PyPI deferred · no daemon GC

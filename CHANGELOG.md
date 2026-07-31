@@ -8,6 +8,12 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 ## [Unreleased]
 
+### ALPHA-013 + ARCH-002 — Workspace inspect & architecture convergence
+
+- `ork jobs`, `ork doctor`, `ork export latest|last`
+- `docs/alpha/ALPHA013_ARCH002_CONVERGENCE_REPORT.md`
+- Living ARCHITECTURE limitations table corrected (REVISE / adapters)
+
 ### ARCH-001 — Runtime Authority Principle & architectural lessons
 
 - `docs/architecture/RUNTIME_AUTHORITY_PRINCIPLE.md`

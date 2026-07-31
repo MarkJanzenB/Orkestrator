@@ -477,13 +477,15 @@ Protocol and Logbook remain professional; Orky wording is **presentation only**.
 |------|----------------|
 | GUI | CLI only |
 | Multi-user / cloud | Local single user |
-| Real OpenCode / CLI-Anything adapters | Mocks only (ADR-MVP-01) |
+| Real OpenCode / CLI-Anything adapters | Present; Supported pair is policy-gated (see Alpha product entry) |
 | Interactive Boss Check | Automated rules only |
-| Token / time / context metering | Fields exist; not enforced against real usage |
+| Token / context metering | UTF-8 byte proxy; not provider tokenizer truth |
+| Time budget | Phase-boundary wall-clock enforced (not mid-adapter) |
 | Workshop long-term memory | Session-scoped Logbook + artifacts |
-| Replanning loop | Foreman proposals executed eagerly in order |
+| Bounded REVISE replan | **Implemented** (ALPHA-007) under `Budget.retry` |
 | OS-level sandboxing | Contract allow-lists only |
 | ACP schema versioning | JSON dicts |
+| Mid-adapter hard kill | Cooperative cancel only (ALPHA-008); process preempt needs ADR |
 
 See [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) and [NEXT_STEPS.md](NEXT_STEPS.md) for follow-ups.
 
