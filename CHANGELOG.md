@@ -8,12 +8,19 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 ## [Unreleased]
 
+### ALPHA-002 — Alpha Entry Framework & Governance Documentation
+
+- `docs/alpha/ALPHA_ENTRY_GUIDE.md`
+- `docs/governance/CONTRIBUTION_WORKFLOW.md`
+- `docs/adr/ADR-ALPHA-01-milestone-renumbering.md`
+- V2 sequencing: product Alpha Entry → ALPHA-003
+
 ### ALPHA-001 — Repository Foundation & Developer Experience
 
 - Git initialized on `main`; expanded `.gitignore`
 - Annotated tag `v0.1.0-MVP` (MVP freeze record; no runtime change)
 - `CONTRIBUTING.md`, `docs/DEVELOPMENT_SETUP.md`, `docs/repository/*`
-- Living-doc consistency pass; Alpha V2 sequencing amended (Alpha Entry → ALPHA-002)
+- Living-doc consistency pass; Alpha V2 sequencing amended
 - Item catalogs: see `docs/alpha/`
 
 ---

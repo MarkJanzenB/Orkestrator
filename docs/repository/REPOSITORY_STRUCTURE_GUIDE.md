@@ -27,11 +27,11 @@ Orkestrator/
 | Path | Role | Living? |
 |------|------|---------|
 | `docs/ARCHITECTURE.md`, `CONSTITUTION.md`, `PHILOSOPHY.md` | Core canon | Amend via ADR/mission |
-| `docs/ADR/`, `docs/ARCHITECTURE_DECISION_RECORDS/` | ADRs (dual folders — historical) | Append-only preferred |
-| `docs/releases/` | MVP freeze pack | Historical + pointer updates OK |
-| `docs/validation/` | EC-VALIDATION-01 evidence | Historical |
-| `docs/alpha/` | Alpha plan SoT | Living for Alpha |
-| `docs/repository/` | Repo foundation (this pack) | Living |
+| `docs/alpha/` | Alpha plan SoT + entry guide | Living for Alpha |
+| `docs/governance/` | Contribution workflow | Living |
+| `docs/adr/` | Alpha/governance ADRs | Append-only |
+| `docs/ADR/`, `docs/ARCHITECTURE_DECISION_RECORDS/` | MVP/hardening ADRs (dual folders — historical) | Append-only preferred |
+| `docs/repository/` | Repo foundation (ALPHA-001 pack) | Living |
 | `docs/hardening/`, `docs/qa/`, `docs/waaagh/` | Mission evidence | Historical |
 | Root `SESSION_*`, `SPRINT_CLOSURE.md` | Handoff snapshots | **Historical** — do not rewrite |
 

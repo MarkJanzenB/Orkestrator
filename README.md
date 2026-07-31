@@ -2,7 +2,7 @@
 
 Deterministic runtime that orchestrates interchangeable AI providers through **role contracts** and **ACP** (propose → validate → execute).
 
-> **Status:** MVP complete (`v0.1.0-MVP`) · Alpha planning complete · Repository foundation (ALPHA-001) complete · Next: ALPHA-002 (await CTO)
+> **Status:** MVP complete (`v0.1.0-MVP`) · ALPHA-000…002 complete · Next: ALPHA-003 product entry (await CTO)
 
 > MVP question: Can a deterministic runtime successfully orchestrate multiple interchangeable AI providers through role contracts while remaining provider-agnostic?
 
@@ -40,7 +40,11 @@ CLI status lines use Orky wording. Protocol and logs stay professional/ACP.
 
 | Doc | Role |
 |-----|------|
+| [`docs/alpha/ALPHA_ENTRY_GUIDE.md`](docs/alpha/ALPHA_ENTRY_GUIDE.md) | Alpha phase governance |
+| [`docs/governance/CONTRIBUTION_WORKFLOW.md`](docs/governance/CONTRIBUTION_WORKFLOW.md) | Mission workflow / DoD / STOP |
 | [`docs/alpha/`](docs/alpha/) | Alpha roadmap SoT |
 | [`docs/repository/`](docs/repository/) | Repo audit & structure |
+| [`docs/adr/ADR-ALPHA-01-milestone-renumbering.md`](docs/adr/ADR-ALPHA-01-milestone-renumbering.md) | Milestone ID history |
 | [`docs/releases/`](docs/releases/) | MVP freeze pack |
 | [`CHANGELOG.md`](CHANGELOG.md) | History |
+| [`PROJECT_STATE.md`](PROJECT_STATE.md) | Living engineering status |

@@ -19,7 +19,7 @@ Item IDs from root `ALPHA_ROADMAP.md` / `BACKLOG.md`.
 
 **Why this bucket exists:** Certification said READY WITH LIMITATIONS. P0 turns limitations into **policy**, not tribal knowledge.
 
-**Milestone:** ALPHA-002 (was planned as ALPHA-001 before repo-foundation mission)
+**Milestone:** ALPHA-003 (product Alpha Entry; governance was ALPHA-002)
 
 ---
 
@@ -82,9 +82,9 @@ Item IDs from root `ALPHA_ROADMAP.md` / `BACKLOG.md`.
 
 | Priority | Default milestones |
 |----------|-------------------|
-| P0 | ALPHA-002 (Alpha Entry); foundation was ALPHA-001 |
-| P1 | ALPHA-003, ALPHA-004, ALPHA-005, ALPHA-006 |
-| P2 | ALPHA-007, ALPHA-008, ALPHA-009 |
-| P3 | ALPHA-010, ALPHA-011+ |
+| P0 | ALPHA-003 (product entry); foundation=001; governance=002 |
+| P1 | ALPHA-004, ALPHA-005, ALPHA-006, ALPHA-007 |
+| P2 | ALPHA-008, ALPHA-009, ALPHA-010 |
+| P3 | ALPHA-011, ALPHA-012+ |
 
 Escalate an item only with evidence (incident, cert fail, CTO ask) — not vibes.
