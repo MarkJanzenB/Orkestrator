@@ -70,3 +70,13 @@ ALPHA-000…005 COMPLETE (005 evidence only — Remain Experimental)
 ```
 
 **Next:** CTO review of ALPHA-005 → then ALPHA-006.
+
+---
+
+## 6. CTO gate
+
+| Gate | Required |
+|------|----------|
+| Approve each mission order | Before implementation |
+| ADR for frozen-surface change | Before PC/XC/admission/contracts edits |
+| Provider classification change | Checklist + workflow + CTO (not done in ALPHA-005) |

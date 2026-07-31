@@ -505,18 +505,18 @@ No formal `TODO` tracker file in repo. Outstanding items = Deferred Work + Recom
 
 ## 25. Recommended Next Phase
 
-**ALPHA-004 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA004_FINAL_REPORT.md`, then **ALPHA-005** (first checklist-backed provider cert expansion).
+**ALPHA-005 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA005_FINAL_REPORT.md`, then **ALPHA-006** (DX & configuration) — or live re-canary when Experimental crews are healthy.
 
-**(Recommendation)** No Supported promotion without filled checklist + CTO approval.
+**(Recommendation)** Do not edit classification tables until a packet with E5 Pass is CTO-approved.
 
 ---
 
 ## 26. Roadmap
 
-**Canonical:** `docs/alpha/ALPHA_ROADMAP_V2.md` · **Cert framework:** `docs/provider/`  
+**Canonical:** `docs/alpha/ALPHA_ROADMAP_V2.md` · **Cert:** `docs/provider/` + `certifications/`  
 **Operator / policy:** `ALPHA_OPERATOR_GUIDE.md` · `ALPHA_PRODUCT_ENTRY_POLICY.md`
 
-Sequence: `000–004 COMPLETE` → **005 cert expansion** → 006+ per V2.
+Sequence: `000–005 COMPLETE` → **006 DX** → 007+ per V2.
 
 ---
 
@@ -554,11 +554,11 @@ See SPRINT_CLOSURE. Core: name trust boundaries; adversarial QA before “archit
 
 ### Current repository state
 
-Hardened Python MVP + full docs + `docs/alpha/` planning pack. Tests green at cert (48). No git. Ephemeral run dirs and `docs/waaagh/` present.
+Hardened Python MVP + Alpha docs through ALPHA-005 cert campaign. Tests green (48). Git on `main` with tag `v0.1.0-MVP`.
 
 ### Current project maturity
 
-MVP complete; Alpha planning complete. Not Alpha implementation. Not production.
+MVP complete; Alpha governance + operator policy + cert framework + first evidence campaign complete. Not production. No Experimental promotions.
 
 ### Recommended first task
 
