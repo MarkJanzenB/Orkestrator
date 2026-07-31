@@ -1,14 +1,14 @@
 # PROJECT_STATE.md
 
 **Canonical engineering save file — AgentOS / Orkestrator**  
-**As of:** 2026-07-31 (ALPHA-012 — Session retention & GC)  
+**As of:** 2026-07-31 (ARCH-001 — Runtime Authority Principle documented)  
 **Audience:** Engineers with zero prior conversation context  
 
-> **Milestone:** **MVP COMPLETE** · **ALPHA-000…012 COMPLETE** · **AWAITING CTO → ALPHA-013**  
-> **ALPHA-012:** Local retention + deterministic GC — freeze assessment ALL NO  
+> **Milestone:** **MVP COMPLETE** · **ALPHA-000…012 COMPLETE** · **ARCH-001 COMPLETE** · **AWAITING CTO**  
+> **ARCH-001:** Runtime Authority + architectural lessons — **docs only**; freeze held  
 > **Git:** `main` · tag `v0.1.0-MVP`  
-> **Next:** CTO review of ALPHA-012. **STOP** before ALPHA-013.  
-> **pytest:** 76 passed
+> **Next:** CTO review of `docs/architecture/ARCH001_FINAL_REPORT.md`. **STOP**.  
+> **pytest:** 76 passed (runtime unchanged)
 
 ---
 
@@ -101,6 +101,7 @@ MVP answer with mocks: **yes** on happy path. Adversarial gaps found then harden
 | **Packaging (ALPHA-010)** | **COMPLETE** — `PACKAGING_GUIDE.md` + `ork --version`; runtime unchanged |
 | **Audit export (ALPHA-011)** | **COMPLETE** — redacted `orkestrator.audit.v1` packs; assessment ALL NO |
 | **Retention/GC (ALPHA-012)** | **COMPLETE** — `retention.json` + `ork gc`; assessment ALL NO |
+| **Runtime Authority (ARCH-001)** | **COMPLETE** — docs only; `docs/architecture/` |
 | **Hard cancel (ALPHA-008)** | **NOT STARTED** — **STOP** until CTO approves |
 
 Alpha readiness decision on file: **READY FOR ALPHA WITH LIMITATIONS** (`docs/validation/ALPHA_READINESS_REPORT.md`).  
@@ -512,7 +513,7 @@ No formal `TODO` tracker file in repo. Outstanding items = Deferred Work + Recom
 
 ## 25. Recommended Next Phase
 
-**ALPHA-012 COMPLETE.** Next: **CTO review** of `docs/alpha/ALPHA012_FINAL_REPORT.md`, then **ALPHA-013**.
+**ARCH-001 COMPLETE** (docs). Next: **CTO review** of `docs/architecture/ARCH001_FINAL_REPORT.md`. No runtime follow-up from this mission.
 
 ---
 
@@ -620,4 +621,4 @@ Alpha includes **bounded REVISE→Foreman replan** without thawing PC/XC/validat
 
 **Milestone classification:** **MVP COMPLETE** · **ALPHA-000…007 COMPLETE** · **AWAITING CTO FOR ALPHA-008**.
 
-**Handoff:** ALPHA-012 closed. **STOP** before ALPHA-013 until CTO approval.
+**Handoff:** ARCH-001 closed (documentation). **STOP** — await CTO before any next mission.

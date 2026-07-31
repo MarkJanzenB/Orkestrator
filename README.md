@@ -42,6 +42,9 @@ CLI status lines use Orky wording. Protocol and logs stay professional/ACP.
 
 | Doc | Role |
 |-----|------|
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | MVP architecture |
+| [`docs/architecture/RUNTIME_AUTHORITY_PRINCIPLE.md`](docs/architecture/RUNTIME_AUTHORITY_PRINCIPLE.md) | Runtime owns reality |
+| [`docs/architecture/ARCHITECTURAL_LESSONS.md`](docs/architecture/ARCHITECTURAL_LESSONS.md) | Cross-project lessons (ARCH-001) |
 | [`docs/releases/PACKAGING_GUIDE.md`](docs/releases/PACKAGING_GUIDE.md) | Install / package / version map |
 | [`docs/provider/ALPHA005_CERTIFICATION_SUMMARY.md`](docs/provider/ALPHA005_CERTIFICATION_SUMMARY.md) | First cert campaign results (advisory) |
 | [`docs/provider/PROVIDER_CERTIFICATION_STANDARD.md`](docs/provider/PROVIDER_CERTIFICATION_STANDARD.md) | How crews get promoted/demoted |

@@ -27,6 +27,15 @@ This document describes the **MVP architecture** of Orkestrator (AgentOS): a det
 
 ## Design principles
 
+### Runtime Authority Principle
+
+**The Runtime owns reality. Workers only propose.**
+
+Lifecycle, execution, persistence, side effects, validation, and final Job decisions are Runtime-owned. Providers and AI systems may propose artifacts and plans; only Runtime commits state.
+
+Canonical statement: [`architecture/RUNTIME_AUTHORITY_PRINCIPLE.md`](architecture/RUNTIME_AUTHORITY_PRINCIPLE.md).  
+Cross-project lessons: [`architecture/ARCHITECTURAL_LESSONS.md`](architecture/ARCHITECTURAL_LESSONS.md).
+
 ### Propose → validate → execute
 
 All control-plane changes follow one pipeline:
@@ -484,6 +493,8 @@ See [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md) and [NEXT_STEPS.md](NEXT_STEPS.
 
 | Document | Contents |
 |----------|----------|
+| [architecture/RUNTIME_AUTHORITY_PRINCIPLE.md](architecture/RUNTIME_AUTHORITY_PRINCIPLE.md) | Runtime owns reality; workers propose |
+| [architecture/ARCHITECTURAL_LESSONS.md](architecture/ARCHITECTURAL_LESSONS.md) | Transferable / rejected patterns (ARCH-001) |
 | [CONSTITUTION.md](CONSTITUTION.md) | Immutable rules and naming |
 | [PHILOSOPHY.md](PHILOSOPHY.md) | Why the architecture exists |
 | [ACP-MVP.md](ACP-MVP.md) | ACP types and admission detail |

@@ -8,6 +8,12 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 ## [Unreleased]
 
+### ARCH-001 — Runtime Authority Principle & architectural lessons
+
+- `docs/architecture/RUNTIME_AUTHORITY_PRINCIPLE.md`
+- `docs/architecture/ARCHITECTURAL_LESSONS.md` (from ARCH-RECON-001)
+- Navigation pointers only; **no runtime changes**
+
 ### ALPHA-012 — Session retention & garbage collection
 
 - `orkestrator.retention` + `ork retention` / `ork gc` (dry-run default)

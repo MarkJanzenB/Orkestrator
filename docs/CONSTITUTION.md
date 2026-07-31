@@ -12,12 +12,15 @@ This document is the governing charter for AgentOS (product) and Orkestrator (ru
 
 AgentOS is an **operating system for intelligent work** — not another AI assistant. The WarBoss commands. The Orkestrator coordinates. Workers propose; the kernel commits.
 
-For the reasoning behind these rules, see [PHILOSOPHY.md](PHILOSOPHY.md).
+**Runtime Authority Principle:** Runtime owns lifecycle, execution, persistence, side effects, validation, and final decisions — see [`architecture/RUNTIME_AUTHORITY_PRINCIPLE.md`](architecture/RUNTIME_AUTHORITY_PRINCIPLE.md).
+
+For the reasoning behind these rules, see [PHILOSOPHY.md](PHILOSOPHY.md). Cross-system lessons: [`architecture/ARCHITECTURAL_LESSONS.md`](architecture/ARCHITECTURAL_LESSONS.md).
 
 ---
 
 ## Core Principles
 
+0. **Runtime Authority** — Orkestrator owns reality; workers only propose ([`architecture/RUNTIME_AUTHORITY_PRINCIPLE.md`](architecture/RUNTIME_AUTHORITY_PRINCIPLE.md)).
 1. **OS, not assistant** — AgentOS schedules, routes, validates, and persists. It does not produce deliverables.
 2. **Dumb kernel, smart workers** — Deterministic Orkestrator; reasoning belongs to Foreman, Meks, Crews, and Brains.
 3. **Propose → validate → execute** — No untrusted party mutates authoritative state. All AI output is a proposal until admitted.

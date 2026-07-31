@@ -27,6 +27,7 @@ Orkestrator/
 | Path | Role | Living? |
 |------|------|---------|
 | `docs/ARCHITECTURE.md`, `CONSTITUTION.md`, `PHILOSOPHY.md` | Core canon | Amend via ADR/mission |
+| `docs/architecture/` | Runtime Authority + lessons (ARCH-001) | Living reference |
 | `docs/alpha/` | Alpha plan SoT + entry guide | Living for Alpha |
 | `docs/configuration/` | CLI/env configuration reference (ALPHA-006) | Living |
 | `docs/provider/` | Provider certification framework (ALPHA-004) | Living |

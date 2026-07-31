@@ -10,6 +10,7 @@
 | Surface | Do not |
 |---------|--------|
 | Propose → validate → execute | Invert or let providers execute kernel state |
+| Runtime Authority Principle | Let workers own lifecycle, persistence, or final decisions (`docs/architecture/RUNTIME_AUTHORITY_PRINCIPLE.md`) |
 | PC-1.0 | Rewrite contract; add kernel provider switches |
 | XC-1.0 | Silent lifecycle changes |
 | `admit_proposal` identity bind | Bypass for “DX” |
@@ -66,7 +67,9 @@
 
 ## 8. Explicit non-goals until CTO opens them
 
-Enterprise multi-user, GUI-as-default, plugin marketplace, OS sandbox, nested Foremen, Workshop Brains store, job queue/parallel Meks.
+Enterprise multi-user, GUI-as-default, plugin marketplace, OS sandbox, nested Foremen, Workshop Brains store, job queue/parallel Meks, mid-adapter hard kill / process preempt (needs ADR if process model changes), thawing PC/XC for convenience.
+
+Rejected patterns (god modules, infinite retry, domain DB as kernel state, UI-as-runtime, domain pipelines in the kernel): see [`docs/architecture/ARCHITECTURAL_LESSONS.md`](../architecture/ARCHITECTURAL_LESSONS.md).
 
 ## 9. When stuck
 
