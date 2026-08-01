@@ -204,4 +204,4 @@ Queue/parallel, enterprise, process-supervision ADR, TUI, DR-* — explicit CTO 
 
 ## Order (summary)
 
-`000 → 013` COMPLETE (+ ARCH-001/002) → **BETA-HARDENING-01** COMPLETE → **BETA-HARDENING-02** (await CTO) · ALPHA-014 deferred · PyPI deferred · no daemon GC
+`000 → 013` COMPLETE (+ ARCH-001/002) → **BETA-HARDENING-01/02** COMPLETE → **BETA-HARDENING-03** (await CTO) · ALPHA-014 deferred · PyPI deferred · no daemon GC

@@ -8,6 +8,13 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 ## [Unreleased]
 
+### BETA-HARDENING-02 — Runtime resilience & failure injection
+
+- Combo regressions: REVISE/cancel/export/retention/malformed ACP/corrupt timeline
+- Doctor corrupt reason codes + summary; timeline fail-closed on export
+- Mock test hook `__EMPTY_DEVELOPER__` (fail closed)
+- `docs/beta/BETA_HARDENING_02_CONVERGENCE_REPORT.md`
+
 ### BETA-HARDENING-01 — Doctor integrity & export validation
 
 - `ork doctor` severity ok/warn/fail (exit 0/1/2), corrupt job scan, status counts

@@ -50,16 +50,44 @@ def _redact_string(text: str) -> str:
     return text
 
 
+# Deterministic operator-facing validation phrases (fail closed — never silent repair).
+ERR_SNAPSHOT_NOT_OBJECT = "job snapshot must be a JSON object"
+ERR_SNAPSHOT_MISSING_ID = "job snapshot missing id"
+ERR_SNAPSHOT_MISSING_STATUS = "job snapshot missing status"
+ERR_TIMELINE_NOT_LIST = "job snapshot timeline must be a list"
+ERR_TIMELINE_ENTRY = "job snapshot timeline entry invalid"
+
+
+def require_timeline_entries(timeline: Any) -> list[Any]:
+    """Fail closed on corrupt timeline shape. Does not invent or repair entries."""
+    if timeline is None:
+        return []
+    if not isinstance(timeline, list):
+        raise ValueError(ERR_TIMELINE_NOT_LIST)
+    for i, entry in enumerate(timeline):
+        if not isinstance(entry, dict):
+            raise ValueError(f"{ERR_TIMELINE_ENTRY}: [{i}] not an object")
+        stage = entry.get("stage")
+        event = entry.get("event")
+        if not isinstance(stage, str) or not stage.strip():
+            raise ValueError(f"{ERR_TIMELINE_ENTRY}: [{i}] missing stage")
+        if not isinstance(event, str) or not event.strip():
+            raise ValueError(f"{ERR_TIMELINE_ENTRY}: [{i}] missing event")
+    return timeline
+
+
 def require_exportable_snapshot(snapshot: dict[str, Any]) -> None:
     """Fail closed if a Job snapshot cannot form a trustworthy audit pack."""
     if not isinstance(snapshot, dict):
-        raise ValueError("job snapshot must be a JSON object")
+        raise ValueError(ERR_SNAPSHOT_NOT_OBJECT)
     jid = snapshot.get("id")
     status = snapshot.get("status")
     if not isinstance(jid, str) or not jid.strip():
-        raise ValueError("job snapshot missing id")
+        raise ValueError(ERR_SNAPSHOT_MISSING_ID)
     if not isinstance(status, str) or not status.strip():
-        raise ValueError("job snapshot missing status")
+        raise ValueError(ERR_SNAPSHOT_MISSING_STATUS)
+    if "timeline" in snapshot:
+        require_timeline_entries(snapshot.get("timeline"))
 
 
 def validate_audit_pack(pack: dict[str, Any]) -> None:
@@ -78,10 +106,9 @@ def validate_audit_pack(pack: dict[str, Any]) -> None:
     for key in ("outcome", "validation", "retries"):
         if not isinstance(pack.get(key), dict):
             raise ValueError(f"audit pack missing {key} object")
-    if not isinstance(pack.get("timeline"), list):
-        raise ValueError("audit pack timeline must be a list")
     if "cancellation" not in pack:
         raise ValueError("audit pack missing cancellation field")
+    require_timeline_entries(pack.get("timeline"))
 
 
 def build_audit_export(snapshot: dict[str, Any]) -> dict[str, Any]:
@@ -120,7 +147,7 @@ def build_audit_export(snapshot: dict[str, Any]) -> dict[str, Any]:
             "retry_budget": budget.get("retry"),
         },
         "cancellation": cancel,
-        "timeline": list(snapshot.get("timeline") or []),
+        "timeline": list(require_timeline_entries(snapshot.get("timeline"))),
     }
     out = redact(pack)
     validate_audit_pack(out)

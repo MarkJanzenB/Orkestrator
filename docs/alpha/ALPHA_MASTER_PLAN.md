@@ -2,7 +2,7 @@
 
 **Mission:** ALPHA-000 · Alpha Planning & Product Architecture  
 **Product:** AgentOS / Orkestrator · **Intent version:** v0.1.0-MVP → Alpha  
-**Status:** PLANNING COMPLETE · ALPHA-001…013 COMPLETE · ARCH-001/002 COMPLETE · BETA-HARDENING-01 COMPLETE · next BETA-HARDENING-02 (CTO)  
+**Status:** PLANNING COMPLETE · ALPHA-001…013 COMPLETE · ARCH-001/002 COMPLETE · BETA-HARDENING-01/02 COMPLETE · next BETA-HARDENING-03 (CTO)  
 **Architecture:** FROZEN (PC-1.0 · XC-1.0 · propose→validate→execute)  
 **Runtime Authority:** `docs/architecture/RUNTIME_AUTHORITY_PRINCIPLE.md`  
 **Convergence:** `docs/alpha/ALPHA013_ARCH002_CONVERGENCE_REPORT.md`  
@@ -72,11 +72,11 @@ Ship a **productizable** WarBoss CLI on the certified OpenCode-shaped path, with
 ## 5. Implementation order (summary)
 
 ```
-ALPHA-000…013 COMPLETE · ARCH-001/002 · BETA-HARDENING-01
-  → BETA-HARDENING-02 (CTO) — trust batch, not feature expansion
+ALPHA-000…013 COMPLETE · ARCH-001/002 · BETA-HARDENING-01/02
+  → BETA-HARDENING-03 (CTO) — trust batch, not feature expansion
 ```
 
-**Next:** CTO review of `docs/beta/BETA_HARDENING_01_CONVERGENCE_REPORT.md` → then BETA-HARDENING-02.
+**Next:** CTO review of `docs/beta/BETA_HARDENING_02_CONVERGENCE_REPORT.md` → then BETA-HARDENING-03.
 
 ---
 

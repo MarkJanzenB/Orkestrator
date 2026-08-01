@@ -133,6 +133,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(f"orkestrator: {report['orkestrator_version']}")
             print(f"severity: {report['severity']} (exit={report['exit_code']})")
+            print(f"summary: {report['summary']}")
             print(f"workspace: {report['workspace']} (exists={report['workspace_exists']})")
             print(f"sessions: {report['sessions']}  jobs: {report['jobs']}  corrupt: {report['corrupt_jobs']}")
             print(f"job_status_counts: {report['job_status_counts']}")
@@ -144,6 +145,8 @@ def main(argv: list[str] | None = None) -> int:
             print("certification: false (doctor is readiness, not provider cert)")
             for c in report["checks"]:
                 print(f"  [{c['level']}] {c['code']}: {c['detail']}")
+            for d in report.get("corrupt_job_details") or []:
+                print(f"  [corrupt] {d['reason']}: {d['path']}")
         return int(report["exit_code"])
 
     if args.cmd == "jobs":

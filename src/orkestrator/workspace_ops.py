@@ -56,9 +56,9 @@ def _job_json_paths(workspace: Path) -> list[Path]:
     return out
 
 
-def list_corrupt_jobs(workspace: Path) -> list[str]:
-    """Paths of job JSON that are unreadable or not objects (integrity signal)."""
-    bad: list[str] = []
+def list_corrupt_job_details(workspace: Path) -> list[dict[str, str]]:
+    """Integrity findings: path + reason (no silent repair of Job JSON)."""
+    bad: list[dict[str, str]] = []
     ws = Path(workspace)
     if not ws.is_dir():
         return bad
@@ -66,19 +66,24 @@ def list_corrupt_jobs(workspace: Path) -> list[str]:
         try:
             data = json.loads(jp.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError, UnicodeDecodeError):
-            bad.append(str(jp))
+            bad.append({"path": str(jp), "reason": "json_invalid"})
             continue
         if not isinstance(data, dict):
-            bad.append(str(jp))
+            bad.append({"path": str(jp), "reason": "not_object"})
             continue
         jid = data.get("id")
         status = data.get("status")
         if not isinstance(jid, str) or not jid.strip():
-            bad.append(str(jp))
+            bad.append({"path": str(jp), "reason": "missing_id"})
             continue
         if not isinstance(status, str) or not status.strip():
-            bad.append(str(jp))
+            bad.append({"path": str(jp), "reason": "missing_status"})
     return bad
+
+
+def list_corrupt_jobs(workspace: Path) -> list[str]:
+    """Paths of corrupt job JSON (integrity signal)."""
+    return [d["path"] for d in list_corrupt_job_details(workspace)]
 
 
 def list_jobs(workspace: Path) -> list[JobRecord]:
@@ -161,7 +166,7 @@ def doctor_report(workspace: Path) -> dict[str, Any]:
 
     jobs: list[JobRecord] = []
     sessions_n = 0
-    corrupt: list[str] = []
+    corrupt_details: list[dict[str, str]] = []
     retention: Any = None
 
     if ws.is_dir():
@@ -175,12 +180,14 @@ def doctor_report(workspace: Path) -> dict[str, Any]:
             retention = {"error": str(exc)}
             note("fail", "retention_invalid", str(exc))
         jobs = list_jobs(ws)
-        corrupt = list_corrupt_jobs(ws)
-        if corrupt:
+        corrupt_details = list_corrupt_job_details(ws)
+        if corrupt_details:
+            reasons = sorted({d["reason"] for d in corrupt_details})
             note(
                 "warn",
                 "corrupt_jobs",
-                f"{len(corrupt)} unreadable or incomplete job JSON file(s)",
+                f"{len(corrupt_details)} corrupt job JSON "
+                f"(reasons={','.join(reasons)}); not repaired",
             )
 
     status_counts = dict(Counter(r.status for r in jobs))
@@ -196,6 +203,11 @@ def doctor_report(workspace: Path) -> dict[str, Any]:
         )
 
     exit_code = {"ok": DOCTOR_OK, "warn": DOCTOR_WARN, "fail": DOCTOR_FAIL}[severity]
+    summary = {
+        "ok": "workspace ready (Runtime Authority intact; doctor is not certification)",
+        "warn": "workspace usable with integrity warnings — inspect corrupt_job_details",
+        "fail": "workspace not ready — fix fail checks before trusting ops",
+    }[severity]
     return {
         "orkestrator_version": __version__,
         "workspace": str(ws.resolve()) if ws.exists() else str(ws),
@@ -203,8 +215,9 @@ def doctor_report(workspace: Path) -> dict[str, Any]:
         "sessions": sessions_n,
         "jobs": len(jobs),
         "job_status_counts": status_counts,
-        "corrupt_jobs": len(corrupt),
-        "corrupt_job_paths": corrupt[:20],  # ponytail: cap list; full scan via count
+        "corrupt_jobs": len(corrupt_details),
+        "corrupt_job_paths": [d["path"] for d in corrupt_details[:20]],
+        "corrupt_job_details": corrupt_details[:20],  # ponytail: cap; count is full
         "latest_job_id": jobs[0].job_id if jobs else None,
         "latest_job_status": jobs[0].status if jobs else None,
         "retention": retention,
@@ -213,6 +226,7 @@ def doctor_report(workspace: Path) -> dict[str, Any]:
         "opencode_on_path": opencode,
         "runtime_authority": "Runtime owns reality; workers only propose",
         "severity": severity,
+        "summary": summary,
         "checks": checks,
         "exit_code": exit_code,
         "certification": False,  # doctor ≠ provider certification

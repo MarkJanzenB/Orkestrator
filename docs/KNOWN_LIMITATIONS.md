@@ -37,3 +37,4 @@ Cert-era detail: `docs/validation/KNOWN_LIMITATIONS_UPDATED.md`
 - **Session retention / GC** (ALPHA-012): `{workspace}/retention.json`; `ork gc` dry-run by default; deletes only eligible `sessions/<id>/`; preserves active Jobs and `exports/`.
 - **Workspace inspect** (ALPHA-013): `ork jobs`, `ork doctor`, `ork export latest` — find Jobs without browsing the filesystem.
 - **Beta Hardening-01**: `ork doctor` severity/exit codes + corrupt-job integrity; audit export fail-closed validation (`require_exportable_snapshot` / `validate_audit_pack`).
+- **Beta Hardening-02**: Failure-injection + combo regressions (REVISE/cancel/export/retention/malformed ACP); timeline shape fail-closed; doctor corrupt **reasons** + `summary`. Still **no** mid-adapter hard kill.

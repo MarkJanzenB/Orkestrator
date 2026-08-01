@@ -112,6 +112,9 @@ class MockAlphaAdapter(ProviderAdapter):
         )
 
     def _developer(self, ctx: AdapterContext) -> AdapterResult:
+        # Test hook (BETA-HARDENING-02): empty proposals → Runtime fails closed
+        if "__EMPTY_DEVELOPER__" in ctx.warboss_request:
+            return AdapterResult(proposals=[], notes="injected empty developer")
         plan = ctx.artifacts.get("plan.md", "(no plan)")
         body = (
             f"# Deliverable\n"
