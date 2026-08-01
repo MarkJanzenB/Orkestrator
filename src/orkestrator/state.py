@@ -102,7 +102,7 @@ class Mob:
 
 @dataclass
 class Job:
-    warboss_request: str
+    boss_request: str
     id: str = field(default_factory=lambda: str(uuid4()))
     status: JobStatus = JobStatus.DRAFT
     mob: Mob | None = None
@@ -122,7 +122,7 @@ class Job:
     def to_dict(self) -> dict[str, Any]:
         return {
             "id": self.id,
-            "warboss_request": self.warboss_request,
+            "boss_request": self.boss_request,
             "status": self.status.value,
             "foreman_crew": self.foreman_crew,
             "mob": self.mob.to_dict() if self.mob else None,

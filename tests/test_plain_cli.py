@@ -8,7 +8,7 @@ from orkestrator.workspace_ops import JobRecord
 
 def test_skin_progress_is_plain() -> None:
     assert "Orkestrator is ready" in skin("boot")
-    assert "OI WARBOSS" not in skin("boot")
+    assert "OI BOSS" not in skin("boot")
 
 
 def test_format_doctor_hides_jargon() -> None:
@@ -59,7 +59,7 @@ def test_format_jobs_short_ids() -> None:
         session_id="sess",
         path=__import__("pathlib").Path("."),
         mtime=1.0,
-        warboss_request="Tiny greeting",
+        boss_request="Tiny greeting",
         validation_passed=True,
     )
     text = format_jobs([row])

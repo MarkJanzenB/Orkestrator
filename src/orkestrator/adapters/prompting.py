@@ -9,7 +9,7 @@ def build_prompt(ctx: AdapterContext) -> str:
     role = ctx.role.name
     arts = "\n".join(f"### {k}\n{v[:2000]}" for k, v in sorted(ctx.artifacts.items())) or "(none)"
     base = f"""You are a Crew worker for AgentOS. Role contract name: {role}.
-WarBoss request: {ctx.warboss_request}
+Boss request: {ctx.boss_request}
 Job id: {ctx.job_id}
 Available crews: {", ".join(ctx.available_crews)}
 Existing artifacts:

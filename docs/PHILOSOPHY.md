@@ -1,7 +1,7 @@
 # AgentOS / Orkestrator — Design Philosophy
 
 **Companion to:** [CONSTITUTION.md](CONSTITUTION.md) Rev 2  
-**Audience:** Architects, contributors, and WarBosses who want to understand *why*, not just *what*
+**Audience:** Architects, contributors, and Bosses who want to understand *why*, not just *what*
 
 ---
 
@@ -18,7 +18,7 @@ Most “AI coding tools” are assistants: one model, one chat, one context wind
 | Model decides and acts | Workers propose; kernel commits |
 | One brain does everything | Mob of Meks with role contracts |
 | Failure = try again in chat | Failure = observable escalation ladder |
-| User approves implicitly | WarBoss Boss Check explicitly |
+| User approves implicitly | Boss Boss Check explicitly |
 
 The north star is not “smarter chat.” It is **reliable coordination of unreliable intelligence** under human command.
 
@@ -44,7 +44,7 @@ ADR v1.0 locked minimal kernel intelligence. ADR-Actor-01 **rejected** collapsin
 
 > Native deterministic Orkestrator + optional ephemeral Foreman that **proposes** plans.
 
-Intent classification (L0/L1/L2) is the **only** narrow exception: classify the WarBoss request, never execute the Job.
+Intent classification (L0/L1/L2) is the **only** narrow exception: classify the Boss request, never execute the Job.
 
 ### Foreman is a worker, not a co-kernel
 
@@ -114,7 +114,7 @@ The original “Orkestrator as Actor” proposal used verbs like “becomes,” 
 
 ## 5. Capability Before Brand
 
-WarBosses and developers naturally ask: “Should we use OpenCode or Cursor for this?” AgentOS asks instead: “Which **capability** satisfies this step?”
+Bosses and developers naturally ask: “Should we use OpenCode or Cursor for this?” AgentOS asks instead: “Which **capability** satisfies this step?”
 
 | Question | Answer |
 |----------|--------|
@@ -122,7 +122,7 @@ WarBosses and developers naturally ask: “Should we use OpenCode or Cursor for 
 | Who codes? | Role `developer` on a Crew with `code` capability |
 | Who reviews? | Role `reviewer` on a Crew with `review` capability |
 
-Brand names appear only in adapter registration and WarBoss configuration — never in routing logic.
+Brand names appear only in adapter registration and Boss configuration — never in routing logic.
 
 ### Reference adapters (V1)
 
@@ -158,27 +158,27 @@ A **Shout** is an append-only event: ACP admissions, rejections, state transitio
 
 ---
 
-## 7. Local First, WarBoss in Control
+## 7. Local First, Boss in Control
 
 V1 is deliberately **single-user local CLI**:
 
-- One WarBoss
+- One Boss
 - One workspace
 - One configuration
 - No AgentOS multiplayer networking
 
 This is not a statement that AI must run offline. Crew adapters may call remote APIs. It means **the control plane is yours** — not a shared cloud OS with auth, sync, and conflict resolution.
 
-### WarBoss authority
+### Boss authority
 
-The WarBoss:
+The Boss:
 
 - Issues Jobs (intent)
 - Owns the Workshop
 - Is the final escalation target in the progressive ladder
 - Holds consequential approval via **Boss Check** (Constitutional: interactive tiers; MVP: automated rules)
 
-AgentOS **coordinates**. The WarBoss **decides**.
+AgentOS **coordinates**. The Boss **decides**.
 
 **MVP status:** No interactive Boss Check prompt. Automated validation checks required artifacts + reviewer ACCEPT verdict.
 
@@ -203,7 +203,7 @@ Everything important must be visible:
 - **ACP** — Professional, typed, auditable
 - **Orky skin** — Short, personality, stdout-only
 
-The WarBoss may see “Boss Check... Lookin' at loot.” The Logbook records `validate.result` with structured reasons.
+The Boss may see “Boss Check... Lookin' at loot.” The Logbook records `validate.result` with structured reasons.
 
 ---
 
@@ -216,7 +216,7 @@ AgentOS is designed for a 5-year horizon where today’s providers are tomorrow�
 | Crews / adapters | Propose → validate → execute |
 | Brains (models) | Native deterministic kernel |
 | Bitz (tools) | Role contract enforcement |
-| Foreman prompts / Crew | WarBoss final authority |
+| Foreman prompts / Crew | Boss final authority |
 | Validation engines | ACP admission before commit |
 | Logbook storage backend | Unreliable-worker assumption |
 | Orky skin (or none) | Capability-before-brand routing |
@@ -241,7 +241,7 @@ Orky is inspired by a rough workshop crew: short sentences, strong verbs, Warham
 - Not roleplay that alters behavior
 - Not ACP field names or log kinds
 - Not an excuse to hide errors (failures must still be clear)
-- Not the Orkestrator pretending to be the WarBoss
+- Not the Orkestrator pretending to be the Boss
 
 > The user sees personality. The system sees protocol.
 
@@ -256,7 +256,7 @@ Orky is inspired by a rough workshop crew: short sentences, strong verbs, Warham
 
 | Event | Orky (stdout) | Logbook (professional) |
 |-------|---------------|------------------------|
-| Boot | “OI WARBOSS. Workshop awake.” | `session.start` |
+| Boot | “OI BOSS. Workshop awake.” | `session.start` |
 | Reject | “Foreman shout no fit. Orkestrator say no.” | `acp.reject` + reason |
 | Success | “GOOD. Job done. Loot in Logbook.” | `validate.result` ok=true |
 
@@ -277,12 +277,12 @@ Alternative Crew
   ↓
 Alternative Brain
   ↓
-WarBoss
+Boss
 ```
 
 **Philosophy:** Recover at the cheapest competent layer first. Escalate evidence, not hope. When budgets exhaust, stop — do not loop forever.
 
-**MVP status:** Retry counter + `escalate` ACP only. Peer review actor, alternative Crew/Brain routing, and WarBoss prompt **not implemented**.
+**MVP status:** Retry counter + `escalate` ACP only. Peer review actor, alternative Crew/Brain routing, and Boss prompt **not implemented**.
 
 ---
 
@@ -296,7 +296,7 @@ Without a Foreman, the Orkestrator must either:
 The Foreman is the **ephemeral Job manager** — but architecturally subordinate:
 
 ```
-WarBoss → Orkestrator → Foreman → Mob → Meks → Crew → Brains
+Boss → Orkestrator → Foreman → Mob → Meks → Crew → Brains
 ```
 
 It breaks work into tasks, proposes assignments, tracks progress **as proposals**, requests validation, and reports via ACP. When the Job ends, the Foreman is destroyed. The next Job may use a different Foreman Crew.
@@ -331,7 +331,7 @@ When implementation catches up, update MVP status callouts in CONSTITUTION.md �
 
 ## Closing
 
-AgentOS does not try to be the smartest model in the room. It tries to be the **most trustworthy room** — where unreliable workers can propose, a deterministic kernel can refuse, a WarBoss can command, and every decision leaves a Shout in the Logbook.
+AgentOS does not try to be the smartest model in the room. It tries to be the **most trustworthy room** — where unreliable workers can propose, a deterministic kernel can refuse, a Boss can command, and every decision leaves a Shout in the Logbook.
 
 That is intelligent work with an operating system — not another assistant.
 

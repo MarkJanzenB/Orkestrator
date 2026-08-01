@@ -73,13 +73,13 @@ def test_classic_nl_doctor_then_quit(tmp_path: Path) -> None:
     assert run_tui(workspace=tmp_path, stdin=stdin, stdout=stdout) == 0
     text = stdout.getvalue()
     assert "Workshop check complete" in text or "doctor" in text.lower()
-    assert "Ready, WarBoss" in text
+    assert "Ready, Boss" in text
     assert "→ ork" in text or "doctor" in text
 
 
-def test_splash_ready_warboss() -> None:
+def test_splash_ready_boss() -> None:
     text = render_splash(workspace=Path("."))
-    assert "Ready, WarBoss" in text
+    assert "Ready, Boss" in text
     assert "ORK" in text
     assert "/connect" in text or "Practice Workshop" in text or "No Helper" in text
 

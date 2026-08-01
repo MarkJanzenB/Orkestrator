@@ -18,7 +18,7 @@ from orkestrator.state import Job, Mek, MekStatus, Mob
 
 def test_sec01_correct_role_accepted(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     msg = AcpMessage(
         type=AcpType.MOB_CREATE,
         job_id=job.id,
@@ -34,7 +34,7 @@ def test_sec01_correct_role_accepted(tmp_path: Path):
 
 def test_sec01_missing_identity_rejected(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     msg = AcpMessage(
         type=AcpType.STATUS,
         job_id=job.id,
@@ -54,7 +54,7 @@ def test_sec01_missing_identity_rejected(tmp_path: Path):
 
 def test_comp01_valid_completion_accepted(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     job.mob = Mob(meks=[Mek(role="planner")])
     msg = AcpMessage(
         type=AcpType.MEK_COMPLETE,
@@ -70,7 +70,7 @@ def test_comp01_valid_completion_accepted(tmp_path: Path):
 
 def test_comp01_duplicate_completion_idempotent(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     job.mob = Mob(meks=[Mek(role="planner", status=MekStatus.COMPLETED)])
     msg = AcpMessage(
         type=AcpType.MEK_COMPLETE,
@@ -99,7 +99,7 @@ def test_sec02_absolute_path_rejected(tmp_path: Path):
 
 def test_sec02_valid_artifact(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     msg = AcpMessage(
         type=AcpType.ARTIFACT_REF,
         job_id=job.id,
@@ -115,7 +115,7 @@ def test_sec02_valid_artifact(tmp_path: Path):
 
 def test_sec02_duplicate_artifact_name_rejected(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     first = AcpMessage(
         type=AcpType.ARTIFACT_REF,
         job_id=job.id,
@@ -142,7 +142,7 @@ def test_sec02_duplicate_artifact_name_rejected(tmp_path: Path):
 
 def test_budget_time_exhausted(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     job.budget.time_seconds = 1
     job.started_monotonic = time.monotonic() - 5
     with pytest.raises(AdmissionError, match="time budget"):
@@ -152,7 +152,7 @@ def test_budget_time_exhausted(tmp_path: Path):
 
 def test_budget_token_exhausted(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     job.budget.token = 10
     job.budget.context = 10_000
     msg = AcpMessage(
@@ -190,7 +190,7 @@ def test_life01_session_isolation(tmp_path: Path):
 def test_val01_structured_revise_beats_text(tmp_path: Path):
     from orkestrator.validation.boss import run_boss_check
 
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     job.mob = Mob(
         meks=[
             Mek(role="planner", status=MekStatus.COMPLETED),

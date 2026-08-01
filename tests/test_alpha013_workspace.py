@@ -16,7 +16,7 @@ from orkestrator.workspace_ops import doctor_report, list_jobs, resolve_job_ref
 def test_list_jobs_and_latest_export(tmp_path: Path) -> None:
     ws = tmp_path / "ws"
     rt = OrkestratorRuntime(ws, adapters=default_registry())
-    job = rt.run_job("Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("Build a hello-world CLI for the Boss")
     rt.shutdown()
     rows = list_jobs(ws)
     assert any(r.job_id == job.id for r in rows)
@@ -32,7 +32,7 @@ def test_list_jobs_and_latest_export(tmp_path: Path) -> None:
 def test_doctor_report(tmp_path: Path) -> None:
     ws = tmp_path / "ws"
     rt = OrkestratorRuntime(ws, adapters=default_registry())
-    rt.run_job("Build a hello-world CLI for the WarBoss")
+    rt.run_job("Build a hello-world CLI for the Boss")
     rt.shutdown()
     report = doctor_report(ws)
     assert report["workspace_exists"] is True
@@ -54,7 +54,7 @@ def test_jobs_ordering_deterministic(tmp_path: Path) -> None:
         jid = f"job-{i}"
         jp = d / f"{jid}.json"
         jp.write_text(
-            json.dumps({"id": jid, "status": "completed", "warboss_request": f"req-{i}"}),
+            json.dumps({"id": jid, "status": "completed", "boss_request": f"req-{i}"}),
             encoding="utf-8",
         )
         os.utime(jp, (now - 100 + i * 50, now - 100 + i * 50))

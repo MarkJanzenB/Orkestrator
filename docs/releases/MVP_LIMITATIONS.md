@@ -35,7 +35,7 @@ These limitations are **accepted** for the MVP freeze — not silent debt.
 | Limitation | Impact |
 |------------|--------|
 | No auto-replan on REVISE | Job fails after retry budget; operator may still resubmit | **Alpha:** bounded replan under `Budget.retry` (ALPHA-007) |
-| No interactive WarBoss approval | Automated Boss Check only |
+| No interactive Boss approval | Automated Boss Check only |
 | Session dirs unbounded | Disk growth over time |
 | No Workshop long-term memory | Each session cold |
 | Orky skin English-only | Presentation only |

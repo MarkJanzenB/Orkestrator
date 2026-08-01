@@ -51,7 +51,7 @@ def test_cancel_plus_export_plus_doctor(tmp_path: Path) -> None:
     ws = tmp_path / "ws"
     rt = OrkestratorRuntime(ws, adapters=default_registry())
     rt.request_cancel(reason="preflight")
-    job = rt.run_job("Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("Build a hello-world CLI for the Boss")
     pack = export_job_audit(job)
     rt.shutdown()
     assert job.status == JobStatus.CANCELLED
@@ -69,7 +69,7 @@ def test_cancel_plus_export_plus_doctor(tmp_path: Path) -> None:
 def test_retention_gc_preserves_export(tmp_path: Path) -> None:
     ws = tmp_path / "ws"
     rt = OrkestratorRuntime(ws, adapters=default_registry())
-    job = rt.run_job("Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("Build a hello-world CLI for the Boss")
     rt.shutdown()
     export_path = ws / "exports" / f"{job.id}.json"
     assert cli_main(["--workspace", str(ws), "export", job.id, "-o", str(export_path)]) == 0
@@ -106,7 +106,7 @@ def test_revise_then_cancel_combo(tmp_path: Path) -> None:
 
 def test_empty_developer_fails_closed(tmp_path: Path) -> None:
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=default_registry())
-    job = rt.run_job("__EMPTY_DEVELOPER__ Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("__EMPTY_DEVELOPER__ Build a hello-world CLI for the Boss")
     pack = export_job_audit(job)
     rt.shutdown()
     assert job.status == JobStatus.FAILED
@@ -117,7 +117,7 @@ def test_empty_developer_fails_closed(tmp_path: Path) -> None:
 
 def test_malformed_acp_admission_rejected(tmp_path: Path) -> None:
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=default_registry())
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     bad = AcpMessage(
         type=AcpType.MEK_COMPLETE,
         job_id=job.id,
@@ -173,7 +173,7 @@ def test_corrupt_session_doctor_and_jobs(tmp_path: Path) -> None:
             {
                 "id": "good",
                 "status": "completed",
-                "warboss_request": "ok",
+                "boss_request": "ok",
                 "timeline": [{"ts": "t", "stage": "s", "event": "e"}],
             }
         ),
@@ -195,7 +195,7 @@ def test_corrupt_session_doctor_and_jobs(tmp_path: Path) -> None:
 
 def test_forged_runtime_cannot_commit(tmp_path: Path) -> None:
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=default_registry())
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     forged = AcpMessage(
         type=AcpType.STATUS,
         job_id=job.id,

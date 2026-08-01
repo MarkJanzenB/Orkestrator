@@ -151,7 +151,7 @@ def format_jobs(rows: list[Any]) -> str:
     lines = ["Recent jobs (newest first)", ""]
     for r in rows:
         short = r.job_id[:8] if getattr(r, "job_id", None) else "?"
-        preview = (r.warboss_request or "").replace("\n", " ").strip()
+        preview = (r.boss_request or "").replace("\n", " ").strip()
         if len(preview) > 50:
             preview = preview[:50] + "..."
         lines.append(f"  - {short}...  {status_plain(r.status)}")

@@ -2,7 +2,7 @@
 
 **Provider-agnostic agent orchestration**
 
-Orkestrator is a WarBoss CLI / TUI that coordinates interchangeable AI helpers (OpenCode, Claude Code, Cursor, Ollama, …). Helpers propose. Orkestrator validates and saves. You stay in control.
+Orkestrator is a Boss CLI / TUI that coordinates interchangeable AI helpers (OpenCode, Claude Code, Cursor, Ollama, …). Helpers propose. Orkestrator validates and saves. You stay in control.
 
 > **Status:** MVP · Production Readiness  
 > **Default helper:** OpenCode (Supported pair) — other providers via `ork connect <name>` or role flags  

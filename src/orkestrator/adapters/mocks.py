@@ -84,8 +84,8 @@ class MockAlphaAdapter(ProviderAdapter):
     def _planner(self, ctx: AdapterContext) -> AdapterResult:
         body = (
             f"# Plan\n"
-            f"Request: {ctx.warboss_request}\n\n"
-            f"1. Clarify acceptance: greets WarBoss.\n"
+            f"Request: {ctx.boss_request}\n\n"
+            f"1. Clarify acceptance: greets Boss.\n"
             f"2. Implement minimal deliverable.\n"
             f"3. Self-check output.\n"
             f"Crew: {self.name}\n"
@@ -113,15 +113,15 @@ class MockAlphaAdapter(ProviderAdapter):
 
     def _developer(self, ctx: AdapterContext) -> AdapterResult:
         # Test hook (BETA-HARDENING-02): empty proposals → Runtime fails closed
-        if "__EMPTY_DEVELOPER__" in ctx.warboss_request:
+        if "__EMPTY_DEVELOPER__" in ctx.boss_request:
             return AdapterResult(proposals=[], notes="injected empty developer")
         plan = ctx.artifacts.get("plan.md", "(no plan)")
         body = (
             f"# Deliverable\n"
             f"```\n"
             f"#!/usr/bin/env python3\n"
-            f"print('OI WARBOSS.')\n"
-            f"print({ctx.warboss_request!r})\n"
+            f"print('OI BOSS.')\n"
+            f"print({ctx.boss_request!r})\n"
             f"```\n\n"
             f"Based on plan excerpt:\n{plan[:240]}\n"
             f"Crew: {self.name}\n"
@@ -152,9 +152,9 @@ class MockAlphaAdapter(ProviderAdapter):
         has_del = "deliverable.md" in ctx.artifacts
         replan_cycle = int(ctx.extras.get("replan_cycle") or 0)
         # Test hooks (ALPHA-007): force REVISE paths without changing production defaults
-        if "__ALWAYS_REVISE__" in ctx.warboss_request:
+        if "__ALWAYS_REVISE__" in ctx.boss_request:
             ok = False
-        elif "__REVISE_ONCE__" in ctx.warboss_request and replan_cycle == 0:
+        elif "__REVISE_ONCE__" in ctx.boss_request and replan_cycle == 0:
             ok = False
         else:
             ok = has_plan and has_del

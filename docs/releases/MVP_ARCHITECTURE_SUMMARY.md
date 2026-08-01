@@ -12,7 +12,7 @@
 ## Control plane
 
 ```
-WarBoss (CLI)
+Boss (CLI)
   → OrkestratorRuntime
       → Foreman Crew (adapter) proposes ACP
       → admit_proposal(expected_role=…)  # identity stamp + schema/semantic

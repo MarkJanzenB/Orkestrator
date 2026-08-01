@@ -30,10 +30,10 @@ ork --workspace ./.orkestrator-dev practice
 
 ## 2. Practice Workshop (offline / no Connected Helper)
 
-Custom WarBoss request on workshop mocks (does not use live backends):
+Custom Boss request on workshop mocks (does not use live backends):
 
 ```bash
-ork --registry mock run "Build a hello-world CLI that greets the WarBoss" \
+ork --registry mock run "Build a hello-world CLI that greets the Boss" \
   --json
 ```
 
@@ -65,7 +65,7 @@ ork doctor
 ork crews --registry real
 ork connect opencode
 
-ork --registry real run "Tiny greeting for the WarBoss" --json
+ork --registry real run "Tiny greeting for the Boss" --json
 ```
 
 `ork connect` writes `./.orkestrator/helpers.json`. Subsequent runs omit role flags:
@@ -79,7 +79,7 @@ Cert-shaped composition matches EC-VALIDATION-01 Crew A class (foreman/planner/r
 Alternate (one-shot, no `helpers.json`):
 
 ```bash
-ork --registry real run "Tiny greeting for the WarBoss" \
+ork --registry real run "Tiny greeting for the Boss" \
   --foreman opencode \
   --planner opencode \
   --developer opencode-alt \

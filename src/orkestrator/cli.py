@@ -1,4 +1,4 @@
-"""CLI — WarBoss interface (Orky skin on stdout)."""
+"""CLI — Boss interface (Orky skin on stdout)."""
 
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ notes:
   Advanced (CI/offline): ork practice
   --registry and --workspace may appear before or after the command.
   --json keeps the technical dump; default output is plain language.
-  ork tui is a WarBoss skin only — it drives CLI commands; Runtime still owns Jobs.
+  ork tui is a Boss skin only — it drives CLI commands; Runtime still owns Jobs.
   First time? ork bootstrap   or   ork onboard
 """
 
@@ -76,7 +76,7 @@ def _add_global_flags(p: argparse.ArgumentParser) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="Orkestrator",
-        description="Orkestrator — WarBoss CLI (command shortcut: ork)",
+        description="Orkestrator — Boss CLI (command shortcut: ork)",
         epilog=_EPILOG,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -102,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:
 
     run_p = sub.add_parser("run", help="Submit a Job", epilog=_EPILOG, formatter_class=argparse.RawDescriptionHelpFormatter)
     _add_global_flags(run_p)
-    run_p.add_argument("request", nargs="+", help="WarBoss request text")
+    run_p.add_argument("request", nargs="+", help="Boss request text")
     run_p.add_argument(
         "--foreman",
         default=None,
@@ -435,7 +435,7 @@ def main(argv: list[str] | None = None) -> int:
         except (OSError, ValueError, json.JSONDecodeError) as exc:
             print(f"retry failed: {exc}", file=sys.stderr)
             return 1
-        req = (snap.get("warboss_request") or "").strip()
+        req = (snap.get("boss_request") or snap.get("warboss_request") or "").strip()
         if not req:
             print("retry failed: prior Job has empty request", file=sys.stderr)
             return 2
@@ -457,7 +457,7 @@ def main(argv: list[str] | None = None) -> int:
         from orkestrator.helpers import PRACTICE_ROLES, enable_practice_workshop
 
         request = (
-            "Build a hello-world CLI that greets the WarBoss and prints the request."
+            "Build a hello-world CLI that greets the Boss and prints the request."
         )
         enable_practice_workshop(args.workspace)
         print("Practice Workshop — offline Job with workshop helpers (not live AI).\n")

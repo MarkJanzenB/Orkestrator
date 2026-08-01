@@ -32,7 +32,7 @@ def test_mvp_happy_path(tmp_path: Path):
         },
         on_skin=skins.append,
     )
-    job = rt.run_job("Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("Build a hello-world CLI for the Boss")
     rt.shutdown()
 
     assert job.status == JobStatus.COMPLETED
@@ -72,7 +72,7 @@ def test_reject_illegal_foreman_proposal(tmp_path: Path):
     from orkestrator.state import Job
 
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     bad = AcpMessage(
         type=AcpType.ARTIFACT_REF,  # foreman may not propose artifacts in MVP allow-list
         job_id=job.id,

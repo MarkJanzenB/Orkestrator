@@ -23,7 +23,7 @@ Canonical list for operators and contributors. See also `docs/releases/MVP_LIMIT
 - No Job queue / parallel Meks (ADR-DEFER-01)
 - Session directories unbounded until operator configures retention (ALPHA-012: `ork retention` / `ork gc`; default retain-all)
 - No Workshop long-term memory across sessions
-- No interactive WarBoss approval prompt
+- No interactive Boss approval prompt
 - Orky skin = English templates only
 - ACP = JSON dicts, no schema versioning field
 - Cost budget deferred; token meters = UTF-8 byte proxy (estimate)
@@ -40,7 +40,7 @@ Canonical list for operators and contributors. See also `docs/releases/MVP_LIMIT
 - **Beta Hardening-02**: Failure-injection + combo regressions (REVISE/cancel/export/retention/malformed ACP); timeline shape fail-closed; doctor corrupt **reasons** + `summary`. Still **no** mid-adapter hard kill.
 - **Beta Hardening-03**: Operator UX only — Detected≠selected honesty, dual `--registry`/`--workspace` flag order, help/recipes/glossary. No Runtime/PC/XC thaw. Still **no** silent OpenCode auto-default.
 - **Beta Hardening-04**: Live evidence review (Supported pair); operator-guide drift fixed (GC exists; plain Timeline events); ops-loop tip after Job. Still **no** mid-adapter hard kill / auto-default.
-- **ARCH-003**: `ork tui` WarBoss skin (splash + chat) → CLI only; multi-pane panels deferred. Still **no** TUI-owned Jobs.
+- **ARCH-003**: `ork tui` Boss skin (splash + chat) → CLI only; multi-pane panels deferred. Still **no** TUI-owned Jobs.
 - **Beta Hardening-05 + ARCH-004**: Malformed retention fail-closed on CLI; Orkiness Design System; TUI wireframes + `/palette`. Still **no** multi-pane implementation / Runtime thaw.
 - **PRODUCT-POLISH-01 + ARCH-005**: Product principles; TUI `/onboard`; docs/product + docs/ux; Level 2 renamed Normal. Still **no** Runtime thaw / auto-default / multi-pane impl.
 - **PRODUCT-TRANSITION-01**: Production-first path (`ork doctor` first; Practice Mode fallback). Mocks retained for tests/CI. Still **no** Runtime thaw.

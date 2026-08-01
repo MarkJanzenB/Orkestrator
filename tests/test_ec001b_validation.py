@@ -83,7 +83,7 @@ def test_role_semantic_blocks_developer_escalate():
 
 
 def test_boss_check_structured_verdict_overrides_text_spoof():
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     job.mob = Mob(
         meks=[
             Mek(role="planner", status=MekStatus.COMPLETED),
@@ -103,7 +103,7 @@ def test_boss_check_structured_verdict_overrides_text_spoof():
 
 
 def test_boss_check_text_fallback_still_works():
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     job.mob = Mob(
         meks=[
             Mek(role="planner", status=MekStatus.COMPLETED),
@@ -122,7 +122,7 @@ def test_boss_check_text_fallback_still_works():
 
 def test_runtime_admits_schema_failure(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     bad = AcpMessage(
         type=AcpType.MEK_COMPLETE,
         job_id=job.id,
@@ -148,7 +148,7 @@ def test_happy_path_still_green_with_framework(tmp_path: Path):
 
 
 def test_artifacts_validator_empty():
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     job.artifacts = {"plan.md": " ", "deliverable.md": "x", "review.md": "x"}
     r = JobArtifactsValidator().validate(ValidationContext(job=job))
     assert r.ok is False

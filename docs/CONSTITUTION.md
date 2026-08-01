@@ -10,7 +10,7 @@
 
 This document is the governing charter for AgentOS (product) and Orkestrator (runtime kernel). It defines what must remain true across versions, languages, providers, and presentation skins.
 
-AgentOS is an **operating system for intelligent work** — not another AI assistant. The WarBoss commands. The Orkestrator coordinates. Workers propose; the kernel commits.
+AgentOS is an **operating system for intelligent work** — not another AI assistant. The Boss commands. The Orkestrator coordinates. Workers propose; the kernel commits.
 
 **Runtime Authority Principle:** Runtime owns lifecycle, execution, persistence, side effects, validation, and final decisions — see [`architecture/RUNTIME_AUTHORITY_PRINCIPLE.md`](architecture/RUNTIME_AUTHORITY_PRINCIPLE.md).
 
@@ -27,7 +27,7 @@ For the reasoning behind these rules, see [PHILOSOPHY.md](PHILOSOPHY.md). Cross-
 4. **Unreliable workers** — Providers fail, timeout, and malform. The architecture assumes this; recovery is designed in.
 5. **Capability before brand** — Route by capability, never by vendor name.
 6. **Workshops own knowledge** — Durable memory lives in the Workshop/Logbook, not in ephemeral conversation.
-7. **Local first, WarBoss in control** — Single-user local V1; the human owns consequential decisions.
+7. **Local first, Boss in control** — Single-user local V1; the human owns consequential decisions.
 8. **Explicit over implicit** — Every admission, rejection, escalation, and commit is observable and replayable.
 9. **Replace everything except principles** — Providers, Brains, Bitz, skins, validators, and memory backends are swappable.
 10. **ACP everywhere** — Internal control-plane communication uses the Agent Communication Protocol.
@@ -47,7 +47,7 @@ These rules cannot be overridden by configuration, skin, provider, or prompt.
 | I.5 | **Role contracts define allow/forbid; runtime enforces.** Contracts are not suggestions. | MVP |
 | I.6 | **Boss Check is runtime-owned.** Foreman/Meks may request validation; they cannot approve a Job. | ADR v1.0 |
 | I.7 | **Skins change presentation only.** Orky never alters ACP semantics, outcomes, or authority. | ADR v1.0 |
-| I.8 | **No infinite retry.** Escalation consumes budgets; exhaustion escalates to the next tier or WarBoss. | ADR v1.0 |
+| I.8 | **No infinite retry.** Escalation consumes budgets; exhaustion escalates to the next tier or Boss. | ADR v1.0 |
 | I.9 | **Meks do not self-replicate.** Only Orkestrator (and admitted ACP) creates or destroys Meks. | ADR v1.0 |
 | I.10 | **Forbidden phrasing:** “Provider becomes the Orkestrator.” **Required phrasing:** “Runtime delegates planning to a Foreman; Orkestrator remains authoritative.” | ADR-Actor-01A |
 
@@ -62,7 +62,7 @@ The philosophical foundations — why the kernel stays dumb, why workers are ass
 **North star (locked):**
 
 > AgentOS is an operating system for intelligent work — not another AI assistant.  
-> The Orkestrator coordinates. The Foreman manages. The Meks build. The Crews provide capabilities. The Brains reason. The WarBoss remains in command.
+> The Orkestrator coordinates. The Foreman manages. The Meks build. The Crews provide capabilities. The Brains reason. The Boss remains in command.
 
 ---
 
@@ -71,7 +71,7 @@ The philosophical foundations — why the kernel stays dumb, why workers are ass
 ### Authority model
 
 ```
-WarBoss (intent, final say)
+Boss (intent, final say)
     ↓
 CLI (presentation + ACP client)
     ↓
@@ -192,7 +192,7 @@ A **Role Contract** is a behavioral specification: mission, responsibilities, in
 ### Code quality
 
 - **Explicit over clever** — Prefer readable control flow over metaprogramming in the kernel.
-- **Fail observably** — Rejections, unhealthy crews, and budget exhaustion must log Shouts and surface to the WarBoss.
+- **Fail observably** — Rejections, unhealthy crews, and budget exhaustion must log Shouts and surface to the Boss.
 - **Idempotent admission where safe** — Duplicate spawn proposals should not corrupt state.
 - **No silent swallow** — MVP may catch broad exceptions into Job failure; production paths should classify errors.
 
@@ -266,7 +266,7 @@ Orky presentation names are **cosmetic**. ACP, code, logs, and audit trails use 
 
 | Internal (canonical) | Orky presentation | Definition |
 |----------------------|-------------------|------------|
-| User | **WarBoss** | Human operator; intent, orders, final authority |
+| User | **Boss** | Human operator; intent, orders, final authority |
 | Orchestrator Kernel | **Orkestrator** | Deterministic runtime / control plane |
 | AI reasoning module | **Foreman** | Ephemeral per-Job planner; proposes ACP only |
 | Agent / worker role instance | **Mek** | Role-bound worker (e.g. planner, developer, reviewer) |
@@ -275,7 +275,7 @@ Orky presentation names are **cosmetic**. ACP, code, logs, and audit trails use 
 | AI Model | **Brain** | Model inside a Crew |
 | Tool | **Bitz** | Executable tool capability (may be hosted by CLI-Anything) |
 | Project | **Workshop** | Durable project workspace |
-| Task | **Job** | Unit of work from WarBoss request to Boss Check |
+| Task | **Job** | Unit of work from Boss request to Boss Check |
 | Validation | **Boss Check** | Runtime-owned completion gate |
 | Project memory | **Logbook** | Durable audit + artifact index |
 | Event / log entry | **Shout** | Append-only execution event (`shouts.jsonl`) |
@@ -307,7 +307,7 @@ Orky presentation names are **cosmetic**. ACP, code, logs, and audit trails use 
 |-------|----------|
 | Product | Agent Operating System |
 | Interface | CLI-first, single-user local |
-| Users | One WarBoss |
+| Users | One Boss |
 | Protocol | ACP everywhere (internal) |
 | Kernel | Native deterministic Orkestrator |
 | Foreman | Ephemeral per Job |
@@ -336,7 +336,7 @@ Orky presentation names are **cosmetic**. ACP, code, logs, and audit trails use 
 ### Progressive escalation (Constitutional)
 
 ```
-Attempt → Self Retry → Peer Review → Alternative Crew → Alternative Brain → WarBoss
+Attempt → Self Retry → Peer Review → Alternative Crew → Alternative Brain → Boss
 ```
 
 Each stage attempts recovery before escalating. Every stage consumes budget.

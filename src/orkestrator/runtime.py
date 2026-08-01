@@ -172,8 +172,8 @@ class OrkestratorRuntime:
             job.cancel_stage = stage
             raise CancellationError(stage, job.cancel_reason or "user")
 
-    def run_job(self, warboss_request: str) -> Job:
-        job = Job(warboss_request=warboss_request)
+    def run_job(self, boss_request: str) -> Job:
+        job = Job(boss_request=boss_request)
         job.started_monotonic = time.monotonic()
         self._jobs[job.id] = job
         self._active_job_id = job.id
@@ -182,7 +182,7 @@ class OrkestratorRuntime:
         self._timeline(job, stage="job", event="job.created")
         if pending is not None:
             self.request_cancel(job.id, pending)
-        self.logger.shout("job.create", "WarBoss request accepted", job_id=job.id, data=job.to_dict())
+        self.logger.shout("job.create", "Boss request accepted", job_id=job.id, data=job.to_dict())
         self.on_skin(skin("job_start"))
 
         try:
@@ -364,7 +364,7 @@ class OrkestratorRuntime:
         ctx = AdapterContext(
             job_id=job.id,
             role=FOREMAN,
-            warboss_request=job.warboss_request,
+            boss_request=job.boss_request,
             available_crews=tuple(self.adapters.keys()),
             extras=self._adapter_extras(job),
         )
@@ -472,7 +472,7 @@ class OrkestratorRuntime:
             ctx = AdapterContext(
                 job_id=job.id,
                 role=CONTRACTS_BY_NAME[role],
-                warboss_request=job.warboss_request,
+                boss_request=job.boss_request,
                 artifacts=dict(job.artifacts),
                 available_crews=tuple(self.adapters.keys()),
                 extras=self._adapter_extras(job),

@@ -8,6 +8,10 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 ## [Unreleased]
 
+### Naming
+
+- Operator role renamed **WarBoss → Boss** (CLI/TUI copy, docs, `boss_request` field; reads legacy `warboss_request`)
+
 ### Job retry / resume-as-new-Job + UX hotfixes
 
 - `ork bootstrap` / `ork connect --install`: install OpenCode if missing + bind Supported pair
@@ -59,7 +63,7 @@ Format: thematic eras (repo historically without continuous semver tags).
 - Intent mapper: NL → CLI (doctor/jobs/crews/export/demo); ambiguous → clarify
 - Conversational present_result; `/json` keeps engineering dump
 - Slash: /history /workspace /crew /session /settings
-- Startup readiness checkmarks + Ready, WarBoss; status footer (Orkiness Lite)
+- Startup readiness checkmarks + Ready, Boss; status footer (Orkiness Lite)
 - Sidebar deferred
 - Converged: `docs/product/TUI_UX001_ARCH006_CONVERGENCE_REPORT.md`
 
@@ -98,7 +102,7 @@ Format: thematic eras (repo historically without continuous semver tags).
 - TUI: /palette + status tip strip (multi-pane still deferred)
 - Converged: docs/beta/BETA05_ARCH004_CONVERGENCE_REPORT.md
 
-### BETA-HARDENING-04 + ARCH-003 — Live confidence + WarBoss TUI skin
+### BETA-HARDENING-04 + ARCH-003 — Live confidence + Boss TUI skin
 
 - BH-04: live Supported-pair evidence review; operator-loop doc/CLI honesty
 - ARCH-003: `ork tui` splash + chat skin drives CLI only (stdlib; no Runtime ownership)
@@ -184,7 +188,7 @@ Format: thematic eras (repo historically without continuous semver tags).
 
 - `docs/configuration/CONFIGURATION_REFERENCE.md`
 - `docs/configuration/CONFIGURATION_EXAMPLES.md`
-- Terminology: crew / registry mode / workspace / WarBoss request
+- Terminology: crew / registry mode / workspace / Boss request
 - No new config options or runtime changes
 
 ### ALPHA-005 — First Provider Certification Campaign
@@ -279,7 +283,7 @@ Format: thematic eras (repo historically without continuous semver tags).
 - Constitution, Philosophy, Architecture documentation
 - OrkestratorRuntime + ACP + Role Contracts
 - Mock-alpha / mock-beta interchangeability proof
-- CLI `ork` WarBoss interface + Orky skin
+- CLI `ork` Boss interface + Orky skin
 - Foreman → Mob → Meks → Boss Check (text) → persist
 - ADR-MVP-01 mock providers; ADR-MVP-02 Foreman naming
 

@@ -120,7 +120,7 @@ def test_readiness_dashboard_labels() -> None:
     assert "No Helper Configured" in text
     assert "Runtime Health" in text
     assert "Session" in text and "Jobs" in text
-    assert "Ready, WarBoss" in text
+    assert "Ready, Boss" in text
     footer = status_footer(fields, live=False, helper_label="Practice Workshop")
     assert "Helper: Practice Workshop" in footer
     assert "mock-alpha" not in footer
@@ -130,7 +130,7 @@ def test_splash_hides_mock_ids() -> None:
     text = render_splash(workspace=Path("."))
     assert "mock-alpha" not in text
     assert "mock-beta" not in text
-    assert "Ready, WarBoss" in text
+    assert "Ready, Boss" in text
     assert "Workspace" in text
     assert "Runtime Health" in text or "Connected Helper" in text
 

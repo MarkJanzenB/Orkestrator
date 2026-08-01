@@ -29,7 +29,7 @@ False ACCEPT; weak audit; amplifies completion/identity gaps.
 
 ## Alternatives rejected
 
-Regex-only tighten; mandatory WarBoss interactive approval every Job.
+Regex-only tighten; mandatory Boss interactive approval every Job.
 
 ## Migration plan
 

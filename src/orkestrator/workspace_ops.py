@@ -28,7 +28,7 @@ class JobRecord:
     session_id: str
     path: Path
     mtime: float
-    warboss_request: str
+    boss_request: str
     validation_passed: bool | None
 
     def to_dict(self) -> dict[str, Any]:
@@ -38,7 +38,7 @@ class JobRecord:
             "session_id": self.session_id,
             "path": str(self.path),
             "mtime": self.mtime,
-            "warboss_request": self.warboss_request,
+            "boss_request": self.boss_request,
             "validation_passed": self.validation_passed,
         }
 
@@ -112,7 +112,7 @@ def list_jobs(workspace: Path) -> list[JobRecord]:
                 mtime = jp.stat().st_mtime
             except OSError:
                 mtime = sess.mtime
-            req = data.get("warboss_request") or ""
+            req = data.get("boss_request") or data.get("warboss_request") or ""
             if not isinstance(req, str):
                 req = str(req)
             out.append(
@@ -122,7 +122,7 @@ def list_jobs(workspace: Path) -> list[JobRecord]:
                     session_id=sess.session_id,
                     path=jp,
                     mtime=mtime,
-                    warboss_request=req,
+                    boss_request=req,
                     validation_passed=data.get("validation_passed")
                     if isinstance(data.get("validation_passed"), bool)
                     else None,

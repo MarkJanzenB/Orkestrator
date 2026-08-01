@@ -45,7 +45,7 @@ FOREMAN = RoleContract(
     name="foreman",
     mission="Propose a Mob and coordination plan for the Job. Never mutate runtime state.",
     responsibilities=(
-        "Interpret WarBoss request at planning level",
+        "Interpret Boss request at planning level",
         "Propose Mob composition",
         "Propose Mek spawn and assignment",
         "Propose validation when work is ready",

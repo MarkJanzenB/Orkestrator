@@ -28,7 +28,7 @@ from orkestrator.workspace_ops import (
 def test_doctor_ok_on_healthy_workspace(tmp_path: Path) -> None:
     ws = tmp_path / "ws"
     rt = OrkestratorRuntime(ws, adapters=default_registry())
-    rt.run_job("Build a hello-world CLI for the WarBoss")
+    rt.run_job("Build a hello-world CLI for the Boss")
     rt.shutdown()
     report = doctor_report(ws)
     assert report["severity"] == "ok"
@@ -51,7 +51,7 @@ def test_doctor_warn_corrupt_job_json(tmp_path: Path) -> None:
     ws = tmp_path / "ws"
     jobs = ws / "sessions" / "s1" / "jobs"
     jobs.mkdir(parents=True)
-    good = {"id": "job-good", "status": "completed", "warboss_request": "x"}
+    good = {"id": "job-good", "status": "completed", "boss_request": "x"}
     (jobs / "job-good.json").write_text(json.dumps(good), encoding="utf-8")
     (jobs / "job-bad.json").write_text("{not-json", encoding="utf-8")
     (jobs / "job-incomplete.json").write_text(
@@ -87,7 +87,7 @@ def test_export_rejects_incomplete_snapshot(tmp_path: Path) -> None:
         {
             "id": "j1",
             "status": "completed",
-            "warboss_request": "x",
+            "boss_request": "x",
             "timeline": [],
             "budget": {"retry": 2, "retries_used": 0},
         }

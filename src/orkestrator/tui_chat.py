@@ -27,7 +27,7 @@ from orkestrator.tui_intent import (
 
 
 class OrkestratorChatApp(App[int]):
-    """Conversational WarBoss skin around the CLI."""
+    """Conversational Boss skin around the CLI."""
 
     TITLE = "Orkestrator"
     SUB_TITLE = "helpers propose · Runtime decides"

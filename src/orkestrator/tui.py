@@ -1,4 +1,4 @@
-"""WarBoss TUI skin — presentation only.
+"""Boss TUI skin — presentation only.
 
 Flow: User → Conversational TUI → CLI (cli.main) → Runtime → adapters.
 Never imports Runtime for Job execution. Never talks to providers.
@@ -100,7 +100,7 @@ def run_cli(
     on_stdout_line: Callable[[str], None] | None = None,
     on_stderr_line: Callable[[str], None] | None = None,
 ) -> tuple[int, str, str]:
-    """Invoke the WarBoss CLI in-process. Optional line callbacks for live TUI."""
+    """Invoke the Boss CLI in-process. Optional line callbacks for live TUI."""
     from orkestrator.cli import main as cli_main
 
     out: io.StringIO = _LineTee(on_stdout_line) if on_stdout_line else io.StringIO()

@@ -20,7 +20,7 @@
 | **Practice Workshop** | Offline mock Jobs (`ork practice`, TUI `/practice`) — fallback, not primary |
 | **Workspace** | Root directory for sessions (default `./.orkestrator`) |
 | **Session** | Per-Job subdirectory under the workspace |
-| **WarBoss request** | Free-text Job request passed to `ork run` |
+| **Boss request** | Free-text Job request passed to `ork run` |
 | **Classification** | Supported / Experimental / Unsupported — **policy**, not a CLI flag |
 
 Identical concepts in living docs should use these words.
@@ -174,7 +174,7 @@ Role flags on `ork run` always win over `helpers.json` for that Job. Delete `hel
 
 | Flag / arg | Purpose | Default | Valid values | When to change | Affects |
 |------------|---------|---------|--------------|----------------|---------|
-| `REQUEST` (positional, 1+) | WarBoss request text | (required) | Non-empty words joined with spaces | Always for custom Jobs | **Runtime** |
+| `REQUEST` (positional, 1+) | Boss request text | (required) | Non-empty words joined with spaces | Always for custom Jobs | **Runtime** |
 | `--foreman CREW` | Crew for Foreman | Practice Workshop helper | Name present in loaded registry | Connected / experimental maps | **Runtime** |
 | `--planner CREW` | Crew for planner Mek | Practice Workshop helper | Same | Same | **Runtime** |
 | `--developer CREW` | Crew for developer Mek | Workshop alt helper | Same | Same | **Runtime** |

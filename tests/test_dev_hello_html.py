@@ -27,7 +27,7 @@ DEV_WORKSPACE = Path(_ws) if _ws else None
 
 REQUEST = (
     "Generate a simple hello world HTML page. Write a complete index.html with "
-    "DOCTYPE, title Hello World, and an h1 saying Hello, WarBoss. "
+    "DOCTYPE, title Hello World, and an h1 saying Hello, Boss. "
     "Put the full HTML source in deliverable.md."
 )
 

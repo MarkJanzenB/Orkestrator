@@ -16,7 +16,7 @@ class AdapterContext:
 
     job_id: str
     role: RoleContract
-    warboss_request: str
+    boss_request: str
     artifacts: dict[str, str] = field(default_factory=dict)
     available_crews: tuple[str, ...] = ()
     extras: dict[str, Any] = field(default_factory=dict)

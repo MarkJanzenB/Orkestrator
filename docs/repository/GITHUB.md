@@ -15,7 +15,7 @@
 Suggested GitHub **About** blurb:
 
 ```text
-Provider-agnostic agent orchestration — WarBoss CLI/TUI over OpenCode and other helpers.
+Provider-agnostic agent orchestration — Boss CLI/TUI over OpenCode and other helpers.
 ```
 
 ## Topics (suggested)

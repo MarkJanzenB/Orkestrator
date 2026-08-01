@@ -881,7 +881,7 @@ def readiness_checks(
             "",
             "────────────────────────────────",
             "",
-            "Ready, WarBoss.",
+            "Ready, Boss.",
             "",
         ]
     )

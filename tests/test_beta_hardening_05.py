@@ -38,7 +38,7 @@ def test_cancel_then_export_latest_after_malformed_retention(tmp_path: Path) -> 
     ws = tmp_path / "ws"
     rt = OrkestratorRuntime(ws, adapters=default_registry())
     rt.request_cancel(reason="bh05")
-    job = rt.run_job("Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("Build a hello-world CLI for the Boss")
     rt.shutdown()
     assert job.status.value == "cancelled"
     (ws / "retention.json").write_text("{broken", encoding="utf-8")

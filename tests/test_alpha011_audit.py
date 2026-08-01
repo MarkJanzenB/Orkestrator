@@ -20,7 +20,7 @@ from orkestrator.state import JobStatus
 
 def test_successful_export(tmp_path: Path) -> None:
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=default_registry())
-    job = rt.run_job("Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("Build a hello-world CLI for the Boss")
     pack = rt.export_audit(job)
     rt.shutdown()
     assert pack["schema"] == AUDIT_SCHEMA
@@ -34,7 +34,7 @@ def test_successful_export(tmp_path: Path) -> None:
 
 def test_deterministic_output(tmp_path: Path) -> None:
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=default_registry())
-    job = rt.run_job("Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("Build a hello-world CLI for the Boss")
     a = audit_json(export_job_audit(job))
     b = audit_json(rt.export_audit(job.id))
     rt.shutdown()
@@ -45,7 +45,7 @@ def test_secret_redaction() -> None:
     snap = {
         "id": "j1",
         "status": "completed",
-        "warboss_request": "use Authorization: Bearer super-secret-token please",
+        "boss_request": "use Authorization: Bearer super-secret-token please",
         "foreman_crew": "mock-alpha",
         "validation_passed": True,
         "reviewer_verdict": "ACCEPT",
@@ -63,7 +63,7 @@ def test_secret_redaction() -> None:
     assert "sk-abcdefghijklmnopqrstuvwxyz" not in blob
     assert "should-not-leak" not in blob
     assert REDACTED in blob
-    assert pack["job"]["warboss_request"].endswith(REDACTED) or REDACTED in pack["job"]["warboss_request"]
+    assert pack["job"]["boss_request"].endswith(REDACTED) or REDACTED in pack["job"]["boss_request"]
     # Non-secret header key preserved structurally via nested redact
     nested = redact({"Authorization": "Bearer x", "X-Trace": "ok"})
     assert nested["Authorization"] == REDACTED
@@ -73,7 +73,7 @@ def test_secret_redaction() -> None:
 def test_export_cancelled_job(tmp_path: Path) -> None:
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=default_registry())
     rt.request_cancel(reason="before_exec")
-    job = rt.run_job("Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("Build a hello-world CLI for the Boss")
     pack = export_job_audit(job)
     rt.shutdown()
     assert job.status == JobStatus.CANCELLED
@@ -85,7 +85,7 @@ def test_export_cancelled_job(tmp_path: Path) -> None:
 
 def test_export_revise_job(tmp_path: Path) -> None:
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=default_registry())
-    job = rt.run_job("__REVISE_ONCE__ Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("__REVISE_ONCE__ Build a hello-world CLI for the Boss")
     pack = export_job_audit(job)
     rt.shutdown()
     assert job.status == JobStatus.COMPLETED
@@ -97,7 +97,7 @@ def test_export_revise_job(tmp_path: Path) -> None:
 def test_cli_export(tmp_path: Path) -> None:
     ws = tmp_path / "ws"
     rt = OrkestratorRuntime(ws, adapters=default_registry())
-    job = rt.run_job("Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("Build a hello-world CLI for the Boss")
     out = tmp_path / "audit.json"
     rt.shutdown()
     assert cli_main(["--workspace", str(ws), "export", job.id, "-o", str(out)]) == 0

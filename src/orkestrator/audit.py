@@ -128,7 +128,8 @@ def build_audit_export(snapshot: dict[str, Any]) -> dict[str, Any]:
         "job": {
             "id": snapshot.get("id"),
             "status": snapshot.get("status"),
-            "warboss_request": snapshot.get("warboss_request"),
+            "boss_request": snapshot.get("boss_request")
+            or snapshot.get("warboss_request"),
             "foreman_crew": snapshot.get("foreman_crew"),
         },
         "outcome": {

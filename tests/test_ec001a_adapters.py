@@ -50,12 +50,12 @@ def test_failure_result_respects_contracts():
     from orkestrator.contracts import DEVELOPER, FOREMAN
     from orkestrator.acp import AcpType
 
-    ctx_dev = AdapterContext(job_id="j", role=DEVELOPER, warboss_request="x")
+    ctx_dev = AdapterContext(job_id="j", role=DEVELOPER, boss_request="x")
     r = failure_result(ctx_dev, "boom", crew="ollama")
     assert r.proposals == []
     assert "boom" in r.notes
 
-    ctx_f = AdapterContext(job_id="j", role=FOREMAN, warboss_request="x")
+    ctx_f = AdapterContext(job_id="j", role=FOREMAN, boss_request="x")
     r2 = failure_result(ctx_f, "boom", crew="opencode")
     assert r2.proposals and r2.proposals[0].type == AcpType.ESCALATE
 

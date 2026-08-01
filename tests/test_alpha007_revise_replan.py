@@ -12,7 +12,7 @@ from orkestrator.validation.framework import ValidationIssue, ValidationResult
 
 def test_revise_once_replans_then_completes(tmp_path: Path) -> None:
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=default_registry())
-    job = rt.run_job("__REVISE_ONCE__ Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("__REVISE_ONCE__ Build a hello-world CLI for the Boss")
     rt.shutdown()
     assert job.status == JobStatus.COMPLETED
     assert job.validation_passed is True
@@ -35,7 +35,7 @@ def test_should_replan_only_for_revise_verdict(tmp_path: Path) -> None:
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=default_registry())
     from orkestrator.state import Job
 
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     job.reviewer_verdict = "REVISE"
     ok_revise = ValidationResult(
         ok=False,
@@ -44,7 +44,7 @@ def test_should_replan_only_for_revise_verdict(tmp_path: Path) -> None:
     )
     assert rt._should_replan(job, ok_revise) is True
 
-    job2 = Job(warboss_request="x")
+    job2 = Job(boss_request="x")
     job2.reviewer_verdict = None
     other = ValidationResult(
         ok=False,

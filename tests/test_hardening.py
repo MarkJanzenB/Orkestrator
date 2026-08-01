@@ -22,7 +22,7 @@ from orkestrator.state import Job, JobStatus, Mek, MekStatus, Mob
 def test_sec01_spoofed_foreman_role_ignored(tmp_path: Path):
     """Planner-tagged execution cannot get MOB_CREATE even if message claims foreman."""
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     spoof = AcpMessage(
         type=AcpType.MOB_CREATE,
         job_id=job.id,
@@ -39,7 +39,7 @@ def test_sec01_spoofed_foreman_role_ignored(tmp_path: Path):
 
 def test_sec01_forged_runtime_via_admit_and_execute_rejected(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     forged = AcpMessage(
         type=AcpType.VALIDATE_RESULT,
         job_id=job.id,
@@ -54,7 +54,7 @@ def test_sec01_forged_runtime_via_admit_and_execute_rejected(tmp_path: Path):
 
 def test_sec04_runtime_commit_requires_runtime_role(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     with pytest.raises(AdmissionError):
         rt._runtime_commit(
             job,
@@ -83,7 +83,7 @@ def test_st01_path_traversal_rejected(tmp_path: Path):
 
 def test_st01_traversal_via_admit(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     bad = AcpMessage(
         type=AcpType.ARTIFACT_REF,
         job_id=job.id,
@@ -104,7 +104,7 @@ def test_st01_traversal_via_admit(tmp_path: Path):
 
 def test_sec03_oversized_artifact_rejected(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     body = "x" * (MAX_ARTIFACT_BYTES + 1)
     msg = AcpMessage(
         type=AcpType.ARTIFACT_REF,
@@ -123,7 +123,7 @@ def test_sec03_oversized_artifact_rejected(tmp_path: Path):
 
 def test_sec05_cross_role_mek_complete_rejected(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     job.mob = Mob(
         meks=[
             Mek(role="planner"),
@@ -147,7 +147,7 @@ def test_sec05_cross_role_mek_complete_rejected(tmp_path: Path):
 
 def test_ms01_context_budget_enforced(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     job.budget.context = 100
     job.budget.token = 10_000
     msg = AcpMessage(
@@ -296,7 +296,7 @@ def test_st08_no_force_complete(tmp_path: Path):
 
 def test_st09_second_mob_create_rejected(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     first = AcpMessage(
         type=AcpType.MOB_CREATE,
         job_id=job.id,
@@ -362,7 +362,7 @@ def test_happy_path_still_green(tmp_path: Path):
 
 def test_reject_illegal_foreman_still_works(tmp_path: Path):
     rt = OrkestratorRuntime(tmp_path)
-    job = Job(warboss_request="x")
+    job = Job(boss_request="x")
     bad = AcpMessage(
         type=AcpType.ARTIFACT_REF,
         job_id=job.id,

@@ -24,7 +24,7 @@
 | Job queue | Multi-job scheduling | ✗ | ADR-DEFER-01 |
 | Parallel Meks | Concurrent roles | ✗ | Deferred |
 | REVISE replan | Auto Foreman loop | ✗ | Deferred |
-| WarBoss interactive approve | Human gate | ✗ | Deferred |
+| Boss interactive approve | Human gate | ✗ | Deferred |
 | OS process sandbox | chroot / container | ✗ | Deferred |
 | Workshop memory | Cross-session | ✗ | Deferred |
 | GUI / multi-user | Enterprise surface | ✗ | Out of MVP |

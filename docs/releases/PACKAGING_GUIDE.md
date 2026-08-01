@@ -77,7 +77,7 @@ python -m pip install -e ".[dev]"
 
 | Entry | Definition | Purpose |
 |-------|------------|---------|
-| Console script `ork` | `[project.scripts]` → `orkestrator.cli:main` | WarBoss CLI |
+| Console script `ork` | `[project.scripts]` → `orkestrator.cli:main` | Boss CLI |
 | Module | `python -m orkestrator.cli` | Same CLI if script not on PATH (fallback) |
 
 Package layout: `src/orkestrator/` (`[tool.setuptools.packages.find] where = ["src"]`).

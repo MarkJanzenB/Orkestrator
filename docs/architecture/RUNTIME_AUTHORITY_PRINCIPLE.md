@@ -23,7 +23,7 @@ Orkestrator (the Runtime / kernel) is the sole authority over Job truth. Provide
 | **Persistence** | Session trees, job JSON, logbook shouts, artifacts under sandbox |
 | **Side effects** | File writes, budget meters, status transitions, export/GC ops |
 | **Validation** | Admission, contracts, Boss Check, schema/semantic gates |
-| **Final decisions** | Terminal status (`completed` / `failed` / `cancelled`); what the WarBoss is told |
+| **Final decisions** | Terminal status (`completed` / `failed` / `cancelled`); what the Boss is told |
 
 Only Runtime **commits** state.
 

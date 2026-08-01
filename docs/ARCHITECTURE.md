@@ -78,7 +78,7 @@ Orkestrator is a **single-user local CLI** application (V1). ACP is used **every
 ### Control-plane flow
 
 ```
-WarBoss
+Boss
   │
   ▼
 CLI (`ork`)
@@ -104,7 +104,7 @@ Crew adapters (mock-alpha, mock-beta, mock-fail) ◄─────────�
 
 | Layer | Components | Mutates state? |
 |-------|------------|----------------|
-| **Human** | WarBoss | Submits Job request via CLI |
+| **Human** | Boss | Submits Job request via CLI |
 | **Interface** | `ork` CLI, Orky skin strings | No (stdout presentation only) |
 | **Kernel** | `OrkestratorRuntime`, admission, validation, persistence | Yes (sole writer) |
 | **Contracts** | Role definitions (Foreman, Planner, Developer, Reviewer) | No (enforced by kernel) |
@@ -131,19 +131,19 @@ Orkestrator uses **Orky-flavored names** in the CLI skin; protocol, Logbook, and
 | Term | Meaning | MVP status |
 |------|---------|------------|
 | **AgentOS** | Product name for the agent orchestration stack; MVP ships as the `orkestrator` Python package | Implemented |
-| **WarBoss** | The human user who submits Jobs and receives results | Implemented (CLI user) |
+| **Boss** | The human user who submits Jobs and receives results | Implemented (CLI user) |
 | **Orkestrator** | Deterministic runtime / control plane / **source of truth** — **not** an AI provider | Implemented |
 | **Foreman** | AI **reasoning module** that **proposes ACP only**; launched on a Crew; destroyed after Job | Implemented |
 | **Mob** | Temporary team assembled for **one Job** (Planner, Developer, Reviewer in MVP) | Implemented |
 | **Mek** | A worker **role instance** within a Mob (e.g. Mek:planner) | Implemented |
 | **Crew** | A provider behind a `ProviderAdapter` (e.g. `mock-alpha`, `mock-beta`) | Implemented (mocks) |
-| **Job** | A single WarBoss request from acceptance through validation and completion/failure | Implemented |
+| **Job** | A single Boss request from acceptance through validation and completion/failure | Implemented |
 | **Workshop** | Local workspace root where sessions and artifacts live (default: `./.orkestrator`) | Implemented |
 | **Boss Check** | Runtime-owned validation gate before Job completion | Implemented (automated rules) |
 | **Logbook** | Append-only session log directory; primary file `shouts.jsonl` | Implemented |
 | **Shout** | One append-only Logbook record (kind, message, timestamp, optional job_id, data) | Implemented |
 | **ACP** | Agent Communication Protocol — JSON control messages between roles and runtime | Implemented |
-| **Orky skin** | English template strings for CLI status (e.g. “OI WARBOSS”, “Mob built”) | Implemented |
+| **Orky skin** | English template strings for CLI status (e.g. “OI BOSS”, “Mob built”) | Implemented |
 | **Brain** | Conceptual term for AI reasoning capacity; in MVP realized as **Foreman + Mek roles on Crews**, not a separate component | Terminology only |
 | **Bitz** | Conceptual term for CLI/tooling hosts (e.g. future CLI-Anything integration); **not** a separate runtime module in MVP | Terminology / future |
 
@@ -238,7 +238,7 @@ ProviderAdapter
 └── run_role(ctx: AdapterContext) -> AdapterResult
 ```
 
-**AdapterContext** — read-only view: `job_id`, `role` (contract), `warboss_request`, `artifacts`, `available_crews`, `extras`.
+**AdapterContext** — read-only view: `job_id`, `role` (contract), `boss_request`, `artifacts`, `available_crews`, `extras`.
 
 **AdapterResult** — `proposals` (ACP list), optional `artifact_name` / `artifact_body`, `notes`. Providers return content; the runtime commits artifacts only after admitted `artifact.ref` proposals.
 
@@ -397,7 +397,7 @@ Each CLI invocation (or test run) creates one **session**.
 
 ## Boss Check and validation
 
-**Boss Check** is the runtime gate that decides whether a Job may complete. It is **not** an interactive WarBoss approval prompt in MVP.
+**Boss Check** is the runtime gate that decides whether a Job may complete. It is **not** an interactive Boss approval prompt in MVP.
 
 MVP implementation (`validate_job_outputs`):
 
@@ -425,7 +425,7 @@ ACP payloads and Shout `data` use JSON dicts — no protobuf or schema versionin
 
 ## CLI concepts
 
-The WarBoss interface is the `ork` command (`orkestrator.cli`).
+The Boss interface is the `ork` command (`orkestrator.cli`).
 
 ### Commands
 

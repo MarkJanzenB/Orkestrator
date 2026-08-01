@@ -12,7 +12,7 @@ from orkestrator.state import JobStatus
 def test_cancel_before_execution(tmp_path: Path) -> None:
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=default_registry())
     assert rt.request_cancel(reason="before_exec") is True
-    job = rt.run_job("Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("Build a hello-world CLI for the Boss")
     rt.shutdown()
     assert job.status == JobStatus.CANCELLED
     assert job.cancel_reason == "before_exec"
@@ -36,7 +36,7 @@ def test_cancel_during_execution(tmp_path: Path) -> None:
 
     alpha.run_role = run_role  # type: ignore[method-assign]
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=adapters)
-    job = rt.run_job("Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("Build a hello-world CLI for the Boss")
     rt.shutdown()
     assert job.status == JobStatus.CANCELLED
     assert job.cancel_reason == "mid_mek"
@@ -49,7 +49,7 @@ def test_cancel_during_execution(tmp_path: Path) -> None:
 
 def test_cancel_after_completion_noop(tmp_path: Path) -> None:
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=default_registry())
-    job = rt.run_job("Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("Build a hello-world CLI for the Boss")
     assert job.status == JobStatus.COMPLETED
     assert rt.request_cancel(job.id, reason="too_late") is False
     assert job.status == JobStatus.COMPLETED
@@ -72,7 +72,7 @@ def test_repeated_cancel_requests(tmp_path: Path) -> None:
 
     alpha.run_role = run_role  # type: ignore[method-assign]
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=adapters)
-    job = rt.run_job("Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("Build a hello-world CLI for the Boss")
     rt.shutdown()
     assert seen == [True]
     assert job.status == JobStatus.CANCELLED

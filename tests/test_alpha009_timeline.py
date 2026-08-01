@@ -16,7 +16,7 @@ def _events(job) -> list[str]:
 
 def test_successful_execution_timeline(tmp_path: Path) -> None:
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=default_registry())
-    job = rt.run_job("Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("Build a hello-world CLI for the Boss")
     rt.shutdown()
     assert job.status == JobStatus.COMPLETED
     events = _events(job)
@@ -40,7 +40,7 @@ def test_successful_execution_timeline(tmp_path: Path) -> None:
 
 def test_revise_timeline_entries(tmp_path: Path) -> None:
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=default_registry())
-    job = rt.run_job("__REVISE_ONCE__ Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("__REVISE_ONCE__ Build a hello-world CLI for the Boss")
     rt.shutdown()
     assert job.status == JobStatus.COMPLETED
     events = _events(job)
@@ -69,7 +69,7 @@ def test_cancellation_timeline_entries(tmp_path: Path) -> None:
 
     alpha.run_role = run_role  # type: ignore[method-assign]
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=adapters)
-    job = rt.run_job("Build a hello-world CLI for the WarBoss")
+    job = rt.run_job("Build a hello-world CLI for the Boss")
     rt.shutdown()
     assert job.status == JobStatus.CANCELLED
     events = _events(job)
@@ -81,8 +81,8 @@ def test_cancellation_timeline_entries(tmp_path: Path) -> None:
 
 def test_timeline_deterministic_ordering(tmp_path: Path) -> None:
     rt = OrkestratorRuntime(tmp_path / "ws", adapters=default_registry())
-    a = rt.run_job("Build a hello-world CLI for the WarBoss")
-    b = rt.run_job("Build a hello-world CLI for the WarBoss")
+    a = rt.run_job("Build a hello-world CLI for the Boss")
+    b = rt.run_job("Build a hello-world CLI for the Boss")
     rt.shutdown()
     assert _events(a) == _events(b)
     expected = [
