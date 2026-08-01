@@ -432,7 +432,7 @@ The WarBoss interface is the `ork` command (`orkestrator.cli`).
 | Command | Purpose |
 |---------|---------|
 | `ork run <request...>` | Submit a Job; optional `--foreman <crew>`, `--json` for job snapshot |
-| `ork demo` | Run the MVP validation scenario (fixed hello-world request) |
+| `ork practice` | Practice Mode — offline mock Job (alias: `ork demo`) |
 | `ork crews` | List registered crews, capabilities, and health |
 
 ### Global options

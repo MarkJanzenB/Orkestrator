@@ -198,7 +198,7 @@ def doctor_report(workspace: Path) -> dict[str, Any]:
             {
                 "level": "info",
                 "code": "opencode_missing",
-                "detail": "opencode not on PATH (mock registry still works)",
+                "detail": "opencode not on PATH (connect another helper or pass role flags)",
             }
         )
 

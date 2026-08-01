@@ -92,15 +92,15 @@ Package layout: `src/orkestrator/` (`[tool.setuptools.packages.find] where = ["s
 ork --version
 ork --help
 ork crews --registry mock
-ork demo
+ork practice
 python -m pytest -q
 ```
 
 Expect:
 
-- `ork --version` → `ork 0.1.0` (package version)  
-- `ork demo` → Job `completed`  
-- pytest → **97 passed** (count may grow; do not regress trust tests)
+- `ork --version` → `Orkestrator 0.1.0` (package version)  
+- `ork practice` → Job `completed` (alias: `ork demo`)  
+- pytest → `python -m pytest -q` green (count grows with Beta; do not regress trust tests)
 
 Import check:
 

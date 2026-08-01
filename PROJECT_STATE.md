@@ -1,16 +1,16 @@
 # PROJECT_STATE.md
 
 **Canonical engineering save file — AgentOS / Orkestrator**  
-**As of:** 2026-08-01 (BETA-HARDENING-02)  
+**As of:** 2026-08-01 (UX retry + presentation hotfixes)  
 **Audience:** Engineers with zero prior conversation context  
 
-> **Milestone:** **MVP COMPLETE** · **ALPHA-000…013** · **ARCH-001/002** · **BETA-HARDENING-01/02**  
-> **Phase:** Beta Hardening — trust without architectural complexity  
-> **BETA-HARDENING-02:** failure injection + combo regression + diagnostic honesty — freeze ALL NO  
-> **Report:** `docs/beta/BETA_HARDENING_02_CONVERGENCE_REPORT.md`  
-> **Git:** `main` · tag `v0.1.0-MVP`  
-> **Next:** CTO review → BETA-HARDENING-03. **STOP** before next batch.  
-> **pytest:** 97 passed
+> **Milestone:** MVP · Beta Hardening **CLOSED** · **UX retry / PRODUCTION-UX**  
+> **Phase:** Production Readiness — conversation console / Job continue  
+> **Handover:** `docs/product/PHASE_TRANSITION_01_HANDOVER.md`  
+> **Report:** `docs/product/CTO_STATUS_REPORT_UX_RETRY_2026-08-01.md`  
+> **Git:** `main` · tag `v0.1.0-MVP` · **working tree dirty**  
+> **Next:** Await Independent CTO Review. **STOP.**  
+> **pytest:** 160 passed
 
 ---
 
@@ -106,10 +106,14 @@ MVP answer with mocks: **yes** on happy path. Adversarial gaps found then harden
 | **Runtime Authority (ARCH-001)** | **COMPLETE** — docs only; `docs/architecture/` |
 | **Workspace inspect (ALPHA-013)** | **COMPLETE** — jobs/doctor/export latest; ops-only |
 | **ARCH-002 convergence** | **COMPLETE** — `ALPHA013_ARCH002_CONVERGENCE_REPORT.md` |
-| **Hard cancel (ALPHA-008)** | **NOT STARTED** — **STOP** until CTO approves |
+| **Beta Hardening (01–05 + product polish / TUI / transition)** | **COMPLETE — CLOSED** — `docs/product/PHASE_TRANSITION_01_HANDOVER.md` |
+| **Production Readiness** | **ACTIVE** — operator experience / TUI / polish / Orkiness (presentation only) |
+| **Hard cancel (ALPHA-008 hard kill)** | **NOT STARTED** — gated; not a Beta reopen; CTO + verified need |
 
 Alpha readiness decision on file: **READY FOR ALPHA WITH LIMITATIONS** (`docs/validation/ALPHA_READINESS_REPORT.md`).  
 Supported live pair (policy): **opencode + opencode-alt**. `opencode-ollama`: **Unsupported** (docs quarantine). Classifications **unchanged** through ALPHA-005.
+
+**Engineering Canon (frozen):** Runtime · PC · XC · Runtime Authority · ACP · Semantic Validation · Adapters · Job lifecycle · CLI→Runtime · TUI→CLI→Runtime · Detected≠Selected · honest defaults. Redesign forbidden; verified defects only.
 
 ---
 
@@ -117,12 +121,12 @@ Supported live pair (policy): **opencode + opencode-alt**. `opencode-ollama`: **
 
 | Dimension | Status |
 |-----------|--------|
-| Milestone | **MVP COMPLETE** · **ALPHA-000…007 COMPLETE** |
-| Build / tests | **Stable** — 97 pytest passed (verified BETA-HARDENING-02) |
-| Architecture | **Frozen** — Beta hardening ops/tests only; Runtime Authority intact |
+| Milestone | **MVP COMPLETE** · Alpha COMPLETE · **Beta Hardening CLOSED** · **Production Readiness ACTIVE** |
+| Build / tests | **Stable** — pytest 136 (PHASE-TRANSITION-01 close) |
+| Architecture | **Frozen** — Engineering Canon; presentation/polish only |
 | Certification | READY FOR ALPHA WITH LIMITATIONS |
-| Git | **YES** — `main` · tag `v0.1.0-MVP` |
-| Ownership | CTO gate on BETA-HARDENING-02 before BETA-HARDENING-03 |
+| Git | **YES** — `main` · tag `v0.1.0-MVP` · working tree dirty |
+| Ownership | CTO mission assignment for Production Readiness |
 
 **Classification legend used below:** Verified | Deferred | Proposed | Rejected
 
@@ -432,7 +436,7 @@ High deferred with ADR: MS-04 only.
 | **Total at EC-VALIDATION-01** | | **48 passed** |
 
 Command: `python -m pip install -e ".[dev]"` then `python -m pytest -q`.  
-CLI: `ork demo`, `ork run …`, `ork crews`.  
+CLI: `ork doctor`, `ork practice`, `ork run …`, `ork crews`.  
 Note: older “23 passed” handoff figures are historical pre-cert.
 
 ---
@@ -517,7 +521,15 @@ No formal `TODO` tracker file in repo. Outstanding items = Deferred Work + Recom
 
 ## 25. Recommended Next Phase
 
-**BETA-HARDENING-02 COMPLETE.** Next: **CTO review** of `docs/beta/BETA_HARDENING_02_CONVERGENCE_REPORT.md`, then **BETA-HARDENING-03**.
+**PHASE-TRANSITION-01 COMPLETE.** Beta Hardening is **CLOSED**.
+
+Active phase: **Production Readiness** — see `docs/product/PHASE_TRANSITION_01_HANDOVER.md`.
+
+Priority order: Production Bugs → Operator Friction → Workflow → Documentation → Presentation → Orkiness.
+
+Do **not** reopen Beta Hardening without verified Runtime evidence.
+
+**Await Independent CTO mission assignment.**
 
 ---
 
@@ -613,16 +625,16 @@ See §24.
 | Question | Answer |
 |----------|--------|
 | MVP milestone complete? | **YES** — tag `v0.1.0-MVP` |
-| Alpha through ALPHA-013 + Beta-01/02? | **YES** — resilience / failure-injection hardening |
-| Ready for ALPHA-008? | **AWAITING CTO** |
+| Onboarding-01 + UX-001? | **YES** |
+| Ready for PRODUCT-ONBOARDING-02? | **AWAITING CTO** |
 | Ready for production? | **NO** |
 
 ---
 
 ## 32. Final Assessment
 
-Alpha includes **bounded REVISE→Foreman replan** without thawing PC/XC/validation/security. Next: **ALPHA-008** reliability (cancel/preempt).
+Alpha includes **bounded REVISE→Foreman replan** without thawing PC/XC/validation/security. BETA-HARDENING-03 closed operator friction without Runtime changes.
 
-**Milestone classification:** **MVP COMPLETE** · **ALPHA-000…007 COMPLETE** · **AWAITING CTO FOR ALPHA-008**.
+**Milestone classification:** **MVP COMPLETE** · **BETA HARDENING COMPLETE** · **PRODUCT-POLISH-01 COMPLETE** · **PRODUCT-ONBOARDING-01 COMPLETE** · **AWAITING CTO**.
 
-**Handoff:** BETA-HARDENING-02 closed. **STOP** before BETA-HARDENING-03 until CTO approval.
+**Handoff:** PRODUCT-ONBOARDING-01 + UX-001 converged. **STOP** until CTO approval of PRODUCT-ONBOARDING-02.

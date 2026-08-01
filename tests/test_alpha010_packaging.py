@@ -18,4 +18,4 @@ def test_cli_version_exits_zero(capsys: pytest.CaptureFixture[str]) -> None:
         main(["--version"])
     assert exc.value.code == 0
     out = capsys.readouterr().out.strip()
-    assert out == f"ork {__version__}"
+    assert out == f"Orkestrator {__version__}"

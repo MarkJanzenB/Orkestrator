@@ -3,23 +3,27 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "orkestrator"
+name = "Orkestrator"
 version = "0.1.0"
-description = "AgentOS MVP — deterministic runtime orchestrating interchangeable AI providers via ACP"
+description = "Provider-agnostic agent orchestration"
 readme = "README.md"
 requires-python = ">=3.11"
-keywords = ["agentos", "orkestrator", "acp", "orchestration"]
+license = { text = "MIT" }
+keywords = ["agentos", "orkestrator", "Orkestrator", "acp", "orchestration"]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "textual>=0.80"]
+tui = ["textual>=0.80"]
 
 [project.scripts]
 ork = "orkestrator.cli:main"
 
 [project.urls]
+Homepage = "https://github.com/MarkJanzenB/Orkestrator"
 Documentation = "docs/releases/PACKAGING_GUIDE.md"
 Changelog = "CHANGELOG.md"
+Repository = "https://github.com/MarkJanzenB/Orkestrator"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -27,3 +31,10 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+markers = [
+    "slow: live Connected Helper Jobs (OpenCode) — skip in fast CI with -m \"not slow\"",
+]
+# Dev HTML scenario workspace:
+#   D:\Others\Personal\Orkestrator Tests
+# Live HTML test: python -m pytest tests/test_dev_hello_html.py -q
+# Fast suite:     python -m pytest -q -m "not slow"

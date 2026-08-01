@@ -11,9 +11,9 @@ def skin(kind: str, **kwargs: str) -> str:
     templates = {
         "boot": "Orkestrator is ready.",
         "job_start": "Got your request.\nStarting the team...",
-        "foreman_up": "Team lead is ready (helper: {crew}).",
+        "foreman_up": "Team lead is ready (helper: {crew}, mek: {mek_id}).",
         "mob_built": "Team is set: planner, developer, and reviewer.",
-        "mek_work": "{role} is working (helper: {crew})...",
+        "mek_work": "{role} is working (helper: {crew}, mek: {mek_id})...",
         "validate": "Checking the results...",
         "ok": "All good - job finished successfully.",
         "bad": "This job did not succeed.\n{reason}",
@@ -74,8 +74,12 @@ def format_doctor(report: dict[str, Any]) -> str:
 
     if report.get("opencode_on_path"):
         lines.append("OpenCode helper: found on this computer")
+        lines.append(
+            "  (Detected != selected. Connect a helper or pass "
+            "--foreman/--planner/--developer/--reviewer before Jobs.)"
+        )
     else:
-        lines.append("OpenCode helper: not found (practice mode / mocks still work)")
+        lines.append("OpenCode helper: not found on PATH (other helpers may still work)")
 
     if report.get("exports_dir_exists"):
         lines.append("Saved reports folder: ready")
@@ -104,7 +108,8 @@ def format_doctor(report: dict[str, Any]) -> str:
         [
             "",
             "Note: this is a readiness check, not a formal certification.",
-            "Tip: add --json if you need the detailed technical report.",
+            "Next: ork connect [opencode|claude-code|cursor|…]  |  or pass role flags",
+            "Engineering detail: ork doctor --json",
         ]
     )
     return "\n".join(lines)
@@ -127,13 +132,22 @@ def format_crews(crews: list[dict[str, Any]]) -> str:
         for c in not_ready:
             lines.append(f"  - {c.get('name')}")
     lines.append("")
-    lines.append("Tip: add --json for the full technical list.")
+    lines.append(
+        "Next: ork connect [opencode|claude-code|cursor|…]  |  or pass role flags"
+    )
+    lines.append("Engineering detail: ork crews --json")
     return "\n".join(lines)
 
 
 def format_jobs(rows: list[Any]) -> str:
     if not rows:
-        return "No jobs yet. Try: ork run \"your request here\""
+        return (
+            "No jobs yet.\n"
+            "Start with: ork doctor\n"
+            "  then: ork connect [opencode|claude-code|cursor|…]\n"
+            "  then: ork run \"Your request\"\n"
+            "Next: ork onboard"
+        )
     lines = ["Recent jobs (newest first)", ""]
     for r in rows:
         short = r.job_id[:8] if getattr(r, "job_id", None) else "?"
@@ -144,7 +158,9 @@ def format_jobs(rows: list[Any]) -> str:
         if preview:
             lines.append(f'      "{preview}"')
     lines.append("")
-    lines.append("Tip: ork export latest   |   ork jobs --json for full IDs")
+    lines.append(
+        "Next: ork retry latest   |   ork export latest   |   ork jobs --json for full IDs"
+    )
     return "\n".join(lines)
 
 
@@ -162,6 +178,8 @@ def format_job_result(job: Any, *, session_dir: Path, logbook: Path) -> str:
         lines.append("Quality check: not available")
 
     lines.append(f"Job reference: {job.id}")
+    timeline = list(getattr(job, "timeline", None) or [])
+    lines.append(f"Timeline events: {len(timeline)}")
     if job.cancel_reason:
         lines.append(f"Cancelled because: {job.cancel_reason}")
     arts = list(getattr(job, "artifacts", {}) or {})
@@ -177,4 +195,6 @@ def format_job_result(job: Any, *, session_dir: Path, logbook: Path) -> str:
         lines.append(f"Details: {job.error}")
     lines.append("")
     lines.append(f"Saved under: {session_dir}")
+    lines.append(f"Logbook: {logbook}")
+    lines.append("Next: ork export latest  |  ork jobs  |  ork doctor")
     return "\n".join(lines)

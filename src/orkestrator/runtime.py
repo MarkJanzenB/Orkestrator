@@ -356,7 +356,7 @@ class OrkestratorRuntime:
             job_id=job.id,
             data={"crew": adapter.name},
         )
-        self.on_skin(skin("foreman_up", crew=adapter.name))
+        self.on_skin(skin("foreman_up", crew=adapter.name, mek_id=job.id[:12]))
 
     def _run_foreman(self, job: Job) -> list[AcpMessage]:
         adapter = self.adapters[job.foreman_crew or self.foreman_crew]
@@ -463,7 +463,9 @@ class OrkestratorRuntime:
                 payload={"mek_id": mek.id, "role": role, "crew": adapter.name},
             )
             self._runtime_commit(job, assign)
-            self.on_skin(skin("mek_work", role=role, crew=adapter.name))
+            self.on_skin(
+                skin("mek_work", role=role, crew=adapter.name, mek_id=mek.id[:12])
+            )
 
             mek.status = MekStatus.EXECUTING
             self._timeline(job, stage=role, event=f"{role}.start")

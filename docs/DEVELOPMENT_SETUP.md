@@ -10,7 +10,7 @@
 | pip | current with that Python |
 | Git | 2.x |
 
-Optional for live crews: OpenCode (or other adapters) installed and authenticated — not required for mock `ork demo`.
+Optional for Connected Helper: OpenCode (or other adapters) installed and authenticated — not required for Practice Workshop (`ork practice`).
 
 ## Install
 
@@ -29,12 +29,13 @@ Full packaging / version / pitfall notes: [`docs/releases/PACKAGING_GUIDE.md`](r
 ```bash
 ork --version
 ork --help
+ork doctor
 ork crews --registry mock
-ork demo
+ork practice
 python -m pytest -q
 ```
 
-Expect **`ork 0.1.0`**, demo Job completed, and **97 passed** at the BETA-HARDENING-02 baseline (count may grow; do not regress trust tests).
+Expect **`Orkestrator 0.1.0`**, Practice Workshop Job completed, and pytest green (count may grow; do not regress trust tests).
 
 ## Workspace
 

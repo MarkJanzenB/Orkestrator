@@ -15,6 +15,9 @@
 | **Provider / backend** | Underlying CLI, API, or service a crew talks to |
 | **Registry mode** | Which crews are loaded: `full`, `mock`, or `real` |
 | **Role→crew map** | Assignment of Foreman / planner / developer / reviewer to crew names |
+| **Connected Helper** | Persisted role→crew map in `{workspace}/helpers.json` from `ork connect` |
+| **No Helper Configured** | Default when `helpers.json` absent and no role flags — `ork run` refuses until `ork connect` or `ork practice` |
+| **Practice Workshop** | Offline mock Jobs (`ork practice`, TUI `/practice`) — fallback, not primary |
 | **Workspace** | Root directory for sessions (default `./.orkestrator`) |
 | **Session** | Per-Job subdirectory under the workspace |
 | **WarBoss request** | Free-text Job request passed to `ork run` |
@@ -59,19 +62,59 @@ Affect every `ork` subcommand unless noted.
 | **Dependencies** | Real crews still need their backends/env for `health()` |
 | **Affects** | **Runtime** — which adapters exist for assign |
 
-**Note:** `ork demo` **forces** the mock registry after parse (ignores `--registry` for the Job). Use `ork --registry mock run …` for mock Jobs with a custom request.
+**Note:** `ork practice` **forces** the mock registry after parse (ignores `--registry` for the Job). Use `ork --registry mock run …` for workshop Jobs with a custom request. Legacy alias: `ork demo` → `ork practice`.
+
+**Flag order:** `--registry` and `--workspace` may appear **before or after** the subcommand (`ork --registry real crews` and `ork crews --registry real` are equivalent). Role crew flags (`--foreman`, …) belong on `ork run`.
+
+**Detected ≠ selected:** `ork doctor` may report OpenCode on `PATH`. That does **not** connect a helper. Live Jobs require `ork connect`, an explicit role→crew map, or TUI `/connect`.
+
+---
+
+## 1b. Workspace — `helpers.json`
+
+| | |
+|--|--|
+| **Path** | `{workspace}/helpers.json` (default `./.orkestrator/helpers.json`) |
+| **Purpose** | Persist Connected Helper — role→crew map written by `ork connect` |
+| **Written by** | `ork connect [CREW]` (e.g. `ork connect opencode` writes Supported pair) |
+| **Read by** | `ork run` when no `--foreman`/`--planner`/`--developer`/`--reviewer` flags override |
+| **Absent file** | **No Helper Configured** — `ork run` uses Practice Workshop defaults |
+| **Affects** | **Tooling** — selection persistence only; Runtime assign rules unchanged |
+
+Example shape (Supported pair):
+
+```json
+{
+  "foreman": "opencode",
+  "planner": "opencode",
+  "developer": "opencode-alt",
+  "reviewer": "opencode"
+}
+```
+
+Role flags on `ork run` always win over `helpers.json` for that Job. Delete `helpers.json` to return to **No Helper Configured**.
 
 ---
 
 ## 2. CLI — commands
 
-### `ork demo`
+### `ork connect [CREW]`
 
 | | |
 |--|--|
-| **Purpose** | Fixed MVP validation scenario on mocks |
-| **Default crews** | foreman/planner/reviewer=`mock-alpha`, developer=`mock-beta` |
-| **Affects** | **Runtime** (mock Job) |
+| **Purpose** | Connect Helper — write Supported role→crew map to `helpers.json` |
+| **Args** | `CREW` optional; `opencode` (default) writes Supported pair: foreman/planner/reviewer=`opencode`, developer=`opencode-alt` |
+| **Output** | Confirms Connected Helper; path to `helpers.json` |
+| **Affects** | **Tooling** — persistence only; subsequent `ork run` uses connected map unless flags override |
+
+### `ork practice`
+
+| | |
+|--|--|
+| **Purpose** | Practice Workshop — fixed offline mock Job (tests/CI / no Connected Helper) |
+| **Default crews** | foreman/planner/reviewer=practice workshop helper, developer=workshop alt helper |
+| **Legacy alias** | `ork demo` |
+| **Affects** | **Runtime** (workshop mock Job) |
 
 ### `ork crews`
 
@@ -79,7 +122,7 @@ Affect every `ork` subcommand unless noted.
 |--|--|
 | **Purpose** | List loaded crews (JSON) including health |
 | **Affects** | **Tooling** — read-only probe (still constructs runtime briefly) |
-| **Tip** | `ork crews --registry mock` vs `--registry real` |
+| **Tip** | `ork crews --registry mock` or `ork --registry mock crews` (both work) |
 
 ### `ork export JOB`
 
@@ -132,18 +175,18 @@ Affect every `ork` subcommand unless noted.
 | Flag / arg | Purpose | Default | Valid values | When to change | Affects |
 |------------|---------|---------|--------------|----------------|---------|
 | `REQUEST` (positional, 1+) | WarBoss request text | (required) | Non-empty words joined with spaces | Always for custom Jobs | **Runtime** |
-| `--foreman CREW` | Crew for Foreman | `mock-alpha` | Name present in loaded registry | Live / experimental maps | **Runtime** |
-| `--planner CREW` | Crew for planner Mek | `mock-alpha` | Same | Same | **Runtime** |
-| `--developer CREW` | Crew for developer Mek | `mock-beta` | Same | Same | **Runtime** |
-| `--reviewer CREW` | Crew for reviewer Mek | `mock-alpha` | Same | Same | **Runtime** |
+| `--foreman CREW` | Crew for Foreman | Practice Workshop helper | Name present in loaded registry | Connected / experimental maps | **Runtime** |
+| `--planner CREW` | Crew for planner Mek | Practice Workshop helper | Same | Same | **Runtime** |
+| `--developer CREW` | Crew for developer Mek | Workshop alt helper | Same | Same | **Runtime** |
+| `--reviewer CREW` | Crew for reviewer Mek | Practice Workshop helper | Same | Same | **Runtime** |
 | `--traffic PATH` | Write ACP/provider traffic JSONL | unset (off) | Writable path | Debug / cert evidence | **Tooling** (+ records during run) |
 | `--json` | Print Job snapshot JSON after result (includes `timeline`) | off | flag | Scripting / CI | **Tooling** (stdout) |
 
 **Exit code:** `0` if Job `status == completed`, else `1` (including validation failure / errors / `cancelled`).
 
-**SIGINT (ALPHA-008):** First Ctrl+C during `ork run` / `ork demo` requests cooperative cancel (phase boundary). Second Ctrl+C raises KeyboardInterrupt. See `docs/alpha/ALPHA_OPERATOR_GUIDE.md`.
+**SIGINT (ALPHA-008):** First Ctrl+C during `ork run` / `ork practice` requests cooperative cancel (phase boundary). Second Ctrl+C raises KeyboardInterrupt. See `docs/alpha/ALPHA_OPERATOR_GUIDE.md`.
 
-**Timeline (ALPHA-009):** Result line includes `timeline_events: N`. Full ordered timeline is in job JSON (`timeline` field) and session `jobs/<id>.json`.
+**Timeline (ALPHA-009):** Plain result includes `Timeline events: N`. Full ordered timeline is in job JSON (`timeline` field), session `jobs/<id>.json`, and `ork … --json`.
 
 ---
 

@@ -1,11 +1,35 @@
 # ALPHA_OPERATOR_GUIDE.md
 
-**Mission:** ALPHA-003  
-**Audience:** Operators (WarBoss) running AgentOS / Orkestrator in Alpha  
-**Living companions:** `ALPHA_PRODUCT_ENTRY_POLICY.md` · `ALPHA_ENTRY_GUIDE.md` · `docs/KNOWN_LIMITATIONS.md` · **`docs/configuration/CONFIGURATION_REFERENCE.md`**  
-**Architecture:** FROZEN — this guide does not change runtime behavior
+**Mission:** ALPHA-003 (living operator guide; updated PRODUCTION-READINESS-02)  
+**Audience:** Operators running AgentOS / Orkestrator  
+**Living companions:** [`docs/product/PRODUCT_PRINCIPLES.md`](../product/PRODUCT_PRINCIPLES.md) · `ALPHA_PRODUCT_ENTRY_POLICY.md` · `ALPHA_ENTRY_GUIDE.md` · `docs/KNOWN_LIMITATIONS.md` · **`docs/configuration/CONFIGURATION_REFERENCE.md`** · [`docs/orkiness/ORKINESS_DESIGN_SYSTEM.md`](../orkiness/ORKINESS_DESIGN_SYSTEM.md)  
+**Architecture:** FROZEN — this guide does not change runtime behavior  
+**Wording:** Orkiness Level 1 Lite by default (Canon in `--json` / engineering docs)
 
-**Config terms:** Use **crew**, **registry mode** (`full`/`mock`/`real`), **workspace**, **WarBoss request**, **role→crew map** — see Configuration Reference.
+**Config terms:** Use **crew** (helper), **registry mode** (`full`/`mock`/`real`), **workspace**, **WarBoss request**, **role→crew map**, **Connected Helper** — see Configuration Reference.
+
+---
+
+## 0. Cold start (production-first path)
+
+You do **not** need architecture docs to run a first Job.
+
+| Minute | Do this | Why |
+|--------|---------|-----|
+| 0–1 | `python -m pip install -e ".[dev]"` · `ork --version` | Install |
+| 1–2 | `ork doctor` | Workspace readiness + helper detection |
+| 2–3 | `ork crews --registry real` | Detect installed helpers (Detected ≠ selected) |
+| 3–4 | `ork connect` (or `ork connect opencode`) | Connect Helper — persists selection |
+| 4–5 | `ork run "Your request"` · `ork jobs` · `ork export latest -o .orkestrator/exports/first.json` | Conversation + outputs |
+
+No helpers on PATH / offline / CI? **`ork practice`** (Practice Workshop).
+
+Same text anytime: **`ork onboard`**. Chat skin: `ork tui` → `/onboard` → `/connect`.
+
+Journey map: [`docs/ux/FIRST_TIME_OPERATOR_JOURNEY.md`](../ux/FIRST_TIME_OPERATOR_JOURNEY.md).  
+Product rules: [`PRODUCT_PRINCIPLES.md`](../product/PRODUCT_PRINCIPLES.md).
+
+Outputs live under **`.orkestrator/sessions/`** (artifacts, job JSON, logbook). Exports under **`.orkestrator/exports/`** survive `ork gc`. Connected helper map: **`.orkestrator/helpers.json`**.
 
 ---
 
@@ -33,23 +57,24 @@ Alpha is **single-user, local CLI**. Not multi-tenant. Not a hosted control plan
 python -m pip install -e ".[dev]"
 ork --version
 ork --help
-ork demo
+ork doctor
+ork practice
 python -m pytest -q
 ```
 
-Expect **`ork demo`** success and current pytest green (see `PACKAGING_GUIDE.md`; do not regress trust tests).
+Expect **`ork doctor`** success and current pytest green (see `PACKAGING_GUIDE.md`; do not regress trust tests). **`ork practice`** confirms Practice Workshop when no Connected Helper is needed.
 
 Full setup: [`docs/DEVELOPMENT_SETUP.md`](../DEVELOPMENT_SETUP.md).  
 Flags & env: [`docs/configuration/CONFIGURATION_REFERENCE.md`](../configuration/CONFIGURATION_REFERENCE.md) · examples: [`CONFIGURATION_EXAMPLES.md`](../configuration/CONFIGURATION_EXAMPLES.md).
 
-### Live crews (optional)
+### Connected helpers (optional)
 
-For the **supported live pair** you also need:
+For the **supported Connected Helper pair** you also need:
 
 - `opencode` CLI on `PATH`
 - Working OpenCode authentication/models for the default and alt crews
 
-Without them, prefer **mocks** (`ork demo` / `--registry mock`).
+Without them, prefer **Practice Workshop** (`ork practice` / `--registry mock`).
 
 ---
 
@@ -62,23 +87,41 @@ Without them, prefer **mocks** (`ork demo` / `--registry mock`).
 | Shared multi-user host / SaaS | **Out of scope** |
 | Hardened OS sandbox / container-as-product | **Out of scope** (permissions = contract allow-lists only) |
 
-OS: any platform where Python ≥3.11 and (for live) the OpenCode CLI run. Cert evidence was gathered on the project’s validation host; treat other hosts as “same class” only after your own smoke.
+OS: any platform where Python ≥3.11 and (for connected helpers) the OpenCode CLI run. Cert evidence was gathered on the project’s validation host; treat other hosts as “same class” only after your own smoke.
 
 ---
 
 ## 4. Basic startup workflow
 
-### A. Mock path (always start here)
+### A. Production path (preferred)
 
 ```bash
-ork demo
+ork doctor
+ork crews --registry real
+ork connect opencode
+ork run "Your request"
+```
+
+`ork connect` writes the Supported pair to `helpers.json`. Subsequent `ork run` uses the Connected Helper without repeating role flags.
+
+Alternate (one-shot, no persistence):
+
+```bash
+ork --registry real run "Your request" \
+  --foreman opencode --planner opencode --developer opencode-alt --reviewer opencode
+```
+
+### B. Practice Workshop (fallback — offline / no helpers / CI)
+
+```bash
+ork practice
 # or
 ork --registry mock run "Build a hello-world CLI that greets the WarBoss"
 ```
 
-Defaults use `mock-alpha` / `mock-beta`. Confirms install and control plane.
+Confirms install and control plane when **No Helper Configured**.
 
-### B. List crews
+### C. List helpers
 
 ```bash
 ork crews
@@ -88,20 +131,38 @@ ork crews --registry real
 
 **Present in registry ≠ supported.** See product entry policy for classification.
 
-### C. Supported live multi-crew example
+### D. Supported Connected Helper example
 
 Certified composition class (Crew A): Foreman/planner/reviewer=`opencode`, developer=`opencode-alt` (**Supported** crews).
 
 ```bash
-ork --registry real run "Tiny greeting for the WarBoss" \
-  --foreman opencode --planner opencode --developer opencode-alt --reviewer opencode
+ork connect opencode
+ork --registry real run "Tiny greeting for the WarBoss"
 ```
 
 Only claim success for this path when `ork crews --registry real` shows those crews healthy. More examples: `docs/configuration/CONFIGURATION_EXAMPLES.md`.
 
-### D. Inspect results
+**One-line copy-paste (PowerShell / bash) — without connect:**
 
-After a Job, note CLI fields: `status`, `validation`, `session`, `logbook`.  
+```text
+ork --registry real run "Tiny greeting for the WarBoss" --foreman opencode --planner opencode --developer opencode-alt --reviewer opencode
+```
+
+### E. Common friction (FIELD-TEST)
+
+| Friction | What it is | What to do |
+|----------|------------|------------|
+| OpenCode found, but Job used Practice Workshop | **Intentional** — Detected ≠ selected; **No Helper Configured** | `ork connect` or pass `--foreman` / `--planner` / `--developer` / `--reviewer` |
+| Long Supported-pair command | Usability | Prefer `ork connect`; or save the one-liner as a shell alias |
+| `--registry` after the command | Was awkward; now accepted either side | `ork crews --registry real` **or** `ork --registry real crews` |
+| “Provider” vs “crew” vs “helper” | Glossary | **Crew** = helper = provider adapter behind `ProviderAdapter` |
+| Session dies when CLI exits | Not a feature (YAGNI) | Workspace under `./.orkestrator` persists until `ork gc` |
+| Technical JSON panic | Presentation | Default output is plain; add `--json` only when you need dumps |
+
+### F. Inspect results
+
+After a Job, the plain result block shows: outcome, quality check, job reference, **Timeline events: N**, files produced, save path, and logbook path. Use `--json` for the full technical snapshot (status enums, full `timeline` array, etc.).
+
 Session tree: artifacts + `jobs/*.json` under the workspace (default `./.orkestrator`).
 
 Optional traffic capture:
@@ -110,17 +171,43 @@ Optional traffic capture:
 ork run "…" --traffic ./traffic.jsonl
 ```
 
+Operator loop after a connected Job:
+
+```text
+ork jobs
+ork doctor
+ork export latest -o .orkestrator/exports/latest.json
+ork gc
+```
+
+### G. Terminal chat skin
+
+```text
+python -m pip install -e ".[tui]"   # once — full-screen chat UI
+ork tui
+```
+
+Full-screen OpenCode-style chat (Textual). Presentation only — drives CLI; does **not** own Jobs.
+
+1. Starts **No Helper Configured** (Practice Workshop).  
+2. Type `/connect` once → **Connected Helper** OpenCode chat; then type requests normally. (`/live` is an alias.)  
+3. `/practice` returns to Practice Workshop. `/quit` or Ctrl+C leaves.
+
+Classic line REPL: `ork tui --classic`.
+
+Wording: Orkiness Level 1 Lite · Product: [`PRODUCT_PRINCIPLES.md`](../product/PRODUCT_PRINCIPLES.md) · Wireframes: [`TUI_WIREFRAMES.md`](../orkiness/TUI_WIREFRAMES.md).
+
 ---
 
 ## 5. Operator responsibilities
 
-1. **Start with mocks** before filing “install broken.”  
+1. **Start with `ork doctor`** before filing “install broken.”  
 2. **Use supported configurations** for defect claims about Alpha product readiness (see policy).  
 3. **Record evidence:** command line, registry mode, crew map, session path, logbook excerpt, health/creds status.  
 4. **Read limitations** before assuming missing features are bugs (`docs/KNOWN_LIMITATIONS.md`).  
 5. **Do not treat Orky skin text as protocol** — ACP/logs are the audit trail.  
-6. **Prefer structured reviewer verdicts** when driving live Jobs (see §7); text `Verdict: ACCEPT` fallback remains a known residual risk — runtime unchanged in ALPHA-003.  
-7. **Delete or manage** old `.orkestrator*` trees when disk grows (no retention GC yet).
+6. **Prefer structured reviewer verdicts** when driving connected Jobs (see §7); text `Verdict: ACCEPT` fallback remains a known residual risk — runtime unchanged in ALPHA-003.  
+7. **Manage disk** with `ork retention` / `ork gc` when session trees grow (default retain-all; dry-run GC by default).
 
 ---
 
@@ -149,7 +236,7 @@ Certification decision: **READY FOR ALPHA WITH LIMITATIONS**.
 
 | Operator does | Runtime guarantees |
 |---------------|-------------------|
-| Chooses crews / flags | Assign fails closed if crew missing/unhealthy (when health false) |
+| Chooses crews / flags / connect | Assign fails closed if crew missing/unhealthy (when health false) |
 | Submits request text | Providers **propose**; runtime **validates** then **executes** |
 | Reads status lines | Presentation only — plain English by default; `--json` for technical detail |
 | Writes under session | Artifact sandbox + size/duplicate gates |
@@ -162,7 +249,7 @@ Certification decision: **READY FOR ALPHA WITH LIMITATIONS**.
 | Action | Behavior |
 |--------|----------|
 | `OrkestratorRuntime.request_cancel(job_id?, reason)` | Marks Job `cancelling`; stops at next **phase boundary** |
-| Ctrl+C once during `ork run` / `ork demo` | Same as `request_cancel(reason="SIGINT")` |
+| Ctrl+C once during `ork run` / `ork practice` | Same as `request_cancel(reason="SIGINT")` |
 | Ctrl+C again | Process interrupt (KeyboardInterrupt) |
 | After `completed` / `failed` / `cancelled` | No-op |
 
@@ -181,7 +268,7 @@ Every Job records an ordered `timeline` array (also in session `jobs/<id>.json` 
 | `event` | What happened (`job.created`, `foreman.start`, `boss_check`, …) |
 | `outcome` | Present when useful (`pass` / `revise` / `fail`, cancel reason, …) |
 
-CLI also prints `timeline_events: N`. Read events top→bottom; do not sort by `ts` (list order is authoritative). Logbook mirrors entries as `job.timeline` shouts — same story, not a second system.
+CLI prints **Timeline events: N** on the plain result (full ordered list in `--json` / persisted job JSON). Read events top→bottom; do not sort by `ts` (list order is authoritative). Logbook mirrors entries as `job.timeline` shouts — same story, not a second system.
 
 ### Audit export (ALPHA-011)
 
@@ -228,9 +315,10 @@ Invariant: **Providers propose → Runtime validates → Runtime executes.**
 | Symptom | Look at |
 |---------|---------|
 | `ork` missing | Re-run editable install; check venv PATH |
-| Demo fails | `python -m pytest -q`; `docs/DEVELOPMENT_SETUP.md` |
-| Live Job fails assign | `ork crews --registry real`; OpenCode on PATH; env keys |
-| Live Job hangs | First Ctrl+C = cooperative cancel (phase boundary); if still stuck mid-adapter, second Ctrl+C / kill process; see limitations |
+| Practice Workshop fails | `python -m pytest -q`; `ork practice`; `docs/DEVELOPMENT_SETUP.md` |
+| Job fails assign | `ork crews --registry real`; OpenCode on PATH; env keys; remember Detected ≠ selected |
+| Used Practice Workshop despite OpenCode on PATH | **No Helper Configured** — run `ork connect` or pass `--foreman opencode …` |
+| Connected Job hangs | First Ctrl+C = cooperative cancel (phase boundary); if still stuck mid-adapter, second Ctrl+C / kill process; see limitations |
 | Validation false | Session `review.md` / job JSON / `timeline` boss_check outcome |
 | Path / size rejects | SEC-02 sandbox — intentional |
 | “Is this supported?” | `ALPHA_PRODUCT_ENTRY_POLICY.md` |

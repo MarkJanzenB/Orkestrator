@@ -1,77 +1,36 @@
-# CONTRIBUTING.md
+# Contributing to Orkestrator
 
-**Product:** AgentOS / Orkestrator  
-**Scope:** How to work in this repository. Runtime architecture is frozen — see `docs/CONSTITUTION.md` and `docs/alpha/ALPHA_ENGINEERING_GUIDELINES.md`.
+Thanks for helping. Keep changes small; prefer stdlib; do not bypass Runtime Authority.
 
-## Development setup
+## Setup
 
 ```bash
 python -m pip install -e ".[dev]"
-ork --help
-ork demo
-python -m pytest -q
+ork --version
+ork bootstrap          # optional: install+bind OpenCode for local Jobs
+python -m pytest -q -m "not slow"
 ```
 
-Requires **Python ≥ 3.11**. Full notes: [`docs/DEVELOPMENT_SETUP.md`](docs/DEVELOPMENT_SETUP.md).  
-Packaging / distribution: [`docs/releases/PACKAGING_GUIDE.md`](docs/releases/PACKAGING_GUIDE.md).
+Live OpenCode HTML scenario (slow):
 
-## Branching
+```bash
+python -m pytest tests/test_dev_hello_html.py -q
+```
 
-Documented in [`docs/repository/REPOSITORY_STRUCTURE_GUIDE.md`](docs/repository/REPOSITORY_STRUCTURE_GUIDE.md#branching-strategy).
+Dev Job workspace for that scenario: `D:\Others\Personal\Orkestrator Tests` (Windows) or set your own `--workspace`.
 
-- Default branch: `main`
-- Short-lived `feature/<ticket-or-topic>` or `fix/<topic>`
-- No long-lived `develop` unless the team outgrows trunk-based flow
+## Norms
+
+- **One execution path:** Operator → TUI → `cli.main()` → Runtime → adapters  
+- TUI must not import Runtime or adapters  
+- Detected ≠ Selected: never silent auto-connect outside `ork bootstrap` / `ork connect`  
+- Practice Workshop is CI/Advanced — not production chrome  
+- Prefer shortest diffs (ponytail)
 
 ## Commits
 
-Conventional Commits preferred:
+Use clear conventional messages (`feat:`, `fix:`, `docs:`). Do not commit secrets, local `.orkestrator/` workspaces, or API keys.
 
-```text
-feat: …          # product/behavior (requires mission order in Alpha)
-fix: …
-docs: …
-chore: …
-test: …
-refactor: …
-```
+## Pull requests
 
-- Subject ≤ ~72 chars; imperative mood (`add`, not `added`).
-- Body explains **why** when non-obvious.
-- One logical change per commit when practical.
-- Never commit secrets, `.env`, or `.orkestrator*` session trees.
-
-## Pull requests / mission orders
-
-Alpha work requires an **APPROVED mission order** (`ALPHA-00N`). Do not mix unrelated missions in one PR.
-
-**Full process** (DoD, STOP gates, ADR rules): [`docs/governance/CONTRIBUTION_WORKFLOW.md`](docs/governance/CONTRIBUTION_WORKFLOW.md).  
-**Alpha Entry overview:** [`docs/alpha/ALPHA_ENTRY_GUIDE.md`](docs/alpha/ALPHA_ENTRY_GUIDE.md).
-
-Checklist:
-
-1. `python -m pytest -q` green  
-2. No PC-1.0 / XC-1.0 / trust-boundary changes without ADR  
-3. Limitations updated if user-visible behavior changes  
-4. `PROJECT_STATE.md` / `CHANGELOG.md` updated when the mission says so  
-
-## Code standards
-
-- Prefer stdlib; do not add dependencies without mission justification (`pyproject` runtime deps are empty by design).
-- Providers propose → runtime validates → runtime executes. Do not invert.
-- Adapters implement `ProviderAdapter` only — no provider-specific kernel branches.
-- Non-trivial logic needs a test (existing pytest suite).
-
-## Docs of record
-
-| Need | Where |
-|------|--------|
-| Architecture | `docs/ARCHITECTURE.md` |
-| Alpha plan / entry | `docs/alpha/` · `ALPHA_ENTRY_GUIDE.md` |
-| Operator guide / crew policy | `ALPHA_OPERATOR_GUIDE.md` · `ALPHA_PRODUCT_ENTRY_POLICY.md` |
-| Configuration (CLI/env) | `docs/configuration/` |
-| Provider certification | `docs/provider/` |
-| Contribution workflow | `docs/governance/CONTRIBUTION_WORKFLOW.md` |
-| Milestone renumber ADR | `docs/ADR/ADR-ALPHA-01-milestone-renumbering.md` |
-| Backlog IDs | `BACKLOG.md` |
-| Repo health / structure | `docs/repository/` |
+Target `main`. Include: what changed, how tested (`pytest`), Runtime impact (usually **none** for presentation).

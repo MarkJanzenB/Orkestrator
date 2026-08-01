@@ -19,10 +19,10 @@ Define what “supported Alpha” means for operators and defect triage: which c
 
 A configuration is **Alpha-supported** when all of the following hold:
 
-1. **Install:** Python ≥3.11; `pip install -e ".[dev]"`; `ork demo` succeeds.  
+1. **Install:** Python ≥3.11; `pip install -e ".[dev]"`; `ork doctor` + `ork practice` succeed.  
 2. **Control plane:** `python -m pytest -q` green on the checkout under test.  
 3. **Crews:** one of:
-   - **Mock supported path:** `--registry mock` (or `ork demo`) using `mock-alpha` / `mock-beta` as in demo defaults; or  
+   - **Practice / mock path:** `--registry mock` (or `ork practice`) using `mock-alpha` / `mock-beta`; or  
    - **Live supported path:** `--registry real` (or `full` with real crews healthy) using only **Supported** crews below, typically the certified pair composition.  
 4. **Honesty:** Operator does not claim results from Experimental/Unsupported crews as Alpha product readiness.  
 5. **Docs:** Operator followed `ALPHA_OPERATOR_GUIDE.md` for startup and evidence capture.
@@ -39,7 +39,7 @@ Registry names match `src/orkestrator/adapters` today. **Policy is documentation
 
 | Crew | Intended use | Stability | Support expectations | Operator warning |
 |------|--------------|-----------|----------------------|------------------|
-| `mock-alpha`, `mock-beta` | Local demo, CI, control-plane proof | High (in-process) | Defects in mock path are first-class | Not a live LLM |
+| `mock-alpha`, `mock-beta` | Practice Mode, CI, control-plane proof | High (in-process) | Defects in mock path are first-class | Not a live LLM |
 | `opencode` | Live Foreman / planner / reviewer (certified pair) | Certified in EC-VALIDATION-01 Crew A | Live defects accepted **with evidence** when health true | Needs OpenCode CLI + auth |
 | `opencode-alt` | Live developer (or swap) in certified pair | Same cert | Same | Same |
 

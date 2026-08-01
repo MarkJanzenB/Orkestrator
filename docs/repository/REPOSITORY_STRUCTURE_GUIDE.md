@@ -28,7 +28,11 @@ Orkestrator/
 |------|------|---------|
 | `docs/ARCHITECTURE.md`, `CONSTITUTION.md`, `PHILOSOPHY.md` | Core canon | Amend via ADR/mission |
 | `docs/architecture/` | Runtime Authority + lessons (ARCH-001) | Living reference |
+| `docs/product/` | Product principles (PRODUCT-POLISH-01) | Living product canon |
+| `docs/orkiness/` | Orkiness Design System + TUI wireframes | Living presentation |
+| `docs/ux/` | Cold-start / UX reviews | Living findings |
 | `docs/alpha/` | Alpha plan SoT + entry guide | Living for Alpha |
+| `docs/beta/` | Beta hardening / polish convergence reports | Historical + latest |
 | `docs/configuration/` | CLI/env configuration reference (ALPHA-006) | Living |
 | `docs/provider/` | Provider certification framework (ALPHA-004) | Living |
 | `docs/governance/` | Contribution workflow | Living |
@@ -37,6 +41,8 @@ Orkestrator/
 | `docs/repository/` | Repo foundation (ALPHA-001 pack) | Living |
 | `docs/hardening/`, `docs/qa/`, `docs/waaagh/` | Mission evidence | Historical |
 | Root `SESSION_*`, `SPRINT_CLOSURE.md` | Handoff snapshots | **Historical** — do not rewrite |
+
+**Maturity note (PRODUCT-POLISH-01 / ARCH-005):** Add `docs/product/` and `docs/ux/` in place. Do **not** mass-move `architecture/` or invent empty `docs/engineering/` until dual-ADR cleanup is a dedicated mission.
 
 ## Branching strategy
 

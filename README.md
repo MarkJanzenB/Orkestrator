@@ -1,62 +1,108 @@
-# Orkestrator (AgentOS MVP)
+# Orkestrator
 
-Deterministic runtime that orchestrates interchangeable AI providers through **role contracts** and **ACP** (propose → validate → execute).
+**Provider-agnostic agent orchestration**
 
-> **Status:** MVP complete (`v0.1.0-MVP`) · ALPHA-000…013 · ARCH-001/002 · BETA-HARDENING-01/02 · Next: BETA-HARDENING-03 (await CTO)  
-> **Install:** [`docs/releases/PACKAGING_GUIDE.md`](docs/releases/PACKAGING_GUIDE.md) · **Authority:** [`docs/architecture/RUNTIME_AUTHORITY_PRINCIPLE.md`](docs/architecture/RUNTIME_AUTHORITY_PRINCIPLE.md)
+Orkestrator is a WarBoss CLI / TUI that coordinates interchangeable AI helpers (OpenCode, Claude Code, Cursor, Ollama, …). Helpers propose. Orkestrator validates and saves. You stay in control.
 
-> MVP question: Can a deterministic runtime successfully orchestrate multiple interchangeable AI providers through role contracts while remaining provider-agnostic?
+> **Status:** MVP · Production Readiness  
+> **Default helper:** OpenCode (Supported pair) — other providers via `ork connect <name>` or role flags  
+> **Workspace:** `./.orkestrator` under the directory where you run `ork` (per-project Jobs & helpers)
+
+---
 
 ## Quick start
 
 ```bash
 python -m pip install -e ".[dev]"
 ork --version
-ork --registry mock run "Build a hello-world CLI that greets the WarBoss"
-ork demo
-python -m pytest -q
+
+# Install OpenCode if missing + bind Supported pair for this workspace
+ork bootstrap
+
+ork tui
+# or:
+ork run "Your request"
+ork jobs
+ork export latest -o .orkestrator/exports/first.json
 ```
 
-Details: [`docs/releases/PACKAGING_GUIDE.md`](docs/releases/PACKAGING_GUIDE.md) · [`docs/DEVELOPMENT_SETUP.md`](docs/DEVELOPMENT_SETUP.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · **Config:** [`docs/configuration/CONFIGURATION_REFERENCE.md`](docs/configuration/CONFIGURATION_REFERENCE.md) · **Operators:** [`docs/alpha/ALPHA_OPERATOR_GUIDE.md`](docs/alpha/ALPHA_OPERATOR_GUIDE.md)
+Full-screen chat UI:
 
-## Architecture (locked for MVP)
+```bash
+python -m pip install -e ".[tui]"
+ork tui
+```
 
-| Name | Role |
-|------|------|
-| **WarBoss** | Human user |
-| **Orkestrator** | Deterministic runtime / control plane |
-| **Foreman** | Replaceable AI reasoning module (proposes ACP only) |
-| **Mob** | Temporary team for one Job |
-| **Mek** | Worker role instance (Planner / Developer / Reviewer) |
-| **Crew** | Provider behind an adapter |
+### What `ork bootstrap` does
 
-Providers **propose**. Runtime **validates**. Runtime **executes**.
+1. Checks for `opencode` on PATH  
+2. If missing, installs via Scoop / npm / Chocolatey (Windows) or brew / npm / official script (macOS/Linux)  
+3. Runs **Connect Helper** for the OpenCode Supported pair into `.orkestrator/helpers.json`
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+That bind is **explicit** (you ran bootstrap). PATH detection alone still does not select a helper.
 
-## Orky skin
+---
 
-CLI status lines use Orky wording. Protocol and logs stay professional/ACP.
+## Production path (manual)
 
-## Docs map
+```bash
+ork doctor
+ork crews --registry real
+ork connect              # or: ork connect claude-code | cursor | ollama
+ork run "Your request"
+```
+
+| Command | Meaning |
+|---------|---------|
+| `ork bootstrap` | Install OpenCode if needed + connect (default path) |
+| `ork connect` | Bind a registered helper without installing |
+| `ork connect --install` | Same as bootstrap for OpenCode |
+| `ork tui` | Conversation console (cwd → workspace) |
+| `ork practice` | Offline Practice Workshop (CI / Advanced only) |
+
+---
+
+## Workspace model
+
+Like OpenCode’s per-project feel: wherever you start Orkestrator becomes the project root.
+
+```text
+YourProject/
+  .orkestrator/
+    helpers.json      # Connected Helper for this project
+    sessions/         # Jobs, artifacts, logbook
+    exports/          # optional audit packs
+```
+
+Another directory → another `.orkestrator` → separate Jobs and helper selection.
+
+Override: `ork --workspace path\to\.orkestrator …`
+
+---
+
+## Honest defaults
+
+| You might notice | What it means |
+|------------------|---------------|
+| OpenCode on PATH | Detected ≠ selected until `ork bootstrap` / `ork connect` |
+| Bare `ork run` with no helper | **No Helper Configured** — bootstrap/connect or pass role flags |
+| Provider-agnostic Runtime | OpenCode is the default **bootstrap** target; other CLIs connect the same way |
+
+---
+
+## Docs
 
 | Doc | Role |
 |-----|------|
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | MVP architecture |
-| [`docs/architecture/RUNTIME_AUTHORITY_PRINCIPLE.md`](docs/architecture/RUNTIME_AUTHORITY_PRINCIPLE.md) | Runtime owns reality |
-| [`docs/architecture/ARCHITECTURAL_LESSONS.md`](docs/architecture/ARCHITECTURAL_LESSONS.md) | Cross-project lessons (ARCH-001) |
-| [`docs/releases/PACKAGING_GUIDE.md`](docs/releases/PACKAGING_GUIDE.md) | Install / package / version map |
-| [`docs/provider/ALPHA005_CERTIFICATION_SUMMARY.md`](docs/provider/ALPHA005_CERTIFICATION_SUMMARY.md) | First cert campaign results (advisory) |
-| [`docs/provider/PROVIDER_CERTIFICATION_STANDARD.md`](docs/provider/PROVIDER_CERTIFICATION_STANDARD.md) | How crews get promoted/demoted |
-| [`docs/configuration/CONFIGURATION_REFERENCE.md`](docs/configuration/CONFIGURATION_REFERENCE.md) | CLI flags & env (existing only) |
-| [`docs/configuration/CONFIGURATION_EXAMPLES.md`](docs/configuration/CONFIGURATION_EXAMPLES.md) | Mock / Supported / Experimental examples |
-| [`docs/alpha/ALPHA_OPERATOR_GUIDE.md`](docs/alpha/ALPHA_OPERATOR_GUIDE.md) | How to run Alpha (`ork export` for audit packs) |
-| [`docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md`](docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md) | Supported / experimental / unsupported crews |
-| [`docs/alpha/ALPHA_ENTRY_GUIDE.md`](docs/alpha/ALPHA_ENTRY_GUIDE.md) | Alpha phase governance |
-| [`docs/governance/CONTRIBUTION_WORKFLOW.md`](docs/governance/CONTRIBUTION_WORKFLOW.md) | Mission workflow / DoD / STOP |
-| [`docs/alpha/`](docs/alpha/) | Alpha roadmap SoT |
-| [`docs/repository/`](docs/repository/) | Repo audit & structure |
-| [`docs/ADR/ADR-ALPHA-01-milestone-renumbering.md`](docs/ADR/ADR-ALPHA-01-milestone-renumbering.md) | Milestone ID history |
-| [`docs/releases/`](docs/releases/) | MVP freeze pack + packaging |
-| [`CHANGELOG.md`](CHANGELOG.md) | History |
-| [`PROJECT_STATE.md`](PROJECT_STATE.md) | Living engineering status |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Dev setup & PR norms |
+| [docs/releases/PACKAGING_GUIDE.md](docs/releases/PACKAGING_GUIDE.md) | Install detail |
+| [docs/product/PRODUCT_PRINCIPLES.md](docs/product/PRODUCT_PRINCIPLES.md) | Product canon |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Architecture |
+| [PROJECT_STATE.md](PROJECT_STATE.md) | Living engineering status |
+| [CHANGELOG.md](CHANGELOG.md) | History |
+
+---
+
+## License / MVP
+
+See repo tags (`v0.1.0-MVP`) and [CHANGELOG.md](CHANGELOG.md).
