@@ -6,7 +6,7 @@
 **Theme:** Runtime resilience & failure injection (confidence, not capability)  
 **Runtime Freeze:** HELD · **Runtime Authority:** INTACT  
 **pytest:** **97 passed**  
-**Git:** (stamped after commit)
+**Git:** `0c6b238`
 
 ---
 
