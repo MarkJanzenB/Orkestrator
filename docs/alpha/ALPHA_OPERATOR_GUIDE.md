@@ -151,7 +151,7 @@ Certification decision: **READY FOR ALPHA WITH LIMITATIONS**.
 |---------------|-------------------|
 | Chooses crews / flags | Assign fails closed if crew missing/unhealthy (when health false) |
 | Submits request text | Providers **propose**; runtime **validates** then **executes** |
-| Reads Orky lines | Presentation only — does not change ACP semantics |
+| Reads status lines | Presentation only — plain English by default; `--json` for technical detail |
 | Writes under session | Artifact sandbox + size/duplicate gates |
 | Completes Job | Persist job JSON; Mob dissolve; foreman destroy shouts |
 

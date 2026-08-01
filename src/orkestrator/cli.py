@@ -19,6 +19,7 @@ from orkestrator.audit import (
     validate_audit_pack,
 )
 from orkestrator.runtime import OrkestratorRuntime
+from orkestrator.skin import format_crews, format_doctor, format_job_result, format_jobs
 from orkestrator.workspace_ops import doctor_report, list_jobs, resolve_job_ref
 
 DEFAULT_WORKSPACE = Path.cwd() / ".orkestrator"
@@ -74,7 +75,8 @@ def main(argv: list[str] | None = None) -> int:
     demo_p = sub.add_parser("demo", help="Run the MVP validation scenario (mocks)")
     demo_p.set_defaults(foreman="mock-alpha", planner="mock-alpha", developer="mock-beta", reviewer="mock-alpha")
 
-    sub.add_parser("crews", help="List crews")
+    crews_p = sub.add_parser("crews", help="List helpers (crews)")
+    crews_p.add_argument("--json", action="store_true", help="Technical JSON list")
 
     exp_p = sub.add_parser("export", help="Export a redacted Job audit pack (local JSON)")
     exp_p.add_argument(
@@ -131,22 +133,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.json:
             print(json.dumps(report, indent=2, sort_keys=True))
         else:
-            print(f"orkestrator: {report['orkestrator_version']}")
-            print(f"severity: {report['severity']} (exit={report['exit_code']})")
-            print(f"summary: {report['summary']}")
-            print(f"workspace: {report['workspace']} (exists={report['workspace_exists']})")
-            print(f"sessions: {report['sessions']}  jobs: {report['jobs']}  corrupt: {report['corrupt_jobs']}")
-            print(f"job_status_counts: {report['job_status_counts']}")
-            print(f"latest: {report['latest_job_id']} ({report['latest_job_status']})")
-            print(f"retention: {report['retention']}")
-            print(f"exports_dir: {report['exports_dir']} (exists={report['exports_dir_exists']})")
-            print(f"opencode_on_path: {report['opencode_on_path']}")
-            print(f"runtime_authority: {report['runtime_authority']}")
-            print("certification: false (doctor is readiness, not provider cert)")
-            for c in report["checks"]:
-                print(f"  [{c['level']}] {c['code']}: {c['detail']}")
-            for d in report.get("corrupt_job_details") or []:
-                print(f"  [corrupt] {d['reason']}: {d['path']}")
+            print(format_doctor(report))
         return int(report["exit_code"])
 
     if args.cmd == "jobs":
@@ -154,11 +141,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.json:
             print(json.dumps([r.to_dict() for r in rows], indent=2, sort_keys=True))
         else:
-            if not rows:
-                print("(no jobs)")
-            for r in rows:
-                preview = r.warboss_request.replace("\n", " ")[:60]
-                print(f"{r.job_id}  {r.status:12}  sess={r.session_id[:8]}…  {preview}")
+            print(format_jobs(rows))
         return 0
 
     if args.cmd == "retention":
@@ -222,7 +205,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(text, encoding="utf-8")
-            print(f"wrote {args.output}")
+            print(f"Saved report to: {args.output}")
         else:
             sys.stdout.write(text)
         return 0
@@ -231,7 +214,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "crews":
         rt = OrkestratorRuntime(args.workspace, adapters=adapters, on_skin=emit)
-        print(json.dumps(rt.list_crews(), indent=2))
+        crews = rt.list_crews()
+        if getattr(args, "json", False):
+            print(json.dumps(crews, indent=2))
+        else:
+            print(format_crews(crews))
         rt.shutdown()
         return 0
 
@@ -239,7 +226,7 @@ def main(argv: list[str] | None = None) -> int:
         request = (
             "Build a hello-world CLI that greets the WarBoss and prints the request."
         )
-        print("=== MVP VALIDATION SCENARIO ===\n")
+        print("Practice run (safe demo with mock helpers)\n")
         adapters = _registry("mock")
         foreman, planner, developer, reviewer = (
             "mock-alpha",
@@ -285,21 +272,7 @@ def main(argv: list[str] | None = None) -> int:
     finally:
         signal.signal(signal.SIGINT, prev)
 
-    print("--- RESULT ---")
-    print(f"status: {job.status.value}")
-    print(f"validation: {job.validation_passed}")
-    print(f"session: {rt.session_dir}")
-    print(f"logbook: {rt.logger.path}")
-    if job.cancel_reason:
-        print(f"cancel_reason: {job.cancel_reason}")
-        print(f"cancel_stage: {job.cancel_stage}")
-        print(f"retries_used: {job.budget.retries_used}")
-    print(f"timeline_events: {len(job.timeline)}")
-    if job.final_result:
-        print()
-        print(job.final_result)
-    if job.error:
-        print(f"error: {job.error}")
+    print(format_job_result(job, session_dir=rt.session_dir, logbook=rt.logger.path))
     if getattr(args, "json", False):
         print()
         print(json.dumps(job.to_dict(), indent=2))

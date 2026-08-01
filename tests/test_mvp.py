@@ -57,7 +57,7 @@ def test_mvp_happy_path(tmp_path: Path):
     assert job.mob is not None and job.mob.dissolved is True
     assert "mob.destroy" in kinds
     assert "foreman.destroy" in kinds
-    assert any("OI WARBOSS" in s or "Foreman" in s for s in skins)
+    assert any("Orkestrator is ready" in s or "Team lead" in s for s in skins)
 
 
 def test_foreman_swap_by_config(tmp_path: Path):

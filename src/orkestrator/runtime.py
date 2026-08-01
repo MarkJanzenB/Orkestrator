@@ -815,14 +815,7 @@ class OrkestratorRuntime:
         )
 
     def _compose_result(self, job: Job) -> str:
-        parts = [
-            f"Job {job.id} COMPLETED",
-            f"Request: {job.warboss_request}",
-            f"Foreman crew: {job.foreman_crew}",
-            "Artifacts:",
-        ]
-        for name in sorted(job.artifacts):
-            parts.append(f"- {name}")
-        parts.append("")
-        parts.append(job.artifacts.get("deliverable.md", ""))
-        return "\n".join(parts)
+        body = (job.artifacts.get("deliverable.md") or "").strip()
+        if body:
+            return body
+        return "Job finished — no deliverable text was produced."
