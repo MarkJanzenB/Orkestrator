@@ -53,3 +53,14 @@ ork tui
 - Mission evidence, convergence reports, CTO/handover notes (`docs/alpha`, `docs/beta`, `docs/waaagh`, …)  
 - Live Job dumps (`.log`, `.jsonl`, probe JSON)  
 - Machine-specific workspace paths
+
+## Branch protection
+
+`main` is locked by ruleset **Protect main — PR required**:
+
+- No direct pushes — open a pull request  
+- No force-push / no deleting `main`  
+- Admins cannot bypass  
+- Required approvals: **0** (raise when you have reviewers)
+
+Manage: https://github.com/MarkJanzenB/Orkestrator/rules
