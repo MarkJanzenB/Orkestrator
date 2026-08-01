@@ -10,12 +10,12 @@ def skin(kind: str, **kwargs: str) -> str:
     """Progress lines shown while a Job runs."""
     templates = {
         "boot": "Orkestrator is ready.",
-        "job_start": "Got your request.\nStarting the team…",
+        "job_start": "Got your request.\nStarting the team...",
         "foreman_up": "Team lead is ready (helper: {crew}).",
         "mob_built": "Team is set: planner, developer, and reviewer.",
-        "mek_work": "{role} is working (helper: {crew})…",
-        "validate": "Checking the results…",
-        "ok": "All good — job finished successfully.",
+        "mek_work": "{role} is working (helper: {crew})...",
+        "validate": "Checking the results...",
+        "ok": "All good - job finished successfully.",
         "bad": "This job did not succeed.\n{reason}",
         "shutdown": "Session closed.",
         "propose_reject": "A helper's proposal was rejected.\n{reason}",
