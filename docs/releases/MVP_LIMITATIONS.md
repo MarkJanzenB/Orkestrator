@@ -1,9 +1,9 @@
 # MVP Limitations
 
 **Version:** v0.1.0-MVP  
-**Canonical live list also:** `docs/KNOWN_LIMITATIONS.md`, `docs/validation/KNOWN_LIMITATIONS_UPDATED.md`
+**Canonical live list also:** `docs/KNOWN_LIMITATIONS.md`
 
-These limitations are **accepted** for the MVP freeze. They are tracked in `BACKLOG.md` / `ALPHA_ROADMAP.md` — not silent debt.
+These limitations are **accepted** for the MVP freeze — not silent debt.
 
 ## Trust & validation
 

@@ -52,13 +52,13 @@ Copy-paste scenarios: [`CONFIGURATION_EXAMPLES.md`](configuration/CONFIGURATION_
 |------|------|
 | `src/orkestrator/` | Package |
 | `tests/` | pytest |
-| `docs/` | Canon + mission packs |
-| `docs/configuration/` | CLI/env reference (ALPHA-006) |
+| `docs/` | Public canon ([docs/README.md](README.md)) |
+| `docs/configuration/` | CLI/env reference |
 | `pyproject.toml` | Package metadata + `ork` entry point |
 
 ## Next reading
 
-- [`CONTRIBUTING.md`](../CONTRIBUTING.md) — branches, commits, mission discipline  
-- [`docs/alpha/ALPHA_OPERATOR_GUIDE.md`](alpha/ALPHA_OPERATOR_GUIDE.md) — operator path  
-- [`docs/repository/REPOSITORY_STRUCTURE_GUIDE.md`](repository/REPOSITORY_STRUCTURE_GUIDE.md) — layout + branching  
-- [`docs/alpha/ALPHA_ENGINEERING_GUIDELINES.md`](alpha/ALPHA_ENGINEERING_GUIDELINES.md) — freeze rules  
+- [`CONTRIBUTING.md`](../CONTRIBUTING.md) — setup, norms, PRs  
+- [`docs/README.md`](README.md) — documentation map  
+- [`docs/repository/GITHUB.md`](repository/GITHUB.md) — GitHub About / publish checklist  
+- [`docs/architecture/RUNTIME_AUTHORITY_PRINCIPLE.md`](architecture/RUNTIME_AUTHORITY_PRINCIPLE.md) — Runtime Authority  

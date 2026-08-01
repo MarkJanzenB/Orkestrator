@@ -49,5 +49,7 @@ ork tui
 ## Do not publish
 
 - Local `.orkestrator/` session trees  
-- API keys / `.env`  
-- `D:\Others\Personal\Orkestrator Tests` artifact dumps (dev machine only)
+- API keys / `.env` / credentials  
+- Mission evidence, convergence reports, CTO/handover notes (`docs/alpha`, `docs/beta`, `docs/waaagh`, …)  
+- Live Job dumps (`.log`, `.jsonl`, probe JSON)  
+- Machine-specific workspace paths

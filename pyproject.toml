@@ -34,7 +34,5 @@ pythonpath = ["src"]
 markers = [
     "slow: live Connected Helper Jobs (OpenCode) — skip in fast CI with -m \"not slow\"",
 ]
-# Dev HTML scenario workspace:
-#   D:\Others\Personal\Orkestrator Tests
-# Live HTML test: python -m pytest tests/test_dev_hello_html.py -q
 # Fast suite:     python -m pytest -q -m "not slow"
+# Live HTML Job:  set ORKESTRATOR_LIVE_WORKSPACE then pytest tests/test_dev_hello_html.py

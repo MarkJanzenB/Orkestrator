@@ -19,21 +19,20 @@ AgentOS MVP is **functionally complete and operationally certified**. The determ
 - Mock crews (`mock-alpha`, `mock-beta`) and real adapters (OpenCode family, Ollama, Claude, Cursor) behind the same `ProviderAdapter` interface
 - Provider Contract PC-1.0 and Execution Contract XC-1.0 (design packs)
 - Semantic validation framework + ACP schema + role-aware rules (EC-001B)
-- Hardening: identity bind, artifact sandbox, budgets, lifecycle, MEK_COMPLETE bind (EC-HARDENING-02)
-- Operational certification pack (`docs/validation/`)
+- Hardening: identity bind, artifact sandbox, budgets, lifecycle, MEK_COMPLETE bind
+- Tests under `tests/` (run `pytest -m "not slow"`)
 
 ## What’s not in MVP
 
-See `MVP_LIMITATIONS.md` and `BACKLOG.md`. Notably: unrestricted multi-provider Alpha claims, job queue, auto-replan on REVISE, OS sandbox, enterprise multi-user.
+See `MVP_LIMITATIONS.md` and `docs/KNOWN_LIMITATIONS.md`. Notably: unrestricted multi-provider claims, job queue, auto-replan on REVISE, OS sandbox, enterprise multi-user.
 
 ## Upgrade / freeze note
 
-This release freezes MVP architecture and contracts. Alpha work starts only after CTO approval of RELEASE-MVP-01 and ALPHA-001 mission order. Do not silently expand MVP scope.
+This release freezes MVP architecture and contracts. Expand scope only via ADR.
 
 ## Verification baseline
 
 | Check | Result |
 |-------|--------|
-| pytest | 48 passed (certification era) |
-| Cert Group A–E | See `docs/validation/CERTIFICATION_MATRIX.md` |
-| Live multi-crew | OpenCode + OpenCode-alt Job COMPLETED |
+| pytest | Fast suite green (`pytest -m "not slow"`) |
+| Live multi-crew | OpenCode Supported pair (operator-verified) |

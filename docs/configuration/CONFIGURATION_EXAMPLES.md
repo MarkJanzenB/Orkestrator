@@ -185,6 +185,6 @@ Do **not** use `opencode-ollama` for Alpha Supported claims (policy quarantine).
 
 ## 6. Related docs
 
-- Operator narrative: `docs/alpha/ALPHA_OPERATOR_GUIDE.md`  
-- Classes: `docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md`  
 - Setup: `docs/DEVELOPMENT_SETUP.md`  
+- Reference: `docs/configuration/CONFIGURATION_REFERENCE.md`  
+- Principles: `docs/product/PRODUCT_PRINCIPLES.md`  

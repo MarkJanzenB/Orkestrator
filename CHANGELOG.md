@@ -20,10 +20,8 @@ Format: thematic eras (repo historically without continuous semver tags).
 - **Provider-agnostic Connect:** `ork connect [opencode|claude-code|cursor|ollama|…]`
 - **Active Mek line:** `(Coder Mek - Claude Code - <id>: building…)` for any crew
 - Practice Workshop demoted from production chrome (CI/Advanced only)
-- Dev HTML Job test workspace: `D:\Others\Personal\Orkestrator Tests` (`tests/test_dev_hello_html.py`)
+- Dev HTML Job test: set `ORKESTRATOR_LIVE_WORKSPACE` (`tests/test_dev_hello_html.py`)
 - GitHub docs: `docs/repository/GITHUB.md` — subtitle *Provider-agnostic agent orchestration*
-- CTO rollup: `docs/product/CTO_STATUS_REPORT_UX_RETRY_2026-08-01.md`
-
 ### PRODUCTION-UX-01 + TUI-PRODUCTION-02
 
 - Conversation blocks: Finished / Quality / Created / Saved / Reference / Next (wraps CLI stdout)

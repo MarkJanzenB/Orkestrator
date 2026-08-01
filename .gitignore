@@ -31,6 +31,53 @@ htmlcov/
 # Certification scratch (regenerable)
 docs/validation/_cert_workspace/
 
+# Internal / mission evidence — keep locally, do not publish
+docs/alpha/
+docs/beta/
+docs/ec001a/
+docs/ec001a5/
+docs/ec001a75/
+docs/ec001a9/
+docs/ec001b/
+docs/hardening/
+docs/orkiness/
+docs/qa/
+docs/ux/
+docs/validation/
+docs/waaagh/
+docs/UPDATED_DOCUMENTATION/
+docs/DOCUMENTATION_REVIEW.md
+docs/NEXT_STEPS.md
+docs/TEST_REPORT.md
+docs/architecture/ARCH001_FINAL_REPORT.md
+docs/product/CTO_*.md
+docs/product/*CONVERGENCE*.md
+docs/product/*HANDOVER*.md
+docs/product/HOTFIX_*.md
+docs/product/README.md
+docs/provider/
+docs/repository/ALPHA001_FINAL_REPORT.md
+docs/repository/DEVELOPER_EXPERIENCE_REPORT.md
+docs/repository/DOCUMENTATION_CONSISTENCY_REPORT.md
+docs/repository/REPOSITORY_AUDIT.md
+docs/repository/REPOSITORY_STRUCTURE_GUIDE.md
+PROJECT_STATE.md
+SESSION_HANDOVER.md
+SESSION_SIGNOFF.md
+SPRINT_CLOSURE.md
+SUCCESSOR_SESSION_PLAN.md
+EXECUTION_PLAN.md
+ALPHA_ROADMAP.md
+BACKLOG.md
+MVP_TAG.md
+
+# Live dumps / probe artifacts (any path)
+*.log
+*.jsonl
+docs/**/_*.py
+docs/**/_*.json
+docs/**/_*.txt
+
 # OS / editor
 .DS_Store
 Thumbs.db
@@ -44,3 +91,5 @@ Thumbs.db
 !.env.example
 *.pem
 credentials.json
+*.key
+secrets/

@@ -32,8 +32,7 @@ WarBoss (CLI)
 | Architecture narrative | `docs/ARCHITECTURE.md` |
 | Role contracts | `src/orkestrator/contracts.py` |
 | ACP types | `src/orkestrator/acp.py` |
-| Provider Contract PC-1.0 | `docs/ec001a75/` |
-| Execution Contract XC-1.0 | `docs/ec001a9/` |
+| Provider / execution contracts | ADRs under `docs/ARCHITECTURE_DECISION_RECORDS/` |
 | Validation framework | `src/orkestrator/validation/` |
 | Hardening ADRs | `docs/ARCHITECTURE_DECISION_RECORDS/` |
 

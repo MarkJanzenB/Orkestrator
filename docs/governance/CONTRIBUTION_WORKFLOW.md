@@ -74,28 +74,27 @@ A mission is done when **all** hold:
 1. Deliverables listed in the order exist on disk  
 2. Constraints honored (especially freeze / no unintended runtime change)  
 3. Success criteria checked in the final report  
-4. Living SoT updated (`PROJECT_STATE.md`, roadmap status, `CHANGELOG.md` as applicable)  
+4. Living SoT updated (`CHANGELOG.md` as applicable)  
 5. Local git commit(s) with Conventional Commit messages  
-6. `python -m pytest -q` green when the mission touches code **or** when verifying “no runtime change”  
+6. `python -m pytest -q -m "not slow"` green when the mission touches code **or** when verifying “no runtime change”  
 7. Explicit **STOP** — no start of `N+1`  
 
 ---
 
 ## 7. Acceptance criteria
 
-Mission-specific acceptance lives in the order. Cross-cutting Alpha acceptance:
+Mission-specific acceptance lives in the order. Cross-cutting acceptance:
 
 - Freeze intact unless ADR says otherwise  
 - Limitations remain honest  
-- Navigation from README / PROJECT_STATE reaches the new docs  
-- Historical reports not rewritten  
+- Navigation from README reaches the new docs  
+- Historical internal reports stay local (not rewritten into public tree)  
 
 ---
 
 ## 8. Mission discipline
 
-- One primary objective per mission; park extras in `BACKLOG.md`  
-- Map work to workstream / roadmap item IDs when they exist  
+- One primary objective per mission  
 - Prefer config/docs over kernel special cases  
 - Do not mix unrelated missions in one branch/PR  
 
@@ -108,8 +107,8 @@ After the final report:
 | Actor | Action |
 |-------|--------|
 | Implementer | Stop coding the next mission |
-| CTO | Review report; approve or request fixes |
-| Implementer | Begin `ALPHA-00(N+1)` only after approval |
+| Reviewer | Review; approve or request fixes |
+| Implementer | Begin next mission only after approval |
 
 Starting the next mission without approval is a process defect, not speed.
 
@@ -118,23 +117,23 @@ Starting the next mission without approval is a process defect, not speed.
 ## 10. Quick path (docs-only mission)
 
 ```text
-1. Read APPROVED order
-2. Branch docs/alpha-00N-…
-3. Write deliverables; update living SoT indexes
+1. Read approved order
+2. Branch docs/<short-name>
+3. Write deliverables; update docs/README.md if needed
 4. pytest (confirm green)
 5. Commit
-6. Final report + STOP
+6. STOP
 ```
 
 ## 11. Quick path (product mission)
 
 ```text
-1. Read APPROVED order + freeze policy
+1. Read approved order + freeze policy
 2. ADR if freeze-adjacent
-3. Branch feature/alpha-00N-…
+3. Branch feature/<short-name>
 4. Minimal diff; tests for non-trivial logic
-5. Update limitations / CHANGELOG / PROJECT_STATE
+5. Update limitations / CHANGELOG
 6. pytest
 7. Commit
-8. Final report + STOP
+8. STOP
 ```

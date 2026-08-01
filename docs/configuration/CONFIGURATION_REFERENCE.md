@@ -3,7 +3,7 @@
 **Mission:** ALPHA-006  
 **Scope:** User-facing configuration that exists **today**  
 **Does not:** invent options, change defaults, or modify runtime  
-**Companions:** `CONFIGURATION_EXAMPLES.md` · `docs/alpha/ALPHA_OPERATOR_GUIDE.md` · `docs/alpha/ALPHA_PRODUCT_ENTRY_POLICY.md`
+**Companions:** `CONFIGURATION_EXAMPLES.md` · `docs/DEVELOPMENT_SETUP.md` · `docs/product/PRODUCT_PRINCIPLES.md`
 
 ---
 
@@ -184,7 +184,7 @@ Role flags on `ork run` always win over `helpers.json` for that Job. Delete `hel
 
 **Exit code:** `0` if Job `status == completed`, else `1` (including validation failure / errors / `cancelled`).
 
-**SIGINT (ALPHA-008):** First Ctrl+C during `ork run` / `ork practice` requests cooperative cancel (phase boundary). Second Ctrl+C raises KeyboardInterrupt. See `docs/alpha/ALPHA_OPERATOR_GUIDE.md`.
+**SIGINT:** First Ctrl+C during `ork run` / `ork practice` requests cooperative cancel (phase boundary). Second Ctrl+C raises KeyboardInterrupt.
 
 **Timeline (ALPHA-009):** Plain result includes `Timeline events: N`. Full ordered timeline is in job JSON (`timeline` field), session `jobs/<id>.json`, and `ork … --json`.
 

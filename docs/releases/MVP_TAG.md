@@ -8,7 +8,7 @@
 
 ## Freeze declaration
 
-This document records the **release baseline** for MVP. It is the checklist of what the `v0.1.0-MVP` tag is intended to denote once a git tag is applied (git may still be uninitialized — tagging is an ops follow-up; see `BACKLOG.md` BL-G01).
+This document records the **release baseline** for MVP. It is the checklist of what the `v0.1.0-MVP` tag denotes.
 
 ### Included in the freeze
 
@@ -16,17 +16,15 @@ This document records the **release baseline** for MVP. It is the checklist of w
 |-------|--------|
 | Architecture / Constitution / Philosophy | Frozen principles |
 | Role Contracts + ACP types | Frozen without ADR |
-| PC-1.0 / XC-1.0 | Design complete; no modify in Alpha without ADR |
-| Semantic validation (EC-001B) | In freeze |
-| Runtime hardening (EC-HARDENING-02) | In freeze |
-| Operational certification (EC-VALIDATION-01) | Evidence pack under `docs/validation/` |
-| Release docs | `docs/releases/*`, `CHANGELOG.md`, `ALPHA_ROADMAP.md`, `BACKLOG.md` |
+| Semantic validation | In freeze |
+| Runtime hardening | In freeze |
+| Release docs | `docs/releases/*`, `CHANGELOG.md` |
 
 ### Explicitly not claimed by this tag
 
 - Universal live provider readiness
 - Enterprise features
-- Post-MVP roadmap items in `ALPHA_ROADMAP.md`
+- Post-MVP roadmap items
 
 ### Certification stamp
 

@@ -1,6 +1,6 @@
-# Known Limitations (post EC-VALIDATION-01)
+# Known Limitations (MVP)
 
-Cert-era detail: `docs/validation/KNOWN_LIMITATIONS_UPDATED.md`
+Canonical list for operators and contributors. See also `docs/releases/MVP_LIMITATIONS.md`.
 
 ## Closed / certified
 

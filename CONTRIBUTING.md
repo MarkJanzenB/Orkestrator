@@ -11,13 +11,13 @@ ork bootstrap          # optional: install+bind OpenCode for local Jobs
 python -m pytest -q -m "not slow"
 ```
 
-Live OpenCode HTML scenario (slow):
+Optional live OpenCode HTML Job (slow; needs a Connected Helper workspace):
 
 ```bash
+# Windows PowerShell
+$env:ORKESTRATOR_LIVE_WORKSPACE = "C:\path\to\scratch\.orkestrator"
 python -m pytest tests/test_dev_hello_html.py -q
 ```
-
-Dev Job workspace for that scenario: `D:\Others\Personal\Orkestrator Tests` (Windows) or set your own `--workspace`.
 
 ## Norms
 
