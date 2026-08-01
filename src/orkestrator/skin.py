@@ -27,7 +27,7 @@ _STATUS_PLAIN = {
     "completed": "Finished successfully",
     "failed": "Did not succeed",
     "cancelled": "Cancelled",
-    "cancelling": "Cancelling…",
+    "cancelling": "Cancelling...",
     "executing": "In progress",
     "draft": "Draft",
     "planned": "Planned",
@@ -46,7 +46,7 @@ def format_doctor(report: dict[str, Any]) -> str:
     headline = {
         "ok": "Everything looks ready.",
         "warn": "Mostly ready, with a few warnings.",
-        "fail": "Not ready — please fix the issues below.",
+        "fail": "Not ready - please fix the issues below.",
     }.get(sev, report.get("summary", ""))
 
     lines = [
@@ -118,7 +118,7 @@ def format_crews(crews: list[dict[str, Any]]) -> str:
         lines.append("Ready to use:")
         for c in ready:
             caps = ", ".join(c.get("capabilities") or []) or "general"
-            lines.append(f"  - {c.get('name')} — can help with: {caps}")
+            lines.append(f"  - {c.get('name')} - can help with: {caps}")
     else:
         lines.append("Ready to use: none right now")
     lines.append("")
@@ -139,7 +139,7 @@ def format_jobs(rows: list[Any]) -> str:
         short = r.job_id[:8] if getattr(r, "job_id", None) else "?"
         preview = (r.warboss_request or "").replace("\n", " ").strip()
         if len(preview) > 50:
-            preview = preview[:50] + "…"
+            preview = preview[:50] + "..."
         lines.append(f"  - {short}...  {status_plain(r.status)}")
         if preview:
             lines.append(f'      "{preview}"')
@@ -151,7 +151,7 @@ def format_jobs(rows: list[Any]) -> str:
 def format_job_result(job: Any, *, session_dir: Path, logbook: Path) -> str:
     status = getattr(job.status, "value", str(job.status))
     lines = [
-        "—— Result ——",
+        "-- Result --",
         status_plain(status),
     ]
     if job.validation_passed is True:
